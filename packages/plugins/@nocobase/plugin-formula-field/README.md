@@ -1,4 +1,4 @@
-# Formula field
+# math-formula-field
 
 English | [中文](./README.zh-CN.md)
 
