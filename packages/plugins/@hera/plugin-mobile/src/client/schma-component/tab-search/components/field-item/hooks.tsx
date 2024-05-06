@@ -1,15 +1,18 @@
-import { findFilterTargets, mergeFilter, useApp, useCollection, useFilterBlock } from '@nocobase/client';
+import { findFilterTargets, mergeFilter, useCollection, useFilterBlock } from '@nocobase/client';
 import { useFieldSchema } from '@tachybase/schema';
-import { useMemo } from 'react';
 import _ from 'lodash';
 
 export const useTabSearchCollapsibleInputItem = () => {
   const fieldSchema = useFieldSchema();
   const collection = useCollection();
   const { getDataBlocks } = useFilterBlock();
-  const collectionField = useMemo(() => collection?.getField(fieldSchema.name as any), [collection, fieldSchema.name]);
 
-  const onSelected = (value, filterKey) => {
+  const onSelected = (
+    value,
+    filterKey,
+    options = { canBeCalculatedField: false, customLabelKey: '', needSort: false },
+  ) => {
+    const { canBeCalculatedField, customLabelKey, needSort = true } = options;
     const { targets, uid } = findFilterTargets(fieldSchema);
     getDataBlocks().forEach((block) => {
       const target = targets.find((target) => target.uid === block.uid);
@@ -22,6 +25,12 @@ export const useTabSearchCollapsibleInputItem = () => {
         storedFilter[key] = {
           [filterKey]: value,
         };
+
+        if (canBeCalculatedField) {
+          storedFilter[key] = {
+            [filterKey]: Number(value?.[0] ?? 0),
+          };
+        }
       } else {
         if (block.dataLoadingMode === 'manual') {
           return block.clearData();
@@ -50,14 +59,21 @@ export const useTabSearchCollapsibleInputItem = () => {
         (value) => value === null || value === undefined || (_.isObject(value) && _.isEmpty(value)),
       );
 
-      return block.doFilter(
-        {
-          ...param,
-          page: 1,
-          filter: mergedFilter,
-        },
-        { filters: storedFilter },
-      );
+      let params1 = {
+        ...param,
+        page: 1,
+        filter: mergedFilter,
+      };
+      if (needSort) {
+        params1 = {
+          ...params1,
+          ['sort[]']: `-${customLabelKey}`,
+        };
+      } else {
+        params1 = _.omit(params1, ['sort[]']);
+      }
+
+      return block.doFilter(params1, { filters: storedFilter });
     });
   };
 
@@ -68,6 +84,6 @@ export const useTabSearchCollapsibleInputItem = () => {
 
 export const useIsMobile = () => {
   const fieldSchema = useFieldSchema();
-  const isMobile = Object.values(fieldSchema.root.properties).find((value) => value['x-component'] === 'MContainer');
+  const isMobile = Object.values(fieldSchema.root.properties).some((value) => value['x-component'] === 'MContainer');
   return isMobile;
 };
