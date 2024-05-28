@@ -1,5 +1,6 @@
-import { ExtendCollectionsProvider, TableBlockProvider, useRecord } from '@tachybase/client';
 import React from 'react';
+import { ExtendCollectionsProvider, TableBlockProvider, useRecord } from '@tachybase/client';
+
 import { CollectionApprovalTodos } from '../../common/Cn.ApprovalTodos';
 import { CollectionApprovals } from '../approval-common/Approvals.collection';
 import { CollectionFlowNodes } from '../approval-common/FlowNodes.collection';
