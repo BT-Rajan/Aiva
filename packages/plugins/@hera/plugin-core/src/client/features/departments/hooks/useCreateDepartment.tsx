@@ -2,33 +2,35 @@ import { useContext } from 'react';
 import { useActionContext, useAPIClient, useResourceActionContext } from '@tachybase/client';
 import { useField, useForm } from '@tachybase/schema';
 
-import { contextN } from '../context/contextN';
-import { k } from '../others/k';
+import { DepartmentsExpandedContext } from '../context/DepartmentsExpandedContext';
 
 export const useCreateDepartment = () => {
-  const e = useForm(),
-    t = useField(),
-    o = useActionContext(),
-    { refreshAsync: a } = useResourceActionContext(),
-    r = useAPIClient(),
-    { expandedKeys: c, setLoadedKeys: i, setExpandedKeys: x } = useContext(contextN);
+  const form = useForm();
+  const field = useField();
+  const { setVisible } = useActionContext();
+  const { refreshAsync } = useResourceActionContext();
+  const api = useAPIClient();
+  const { expandedKeys, setLoadedKeys, setExpandedKeys } = useContext(DepartmentsExpandedContext);
   return {
-    run() {
-      return k(this, null, function* () {
-        try {
-          yield e.submit(),
-            (t.data = t.data || {}),
-            (t.data.loading = true),
-            yield r.resource('departments').create({ values: e.values }),
-            o.setVisible(false),
-            yield e.reset(),
-            (t.data.loading = false);
-          const g = [...c];
-          i([]), x([]), yield a(), x(g);
-        } catch (g) {
-          t.data && (t.data.loading = false);
+    async run() {
+      try {
+        await form.submit();
+        field.data = field.data || {};
+        field.data.loading = true;
+        await api.resource('departments').create({ values: form.values });
+        setVisible(false);
+        await form.reset();
+        field.data.loading = false;
+        const keys = [...expandedKeys];
+        setLoadedKeys([]);
+        setExpandedKeys([]);
+        await refreshAsync();
+        setExpandedKeys(keys);
+      } catch (error) {
+        if (field.data) {
+          field.data.loading = false;
         }
-      });
+      }
     },
   };
 };
