@@ -66,7 +66,7 @@ export const SchemaApprovalBlockTodos = {
           'x-component-props': {
             width: 80,
           },
-          title: '{{t("ID")}}',
+          title: tval('ID'),
           properties: {
             approvalId: {
               type: 'number',

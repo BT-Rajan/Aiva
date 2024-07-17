@@ -1,6 +1,6 @@
 import { defineCollection } from '@tachybase/database';
 
-// 审批待办
+// 审批-待办
 export default defineCollection({
   namespace: 'workflow.approvalRecords',
   dumpRules: 'required',
