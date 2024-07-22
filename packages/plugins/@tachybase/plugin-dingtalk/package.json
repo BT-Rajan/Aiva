@@ -1,6 +1,10 @@
 {
   "name": "@tachybase/plugin-dingtalk",
   "version": "0.21.76",
+  "description": "dingding authentication.",
+  "keywords": [
+    "Authentication"
+  ],
   "main": "dist/server/index.js",
   "devDependencies": {
     "@alicloud/dingtalk": "^2.1.30",
