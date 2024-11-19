@@ -22,10 +22,10 @@ export const getSchemaActionLaunch = (params) => {
             record.approvalId
               ? {}
               : {
-                  'x-decorator': 'RecordDecorator',
+                  'x-decorator': 'ProviderRecord',
                 },
             {
-              'x-component': 'ViewActionContent',
+              'x-component': 'CheckContent',
             },
           ),
         },

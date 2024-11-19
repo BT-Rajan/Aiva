@@ -14,8 +14,8 @@ export const ViewCheckLink = (props) => {
     <SchemaComponent
       schema={schema}
       components={{
-        ViewActionContent: CheckContent,
-        RecordDecorator: ProviderRecord,
+        ProviderRecord,
+        CheckContent,
       }}
     />
   );
