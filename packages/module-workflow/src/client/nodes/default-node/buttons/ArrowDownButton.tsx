@@ -28,11 +28,11 @@ export const ArrowDownButton = () => {
 
   return workflow.executed ? null : (
     <Button
+      className="workflow-node-down-button"
       type="text"
       shape="circle"
       icon={<Icon type="ArrowDownOutlined" />}
       onClick={onMoveDown}
-      className="workflow-node-remove-button"
     />
   );
 };

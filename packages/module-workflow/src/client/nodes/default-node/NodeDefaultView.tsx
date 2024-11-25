@@ -3,8 +3,8 @@ import { cx, useAPIClient, useCompile, usePlugin } from '@tachybase/client';
 
 import WorkflowPlugin from '../..';
 import { useFlowContext } from '../../FlowContext';
-import useStyles from '../../style';
 import { NodeConfig } from './components/NodeConfig';
+import useStyles from './components/NodeDefaultView.style';
 import { NodePoint } from './components/NodePoint';
 
 export const NodeDefaultView = (props) => {
@@ -60,9 +60,9 @@ export const NodeDefaultView = (props) => {
   return (
     <div className={cx(styles.nodeClass, `workflow-node-type-${data.type}`)}>
       <div
+        className={cx(styles.nodeCardClass, { configuring: editingConfig })}
         role="button"
         aria-label={`${typeTitle}-${editingTitle}`}
-        className={cx(styles.nodeCardClass, { configuring: editingConfig })}
         onClick={onOpenDrawer}
       >
         <NodePoint
