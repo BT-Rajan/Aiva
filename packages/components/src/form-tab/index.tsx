@@ -92,7 +92,7 @@ const FeedbackBadge: ReactFC<IFeedbackBadgeProps> = observer((props) => {
       </Badge>
     );
   }
-  return <Fragment>{props.tab}</Fragment>;
+  return <>{props.tab}</>;
 });
 
 const createFormTab = (defaultActiveKey?: string) => {
