@@ -18,10 +18,7 @@
     /* type checking */
     "strict": true,
     "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "paths": {
-      "@tachybase/client": ["../../packages/client/src"]
-    }
+    "noUnusedParameters": true
   },
   "exclude": ["node_modules"],
   "include": ["src/"]
