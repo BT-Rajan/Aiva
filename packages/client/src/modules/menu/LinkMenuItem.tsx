@@ -5,6 +5,7 @@ import { SchemaOptionsContext } from '@tachybase/schema';
 import { useTranslation } from 'react-i18next';
 
 import { SchemaInitializerItem, useSchemaInitializer } from '../../application';
+import { Icon } from '../../icon';
 import { FormDialog, SchemaComponent, SchemaComponentOptions } from '../../schema-component';
 import { useStyles } from '../../schema-component/antd/menu/MenuItemInitializers';
 import { useGlobalTheme } from '../../style/theme';
@@ -76,5 +77,12 @@ export const LinkMenuItem = () => {
     });
   }, [insert, options.components, options.scope, t, theme]);
 
-  return <SchemaInitializerItem title={t('Link')} onClick={handleClick} className={styles.menuItem} />;
+  return (
+    <SchemaInitializerItem
+      className={styles.menuItem}
+      icon={<Icon type={'GlobalOutlined'} />}
+      title={t('Create link')}
+      onClick={handleClick}
+    />
+  );
 };
