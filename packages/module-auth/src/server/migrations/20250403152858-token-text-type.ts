@@ -13,11 +13,6 @@ export default class extends Migration {
       type: DataTypes.TEXT,
     });
 
-    // 使用 changeColumn 方法来修改列的数据类型
-    await queryInterface.changeColumn('apiKeys', 'token', {
-      type: DataTypes.TEXT,
-    });
-
-    this.app.logger.info('change token form string to text success!');
+    this.app.logger.info('change tokenBlacklist token form string to text success!');
   }
 }
