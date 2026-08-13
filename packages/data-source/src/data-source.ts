@@ -1,6 +1,6 @@
 import EventEmitter from 'node:events';
-import { ACL } from '@tachybase/acl';
-import { getNameByParams, parseRequest } from '@tachybase/resourcer';
+import { ACL } from '@aiva/acl';
+import { getNameByParams, parseRequest } from '@aiva/resourcer';
 
 import compose from 'koa-compose';
 

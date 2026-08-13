@@ -18,8 +18,8 @@ pnpm e2e              # Run E2E tests / 运行 E2E 测试
 pnpm install          # Install dependencies / 安装依赖
 pnpm add <pkg> -w     # Add to root / 添加到根目录
 pnpm add <pkg> --filter <name>  # Add to specific package / 添加到特定包
-pnpm tgi              # tego install / tego 安装
-pnpm tgu              # tego upgrade / tego 升级
+pnpm tgi              # aiva install / aiva 安装
+pnpm tgu              # aiva upgrade / aiva 升级
 ```
 
 ## Code Snippets / 代码片段
@@ -48,7 +48,7 @@ export const MyComponent: React.FC<Props> = ({ title, onAction }) => {
 
 ```typescript
 // Client-side / 客户端
-import { useAPIClient, useRequest } from '@tego/client'
+import { useAPIClient, useRequest } from '@aiva/client'
 
 // Using useRequest / 使用 useRequest
 const { data, loading, refresh } = useRequest({
@@ -61,8 +61,8 @@ const api = useAPIClient()
 const response = await api.resource('users').list()
 
 // Server-side / 服务端
-import { Resourcer } from '@tachybase/resourcer'
-import { Application } from '@tego/core'
+import { Resourcer } from '@aiva/resourcer'
+import { Application } from '@aiva/core'
 
 const resourcer = app.resourcer
 const result = await resourcer.resource('users').list()
@@ -71,9 +71,9 @@ const result = await resourcer.resource('users').list()
 ### Schema Component / Schema 组件
 
 ```typescript
-import { SchemaComponent } from '@tachybase/schema'
+import { SchemaComponent } from '@aiva/schema'
 // or from client package / 或从客户端包
-import { SchemaComponent } from '@tego/client'
+import { SchemaComponent } from '@aiva/client'
 
 const schema = {
   type: 'void',
@@ -95,7 +95,7 @@ const schema = {
 ### Plugin Registration / 插件注册
 
 ```typescript
-import { Plugin } from '@tego/client'
+import { Plugin } from '@aiva/client'
 
 export class MyPlugin extends Plugin {
   async load() {
@@ -126,29 +126,29 @@ import React, { useState } from 'react'
 // 2. Third-party
 import { Button } from 'antd'
 
-// 3. Internal - Core packages (@tego/*) / 内部 - 核心包
-import { Application } from '@tego/core'
-import { Plugin, useAPIClient } from '@tego/client'
-import { Server } from '@tego/server'
+// 3. Internal - Core packages (@aiva/*) / 内部 - 核心包
+import { Application } from '@aiva/core'
+import { Plugin, useAPIClient } from '@aiva/client'
+import { Server } from '@aiva/server'
 
-// 3. Internal - Functional modules (@tachybase/*) / 内部 - 功能模块
-import { AuthManager } from '@tachybase/auth'
-import { Database } from '@tachybase/database'
-import { CacheManager } from '@tachybase/cache'
-import { Resourcer } from '@tachybase/resourcer'
-import { SchemaComponent } from '@tachybase/schema'
-import { Logger } from '@tachybase/logger'
+// 3. Internal - Functional modules (@aiva/*) / 内部 - 功能模块
+import { AuthManager } from '@aiva/auth'
+import { Database } from '@aiva/database'
+import { CacheManager } from '@aiva/cache'
+import { Resourcer } from '@aiva/resourcer'
+import { SchemaComponent } from '@aiva/schema'
+import { Logger } from '@aiva/logger'
 
 // 4. Types
 import type { User } from '../types'
-import type { ApplicationOptions } from '@tego/core'
+import type { ApplicationOptions } from '@aiva/core'
 ```
 
 **Note / 注意**: 
-- Use `@tego/*` for core application packages (client, core, server)
-- 使用 `@tego/*` 用于核心应用包（client, core, server）
-- Use `@tachybase/*` for functional modules and utilities
-- 使用 `@tachybase/*` 用于功能模块和工具
+- Use `@aiva/*` for core application packages (client, core, server)
+- 使用 `@aiva/*` 用于核心应用包（client, core, server）
+- Use `@aiva/*` for functional modules and utilities
+- 使用 `@aiva/*` 用于功能模块和工具
 
 ## Commit Message Format / 提交信息格式
 
@@ -196,10 +196,10 @@ function isUser(obj: unknown): obj is User {
 ## Testing Patterns / 测试模式
 
 ```typescript
-import { render, screen } from '@tachybase/test'
+import { render, screen } from '@aiva/test'
 // or / 或
-import { render, screen } from '@tachybase/test/client'
-import { SchemaComponentProvider } from '@tego/client'
+import { render, screen } from '@aiva/test/client'
+import { SchemaComponentProvider } from '@aiva/client'
 
 test('renders component', () => {
   render(
@@ -240,6 +240,6 @@ return <UserList data={data} />
 
 ## Resources / 资源
 
-- **Project Docs / 项目文档**: https://tachybase.org/
-- **GitHub**: https://github.com/tegojs/tego
+- **Project Docs / 项目文档**: https://github.com/BT-Rajan/Aiva
+- **GitHub**: https://github.com/BT-Rajan/Aiva
 

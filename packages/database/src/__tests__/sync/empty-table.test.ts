@@ -1,5 +1,5 @@
 import * as process from 'node:process';
-import { Database, mockDatabase } from '@tachybase/database';
+import { Database, mockDatabase } from '@aiva/database';
 
 describe('empty table', () => {
   let db: Database;

@@ -1,4 +1,4 @@
-import { merge } from '@tachybase/schema';
+import { merge } from '@aiva/schema';
 
 import { useStyleRegister, type CSSInterpolation, type CSSObject } from '@ant-design/cssinjs';
 import type { ComponentTokenMap, GlobalToken } from 'antd/es/theme/interface';

@@ -1,6 +1,6 @@
 import path from 'node:path';
-import TachybaseGlobal from '@tachybase/globals';
-import { merge } from '@tachybase/utils';
+import AivaGlobal from '@aiva/globals';
+import { merge } from '@aiva/utils';
 
 import { customAlphabet } from 'nanoid';
 
@@ -18,26 +18,26 @@ export class MockDatabase extends Database {
 
 export function getConfigByEnv() {
   const options = {
-    username: TachybaseGlobal.settings.database.user,
-    password: TachybaseGlobal.settings.database.password,
-    database: TachybaseGlobal.settings.database.database,
-    host: TachybaseGlobal.settings.database.host,
-    port: TachybaseGlobal.settings.database.port,
-    dialect: TachybaseGlobal.settings.database.dialect,
-    logging: TachybaseGlobal.settings.database.logging ? customLogger : false,
-    storage: TachybaseGlobal.settings.database.storage,
+    username: AivaGlobal.settings.database.user,
+    password: AivaGlobal.settings.database.password,
+    database: AivaGlobal.settings.database.database,
+    host: AivaGlobal.settings.database.host,
+    port: AivaGlobal.settings.database.port,
+    dialect: AivaGlobal.settings.database.dialect,
+    logging: AivaGlobal.settings.database.logging ? customLogger : false,
+    storage: AivaGlobal.settings.database.storage,
     define: {
       charset: 'utf8mb4',
       collate: 'utf8mb4_unicode_ci',
     },
-    timezone: TachybaseGlobal.settings.database.timezone,
-    underscored: TachybaseGlobal.settings.database.underscored,
-    schema: TachybaseGlobal.settings.database.schema,
+    timezone: AivaGlobal.settings.database.timezone,
+    underscored: AivaGlobal.settings.database.underscored,
+    schema: AivaGlobal.settings.database.schema,
     dialectOptions: {},
   };
 
-  if (TachybaseGlobal.settings.database.dialect === 'postgres') {
-    options.dialectOptions['application_name'] = 'tachybase.main';
+  if (AivaGlobal.settings.database.dialect === 'postgres') {
+    options.dialectOptions['application_name'] = 'aiva.main';
   }
 
   return options;

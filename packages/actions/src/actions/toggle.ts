@@ -1,4 +1,4 @@
-import { BelongsToManyRepository } from '@tachybase/database';
+import { BelongsToManyRepository } from '@aiva/database';
 
 import { Context } from '..';
 import { getRepositoryFromParams } from '../utils';

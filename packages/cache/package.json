@@ -1,14 +1,14 @@
 {
-  "name": "@tachybase/cache",
+  "name": "@aiva/cache",
   "version": "1.6.17",
   "description": "",
-  "homepage": "https://github.com/tegojs/tego#readme",
+  "homepage": "https://github.com/BT-Rajan/Aiva#readme",
   "bugs": {
-    "url": "https://github.com/tegojs/tego/issues"
+    "url": "https://github.com/BT-Rajan/Aiva/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tegojs/tego",
+    "url": "https://github.com/BT-Rajan/Aiva",
     "directory": "packages/cache"
   },
   "license": "Apache-2.0",

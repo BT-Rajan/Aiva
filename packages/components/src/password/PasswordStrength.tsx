@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { isFn, ReactFC } from '@tachybase/schema';
+import { isFn, ReactFC } from '@aiva/schema';
 
 type ReactRenderPropsChildren<T = any> = React.ReactNode | ((props: T) => React.ReactElement);
 

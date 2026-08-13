@@ -41,7 +41,7 @@ export default (cli: Command) => {
 
       // prompt
       term.moveTo(1, height);
-      term.cyan('tegod> ');
+      term.cyan('aivad> ');
     }
 
     function log(txt: string) {
@@ -165,7 +165,7 @@ export default (cli: Command) => {
     });
 
     async function inputLoop() {
-      term.moveTo('tegod> '.length + 1, term.height);
+      term.moveTo('aivad> '.length + 1, term.height);
       term.inputField(
         { cancelable: true, autoComplete: ['exit', 'restart', 'setup', 'help', 'exit', 'togglemouse'] },
         async (err, value) => {

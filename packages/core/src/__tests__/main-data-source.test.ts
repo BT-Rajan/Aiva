@@ -1,4 +1,4 @@
-import { Application } from '@tego/core';
+import { Application } from '@aiva/core';
 
 describe('MainDataSource', () => {
   let app: Application;

@@ -52,7 +52,7 @@ function App() {
 
 ```typescript
 // ✅ Good / 好的 - Virtual scrolling / 虚拟滚动
-import { VirtualList } from '@tachybase/client';
+import { VirtualList } from '@aiva/client';
 
 function LargeList({ items }) {
   return (

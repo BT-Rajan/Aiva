@@ -1,5 +1,5 @@
 {
-  "description": "Tego 核心框架 Cursor 技能激活规则",
+  "description": "Aiva 核心框架 Cursor 技能激活规则",
   "notes": {
     "enforcement_types": {
       "suggest": "技能建议出现但不阻止执行",
@@ -71,8 +71,8 @@
           "export.*Service",
           "prisma\\.",
           "import.*Express",
-          "@tego/core",
-          "@tego/server"
+          "@aiva/core",
+          "@aiva/server"
         ]
       },
       "ruleFile": ".cursor/rules/backend-guidelines.md"
@@ -126,8 +126,8 @@
           "from 'react'",
           "useState|useEffect|useCallback",
           "SchemaComponent",
-          "@tego/components",
-          "@tego/client"
+          "@aiva/components",
+          "@aiva/client"
         ]
       },
       "ruleFile": ".cursor/rules/frontend-guidelines.md"
@@ -164,7 +164,7 @@
           "**/schema.prisma",
           "**/database/**/*.ts"
         ],
-        "contentPatterns": ["prisma\\.", "model\\s+\\w+", "@prisma/client", "@tachybase/database", "defineCollection"]
+        "contentPatterns": ["prisma\\.", "model\\s+\\w+", "@prisma/client", "@aiva/database", "defineCollection"]
       },
       "ruleFile": ".cursor/rules/database-patterns.md"
     },

@@ -8,7 +8,7 @@ import { defineConfig } from 'vitest/config';
 const runtimeRequire = createRequire(path.resolve(process.cwd(), 'package.json'));
 const packageRoot = fs.existsSync(path.resolve(process.cwd(), 'packages/test/package.json'))
   ? path.resolve(process.cwd(), 'packages/test')
-  : path.dirname(runtimeRequire.resolve('@tachybase/test/package.json'));
+  : path.dirname(runtimeRequire.resolve('@aiva/test/package.json'));
 
 const relativePathToAbsolute = (relativePath) => {
   return path.resolve(process.cwd(), relativePath);
@@ -17,8 +17,8 @@ const relativePathToAbsolute = (relativePath) => {
 function tsConfigPathsToAlias() {
   const alias = [
     {
-      find: '@tachybase/utils/plugin-symlink',
-      replacement: 'node_modules/@tachybase/utils/plugin-symlink.js',
+      find: '@aiva/utils/plugin-symlink',
+      replacement: 'node_modules/@aiva/utils/plugin-symlink.js',
     },
     {
       find: '@opentelemetry/resources',
@@ -60,10 +60,10 @@ function tsConfigPathsToAlias() {
   ];
 }
 
-export interface TegoVitestConfigOptions {
+export interface AivaVitestConfigOptions {
   server?: {
     setupFile?: string;
-    /** Force CJS entry for @tachybase/test in server tests (avoids ESM createRequire issues). */
+    /** Force CJS entry for @aiva/test in server tests (avoids ESM createRequire issues). */
     forceCjsEntry?: boolean;
   };
   client?: {
@@ -75,7 +75,7 @@ export interface TegoVitestConfigOptions {
   aliases?: Array<{ find: string | RegExp; replacement: string }>;
 }
 
-export function defineTegoVitestConfig(options: TegoVitestConfigOptions = {}) {
+export function defineAivaVitestConfig(options: AivaVitestConfigOptions = {}) {
   const serverSetupFile = options.server?.setupFile || resolve(packageRoot, './setup/server.ts');
   const clientSetupFiles = [resolve(packageRoot, './setup/client.ts'), options.client?.setupFile].filter(Boolean);
   const mergedAliases = [...(options.aliases || []), ...tsConfigPathsToAlias()];
@@ -106,11 +106,11 @@ export function defineTegoVitestConfig(options: TegoVitestConfigOptions = {}) {
 
   if (options.server?.forceCjsEntry) {
     try {
-      const testRequire = createRequire(path.resolve(process.cwd(), 'node_modules/@tachybase/test/package.json'));
-      const testCjsEntry = testRequire.resolve('@tachybase/test');
-      serverProject.test.alias.push({ find: '@tachybase/test', replacement: testCjsEntry });
+      const testRequire = createRequire(path.resolve(process.cwd(), 'node_modules/@aiva/test/package.json'));
+      const testCjsEntry = testRequire.resolve('@aiva/test');
+      serverProject.test.alias.push({ find: '@aiva/test', replacement: testCjsEntry });
     } catch {
-      // fallback: if @tachybase/test is not resolvable, skip forced CJS entry
+      // fallback: if @aiva/test is not resolvable, skip forced CJS entry
     }
   }
 
@@ -169,4 +169,4 @@ export function defineTegoVitestConfig(options: TegoVitestConfigOptions = {}) {
   });
 }
 
-export default defineTegoVitestConfig();
+export default defineAivaVitestConfig();

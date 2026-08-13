@@ -1,4 +1,4 @@
-import { randomStr } from '@tachybase/test';
+import { randomStr } from '@aiva/test';
 
 import { Database } from '../../database';
 import { mockDatabase } from '../index';

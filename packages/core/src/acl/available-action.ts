@@ -1,4 +1,4 @@
-import { AvailableActionOptions } from '@tachybase/acl';
+import { AvailableActionOptions } from '@aiva/acl';
 
 const availableActions: {
   [key: string]: AvailableActionOptions;

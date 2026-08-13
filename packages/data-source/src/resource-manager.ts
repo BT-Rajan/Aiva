@@ -1,3 +1,3 @@
-import { Resourcer } from '@tachybase/resourcer';
+import { Resourcer } from '@aiva/resourcer';
 
 export class ResourceManager extends Resourcer {}

@@ -12,7 +12,7 @@ import {
   Schema,
   useField,
   useFieldSchema,
-} from '@tachybase/schema';
+} from '@aiva/schema';
 
 import { Badge, Pagination, PaginationProps, Select, SelectProps, Space, Table, TableProps } from 'antd';
 import { ColumnProps, ColumnsType } from 'antd/es/table';

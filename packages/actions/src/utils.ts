@@ -1,4 +1,4 @@
-import { MultipleRelationRepository, Repository } from '@tachybase/database';
+import { MultipleRelationRepository, Repository } from '@aiva/database';
 
 import { Context } from '.';
 

@@ -1,4 +1,4 @@
-# 本文件 tego 与 tego-standard 保持同步
+# 本文件 aiva 与 aiva-standard 保持同步
 name: 'Lint PR Title'
 
 on:

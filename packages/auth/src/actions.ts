@@ -1,4 +1,4 @@
-import { Handlers } from '@tachybase/resourcer';
+import { Handlers } from '@aiva/resourcer';
 
 export const actions = {
   signIn: async (ctx, next) => {

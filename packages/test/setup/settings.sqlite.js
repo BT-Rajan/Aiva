@@ -1,11 +1,11 @@
 const path = require('node:path');
 const os = require('node:os');
-const defaultSettings = require('../../tego/presets/settings');
+const defaultSettings = require('../../aiva/presets/settings');
 
 // Generate a unique database name for each test run to avoid data leakage between tests
 const testDbName = `test-${Date.now()}-${Math.random().toString(36).slice(2)}.sqlite`;
 
-/** @type {import('@tachybase/globals').Settings} */
+/** @type {import('@aiva/globals').Settings} */
 module.exports = {
   ...defaultSettings,
 
@@ -24,6 +24,6 @@ module.exports = {
     ...defaultSettings.database,
     // Use a unique file-based SQLite database in temp directory for each test run
     // This allows data persistence across app.reload() calls while avoiding data leakage between test files
-    storage: path.join(os.tmpdir(), 'tego-test', testDbName),
+    storage: path.join(os.tmpdir(), 'aiva-test', testDbName),
   },
 };

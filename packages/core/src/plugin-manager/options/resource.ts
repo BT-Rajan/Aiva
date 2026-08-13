@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { uid } from '@tachybase/utils';
+import { uid } from '@aiva/utils';
 
 import Application from '../../application';
 import { getExposeUrl } from '../clientStaticUtils';
@@ -12,7 +12,7 @@ export default {
   name: 'pm',
   actions: {
     async add(ctx, next) {
-      const app = ctx.tego as Application;
+      const app = ctx.aiva as Application;
       const { values = {} } = ctx.action.params;
       if (values?.packageName) {
         const args = [];
@@ -27,14 +27,14 @@ export default {
         }
         app.runAsCLI(['pm', 'add', values.packageName, ...args], { from: 'user' });
       } else if (ctx.file) {
-        const tmpDir = path.resolve(process.env.TEGO_RUNTIME_HOME, 'storage', 'tmp');
+        const tmpDir = path.resolve(process.env.AIVA_RUNTIME_HOME, 'storage', 'tmp');
         try {
           await fs.promises.mkdir(tmpDir, { recursive: true });
         } catch (error) {
           // empty
         }
         const tempFile = path.join(
-          process.env.TEGO_RUNTIME_HOME,
+          process.env.AIVA_RUNTIME_HOME,
           'storage/tmp',
           uid() + path.extname(ctx.file.originalname),
         );
@@ -47,7 +47,7 @@ export default {
       await next();
     },
     async update(ctx, next) {
-      const app = ctx.tego as Application;
+      const app = ctx.aiva as Application;
       const values = ctx.action.params.values || {};
       const args = [];
       if (values.registry) {
@@ -64,14 +64,14 @@ export default {
       }
       if (ctx.file) {
         values.packageName = ctx.request.body.packageName;
-        const tmpDir = path.resolve(process.env.TEGO_RUNTIME_HOME, 'storage', 'tmp');
+        const tmpDir = path.resolve(process.env.AIVA_RUNTIME_HOME, 'storage', 'tmp');
         try {
           await fs.promises.mkdir(tmpDir, { recursive: true });
         } catch (error) {
           // empty
         }
         const tempFile = path.join(
-          process.env.TEGO_RUNTIME_HOME,
+          process.env.AIVA_RUNTIME_HOME,
           'storage/tmp',
           uid() + path.extname(ctx.file.originalname),
         );
@@ -87,13 +87,13 @@ export default {
       if (!filterByTk) {
         ctx.throw(400, 'plugin name invalid');
       }
-      const pm = ctx.tego.pm;
+      const pm = ctx.aiva.pm;
       ctx.body = await pm.getNpmVersionList(filterByTk);
       await next();
     },
     async enable(ctx, next) {
       const { filterByTk } = ctx.action.params;
-      const app = ctx.tego as Application;
+      const app = ctx.aiva as Application;
       if (!filterByTk) {
         ctx.throw(400, 'plugin name invalid');
       }
@@ -106,7 +106,7 @@ export default {
       if (!filterByTk) {
         ctx.throw(400, 'plugin name invalid');
       }
-      const app = ctx.tego as Application;
+      const app = ctx.aiva as Application;
       app.runAsCLI(['pm', 'disable', filterByTk], { from: 'user' });
       ctx.body = filterByTk;
       await next();
@@ -116,15 +116,15 @@ export default {
       if (!filterByTk) {
         ctx.throw(400, 'plugin name invalid');
       }
-      const app = ctx.tego as Application;
+      const app = ctx.aiva as Application;
       app.runAsCLI(['pm', 'remove', filterByTk], { from: 'user' });
       ctx.body = filterByTk;
       await next();
     },
     async list(ctx, next) {
       const locale = ctx.getCurrentLocale();
-      const pm = ctx.tego.pm as PluginManager;
-      if (ctx.tego.name === 'main') {
+      const pm = ctx.aiva.pm as PluginManager;
+      if (ctx.aiva.name === 'main') {
         ctx.body = await pm.list({ locale, isPreset: false });
       } else {
         ctx.body = await pm.list({ locale, isPreset: false, subView: true });
@@ -159,7 +159,7 @@ export default {
     },
     async get(ctx, next) {
       const locale = ctx.getCurrentLocale();
-      const pm = ctx.tego.pm as PluginManager;
+      const pm = ctx.aiva.pm as PluginManager;
       const { filterByTk } = ctx.action.params;
       if (!filterByTk) {
         ctx.throw(400, 'plugin name invalid');

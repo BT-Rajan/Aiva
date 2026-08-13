@@ -1,5 +1,5 @@
-import TachybaseGlobal from '@tachybase/globals';
+import AivaGlobal from '@aiva/globals';
 
-const pgOnly = () => (TachybaseGlobal.settings.database.dialect === 'postgres' ? describe : describe.skip);
+const pgOnly = () => (AivaGlobal.settings.database.dialect === 'postgres' ? describe : describe.skip);
 
 export default pgOnly;

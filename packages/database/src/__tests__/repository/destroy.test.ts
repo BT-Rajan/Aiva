@@ -1,4 +1,4 @@
-import { Database } from '@tachybase/database';
+import { Database } from '@aiva/database';
 
 import { Collection } from '../../collection';
 import { mockDatabase } from '../index';

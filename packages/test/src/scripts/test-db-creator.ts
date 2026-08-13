@@ -1,7 +1,7 @@
 import http from 'node:http';
 import path from 'node:path';
 import url from 'node:url';
-import TachybaseGlobal from '@tachybase/globals';
+import AivaGlobal from '@aiva/globals';
 
 import dotenv from 'dotenv';
 import mariadb from 'mariadb';
@@ -58,11 +58,11 @@ class PostgresClient extends BaseClient<pg.Client> {
 
   async _createConnection(): Promise<pg.Client> {
     const client = new pg.Client({
-      host: TachybaseGlobal.settings.database.host,
-      port: TachybaseGlobal.settings.database.port,
-      user: TachybaseGlobal.settings.database.user,
-      password: TachybaseGlobal.settings.database.password,
-      database: TachybaseGlobal.settings.database.database,
+      host: AivaGlobal.settings.database.host,
+      port: AivaGlobal.settings.database.port,
+      user: AivaGlobal.settings.database.user,
+      password: AivaGlobal.settings.database.password,
+      database: AivaGlobal.settings.database.database,
     });
 
     await client.connect();
@@ -81,11 +81,11 @@ class MySQLClient extends BaseClient<any> {
 
   async _createConnection(): Promise<mysql.Connection> {
     return mysql.createConnection({
-      host: TachybaseGlobal.settings.database.host,
-      port: TachybaseGlobal.settings.database.port,
-      user: TachybaseGlobal.settings.database.user,
-      password: TachybaseGlobal.settings.database.password,
-      database: TachybaseGlobal.settings.database.database,
+      host: AivaGlobal.settings.database.host,
+      port: AivaGlobal.settings.database.port,
+      user: AivaGlobal.settings.database.user,
+      password: AivaGlobal.settings.database.password,
+      database: AivaGlobal.settings.database.database,
     });
   }
 }
@@ -101,11 +101,11 @@ class MariaDBClient extends BaseClient<any> {
 
   async _createConnection(): Promise<mariadb.Connection> {
     return await mariadb.createConnection({
-      host: TachybaseGlobal.settings.database.host,
-      port: TachybaseGlobal.settings.database.port,
-      user: TachybaseGlobal.settings.database.user,
-      password: TachybaseGlobal.settings.database.password,
-      database: TachybaseGlobal.settings.database.database,
+      host: AivaGlobal.settings.database.host,
+      port: AivaGlobal.settings.database.port,
+      user: AivaGlobal.settings.database.user,
+      password: AivaGlobal.settings.database.password,
+      database: AivaGlobal.settings.database.database,
     });
   }
 }

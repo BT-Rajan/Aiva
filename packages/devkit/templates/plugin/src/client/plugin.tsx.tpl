@@ -1,4 +1,4 @@
-import { Plugin } from '@tachybase/client';
+import { Plugin } from '@aiva/client';
 
 class Plugin{{{pascalCaseName}}} extends Plugin {
   async afterAdd() {}

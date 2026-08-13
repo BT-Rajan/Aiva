@@ -14,7 +14,7 @@ import {
   observer,
   ReactFC,
   toJS,
-} from '@tachybase/schema';
+} from '@aiva/schema';
 
 import { Modal, ModalProps } from 'antd';
 import { createPortal } from 'react-dom';

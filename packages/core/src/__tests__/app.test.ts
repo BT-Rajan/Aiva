@@ -1,5 +1,5 @@
-import { DataTypes } from '@tachybase/database';
-import { MockServer, mockServer } from '@tachybase/test';
+import { DataTypes } from '@aiva/database';
+import { MockServer, mockServer } from '@aiva/test';
 
 import { vi } from 'vitest';
 

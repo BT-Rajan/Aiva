@@ -2,9 +2,9 @@
 
 ## Purpose / 目的
 
-Establish consistent frontend development patterns and best practices for Tego core framework.
+Establish consistent frontend development patterns and best practices for Aiva core framework.
 
-为 Tego 核心框架建立一致的前端开发模式和最佳实践。
+为 Aiva 核心框架建立一致的前端开发模式和最佳实践。
 
 ## When to Use This Guide / 何时使用此指南
 
@@ -63,7 +63,7 @@ export const Button: React.FC<ButtonProps> = ({
 ### Schema Components / Schema 组件
 
 ```typescript
-import { SchemaComponent } from '@tego/components';
+import { SchemaComponent } from '@aiva/components';
 
 const schema = {
   type: 'void',

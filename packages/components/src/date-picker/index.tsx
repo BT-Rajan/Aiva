@@ -1,4 +1,4 @@
-import { connect, mapProps, mapReadPretty } from '@tachybase/schema';
+import { connect, mapProps, mapReadPretty } from '@aiva/schema';
 
 import { DatePicker as AntdDatePicker } from 'antd';
 import { DatePickerProps as AntdDatePickerProps } from 'antd/es/date-picker';

@@ -1,4 +1,4 @@
-import { connect, mapProps, mapReadPretty } from '@tachybase/schema';
+import { connect, mapProps, mapReadPretty } from '@aiva/schema';
 
 import { TimePicker as AntdTimePicker, TimePickerProps as AntdTimePickerProps, TimeRangePickerProps } from 'antd';
 import dayjs from 'dayjs';

@@ -11,7 +11,7 @@ import {
   Schema,
   useField,
   useFieldSchema,
-} from '@tachybase/schema';
+} from '@aiva/schema';
 
 import { Input, Table } from 'antd';
 import { ColumnsType } from 'antd/es/table';

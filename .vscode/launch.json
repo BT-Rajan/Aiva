@@ -72,7 +72,7 @@
       "request": "launch",
       "name": "Debug Migration",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["run", "--inspect-brk", "tachybase", "migrator", "up"],
+      "runtimeArgs": ["run", "--inspect-brk", "aiva", "migrator", "up"],
       "skipFiles": ["<node_internals>/**"],
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen"

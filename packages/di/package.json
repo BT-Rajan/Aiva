@@ -1,20 +1,20 @@
 {
-  "name": "@tachybase/di",
+  "name": "@aiva/di",
   "version": "1.6.17",
   "description": "",
-  "homepage": "https://github.com/tegojs/tego#readme",
+  "homepage": "https://github.com/BT-Rajan/Aiva#readme",
   "bugs": {
-    "url": "https://github.com/tegojs/tego/issues"
+    "url": "https://github.com/BT-Rajan/Aiva/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tegojs/tego",
+    "url": "https://github.com/BT-Rajan/Aiva",
     "directory": "packages/di"
   },
   "license": "Apache-2.0",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
   "dependencies": {
-    "@tachybase/utils": "workspace:*"
+    "@aiva/utils": "workspace:*"
   }
 }

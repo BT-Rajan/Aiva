@@ -1,7 +1,7 @@
-export { default as actions, DEFAULT_PAGE, DEFAULT_PER_PAGE, utils } from '@tachybase/actions';
-export type { Context, Next } from '@tachybase/actions';
-export { Cache, CacheManager } from '@tachybase/cache';
-export type { BloomFilter } from '@tachybase/cache';
+export { default as actions, DEFAULT_PAGE, DEFAULT_PER_PAGE, utils } from '@aiva/actions';
+export type { Context, Next } from '@aiva/actions';
+export { Cache, CacheManager } from '@aiva/cache';
+export type { BloomFilter } from '@aiva/cache';
 export {
   ArrayFieldRepository,
   BaseError,
@@ -48,7 +48,7 @@ export {
   snakeCase,
   traverseJSON,
   where,
-} from '@tachybase/database';
+} from '@aiva/database';
 export type {
   BaseColumnFieldOptions,
   BaseFieldOptions,
@@ -75,7 +75,7 @@ export type {
   Transactionable,
   UpdateOptions,
   WhereOptions,
-} from '@tachybase/database';
+} from '@aiva/database';
 export {
   AppSupervisor,
   Application,
@@ -87,9 +87,9 @@ export {
   PluginManager,
   WSServer,
   AesEncryptor,
-} from '@tego/core';
-export type { AppLoggerOptions, ApplicationOptions, InstallOptions, PluginOptions } from '@tego/core';
-export { AuthError, AuthErrorCode, AuthManager, BaseAuth } from '@tachybase/auth';
+} from '@aiva/core';
+export type { AppLoggerOptions, ApplicationOptions, InstallOptions, PluginOptions } from '@aiva/core';
+export { AuthError, AuthErrorCode, AuthManager, BaseAuth } from '@aiva/auth';
 export type {
   AuthConfig,
   Authenticator,
@@ -102,8 +102,8 @@ export type {
   TokenPolicyConfig,
   UserStatusCheckResult,
   UserStatusCache,
-} from '@tachybase/auth';
-export { Action, App, Container, Controller, Db, Inject, InjectLog, Service } from '@tachybase/di';
+} from '@aiva/auth';
+export { Action, App, Container, Controller, Db, Inject, InjectLog, Service } from '@aiva/di';
 export {
   AsyncEmitter,
   CollectionsGraph,
@@ -124,14 +124,14 @@ export {
   toFixedByStep,
   tval,
   uid,
-} from '@tachybase/utils';
-export type { Constructable, Constructable as Constructor } from '@tachybase/utils';
-export { Logger, getLoggerFilePath, getLoggerTransport } from '@tachybase/logger';
-export type { LoggerOptions, SystemLogger } from '@tachybase/logger';
-export { appendArrayColumn, evaluate, evaluators } from '@tachybase/evaluators';
-export type { Evaluator } from '@tachybase/evaluators';
-export { Resourcer } from '@tachybase/resourcer';
-export type { ActionParams, HandlerType, ResourceOptions } from '@tachybase/resourcer';
+} from '@aiva/utils';
+export type { Constructable, Constructable as Constructor } from '@aiva/utils';
+export { Logger, getLoggerFilePath, getLoggerTransport } from '@aiva/logger';
+export type { LoggerOptions, SystemLogger } from '@aiva/logger';
+export { appendArrayColumn, evaluate, evaluators } from '@aiva/evaluators';
+export type { Evaluator } from '@aiva/evaluators';
+export { Resourcer } from '@aiva/resourcer';
+export type { ActionParams, HandlerType, ResourceOptions } from '@aiva/resourcer';
 export {
   DataSourceCollection,
   CollectionManager,
@@ -140,7 +140,7 @@ export {
   SequelizeDataSource,
   joinCollectionName,
   parseCollectionName,
-} from '@tachybase/data-source';
-export type { DataSourceCollectionOptions, ICollection, IField, IRepository } from '@tachybase/data-source';
-export { ACL, ACLResource, type ACLResourceActions, ACLRole, NoPermissionError } from '@tachybase/acl';
-export type { AvailableActionOptions, AvailableStrategyOptions, RoleActionParams } from '@tachybase/acl';
+} from '@aiva/data-source';
+export type { DataSourceCollectionOptions, ICollection, IField, IRepository } from '@aiva/data-source';
+export { ACL, ACLResource, type ACLResourceActions, ACLRole, NoPermissionError } from '@aiva/acl';
+export type { AvailableActionOptions, AvailableStrategyOptions, RoleActionParams } from '@aiva/acl';

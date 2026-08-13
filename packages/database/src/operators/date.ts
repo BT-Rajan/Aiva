@@ -1,4 +1,4 @@
-import { parseDate } from '@tachybase/utils';
+import { parseDate } from '@aiva/utils';
 
 import { Op } from 'sequelize';
 

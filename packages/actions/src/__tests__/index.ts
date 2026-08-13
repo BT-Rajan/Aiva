@@ -1,5 +1,5 @@
-import Database, { CollectionOptions, mockDatabase } from '@tachybase/database';
-import { Handlers, ResourceOptions, Resourcer } from '@tachybase/resourcer';
+import Database, { CollectionOptions, mockDatabase } from '@aiva/database';
+import { Handlers, ResourceOptions, Resourcer } from '@aiva/resourcer';
 
 import Koa from 'koa';
 import bodyParser from 'koa-bodyparser';

@@ -9,9 +9,9 @@ export const defineLoader = (
   lookingPaths: string[],
 ): LoaderFunction =>
   function (request, parent, isMain) {
-    // 使用白名单拦截，以及所有符合 '@tachybase/' 前缀的包
+    // 使用白名单拦截，以及所有符合 '@aiva/' 前缀的包
     // TODO 未来支持动态的前缀判定或者更严格的判定
-    if (whitelists.has(request) || request.startsWith('@tachybase/') || request.startsWith('@tego/')) {
+    if (whitelists.has(request) || request.startsWith('@aiva/') || request.startsWith('@aiva/')) {
       try {
         const resolvedFromApp = require.resolve(request, { paths: lookingPaths });
         return originalLoad(resolvedFromApp, parent, isMain);
@@ -46,7 +46,7 @@ export const defineResolver = (
   lookingPaths: string[],
 ) => {
   return function resolveRequest(request: string): string {
-    if (whitelists.has(request) || request.startsWith('@tachybase/') || request.startsWith('@tego/')) {
+    if (whitelists.has(request) || request.startsWith('@aiva/') || request.startsWith('@aiva/')) {
       try {
         return originalResolve(request, { paths: lookingPaths });
       } catch (err: any) {

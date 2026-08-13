@@ -1,5 +1,5 @@
 import React from 'react';
-import { connect, mapReadPretty } from '@tachybase/schema';
+import { connect, mapReadPretty } from '@aiva/schema';
 
 import { Input } from 'antd';
 import { PasswordProps } from 'antd/lib/input';

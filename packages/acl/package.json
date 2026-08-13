@@ -1,23 +1,23 @@
 {
-  "name": "@tachybase/acl",
+  "name": "@aiva/acl",
   "version": "1.6.17",
   "description": "",
-  "homepage": "https://github.com/tegojs/tego#readme",
+  "homepage": "https://github.com/BT-Rajan/Aiva#readme",
   "bugs": {
-    "url": "https://github.com/tegojs/tego/issues"
+    "url": "https://github.com/BT-Rajan/Aiva/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tegojs/tego",
+    "url": "https://github.com/BT-Rajan/Aiva",
     "directory": "packages/acl"
   },
   "license": "Apache-2.0",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
   "dependencies": {
-    "@tachybase/actions": "workspace:*",
-    "@tachybase/resourcer": "workspace:*",
-    "@tachybase/utils": "workspace:*",
+    "@aiva/actions": "workspace:*",
+    "@aiva/resourcer": "workspace:*",
+    "@aiva/utils": "workspace:*",
     "koa-compose": "^4.1.0",
     "lodash": "4.17.21",
     "minimatch": "^5.1.6"

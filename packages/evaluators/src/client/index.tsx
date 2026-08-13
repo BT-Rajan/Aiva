@@ -1,4 +1,4 @@
-import { Registry } from '@tachybase/utils/client';
+import { Registry } from '@aiva/utils/client';
 
 import formulajs from './engines/formulajs';
 import string from './engines/string';

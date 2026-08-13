@@ -1,4 +1,4 @@
-import { CacheManager, CacheManagerOptions } from '@tachybase/cache';
+import { CacheManager, CacheManagerOptions } from '@aiva/cache';
 
 import Application from '../application';
 

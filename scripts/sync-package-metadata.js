@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = process.cwd();
-const REPO_URL = 'https://github.com/tegojs/tego';
+const REPO_URL = 'https://github.com/BT-Rajan/Aiva';
 const BUGS_URL = `${REPO_URL}/issues`;
 const HOMEPAGE = `${REPO_URL}#readme`;
 const DIRECTORY_PLACEHOLDER = '__TODO_FILL_REPOSITORY_DIRECTORY__';

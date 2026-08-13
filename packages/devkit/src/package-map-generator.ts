@@ -103,7 +103,7 @@ function getPackagePaths() {
   return pkgs;
 }
 
-export function resolveTachybasePackagesAlias(config) {
+export function resolveAivaPackagesAlias(config) {
   const pkgs = getPackagePaths();
   for (const [pkg, dir] of pkgs) {
     config.module.rules.get('ts-in-node_modules').include.add(dir);
@@ -116,7 +116,7 @@ function getNodeModulesPath(packageDir) {
   return join(node_modules_dir, packageDir);
 }
 export class IndexGenerator {
-  tachybaseDir = getNodeModulesPath('@tachybase');
+  aivaDir = getNodeModulesPath('@aiva');
 
   constructor(outputPath, pluginsPath) {
     this.outputPath = outputPath;

@@ -1,25 +1,25 @@
-import TachybaseGlobal from '@tachybase/globals';
-import { Plugin, PluginManager } from '@tego/core';
+import AivaGlobal from '@aiva/globals';
+import { Plugin, PluginManager } from '@aiva/core';
 
 import _ from 'lodash';
 
 export class PluginPresets extends Plugin {
   getBuiltInPlugins() {
-    if (!TachybaseGlobal.settings.presets.builtinPlugins) {
+    if (!AivaGlobal.settings.presets.builtinPlugins) {
       throw new Error(
         'presets.builtinPlugins is not defined! Please refer to the settings.js file for the correct configuration.',
       );
     }
-    return TachybaseGlobal.settings.presets.builtinPlugins;
+    return AivaGlobal.settings.presets.builtinPlugins;
   }
 
   getExternalPlugins() {
-    if (!TachybaseGlobal.settings.presets.externalPlugins) {
+    if (!AivaGlobal.settings.presets.externalPlugins) {
       throw new Error(
         'presets.externalPlugins is not defined! Please refer to the settings.js file for the correct configuration.',
       );
     }
-    return TachybaseGlobal.settings.presets.externalPlugins.reduce(
+    return AivaGlobal.settings.presets.externalPlugins.reduce(
       (acc, cur) => {
         if (cur.enabledByDefault) {
           acc.installedPlugins.push(cur.name);
@@ -183,7 +183,7 @@ export class PluginPresets extends Plugin {
     if (this.app.name === 'main') {
       return [];
     }
-    return TachybaseGlobal.settings.misc.forbidSubAppPlugins;
+    return AivaGlobal.settings.misc.forbidSubAppPlugins;
   }
   // 从环境变量读取禁止子应用装载的插件
   async forbidSubAppPlugin() {

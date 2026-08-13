@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { observable, Observer, ReactFC } from '@tachybase/schema';
+import { observable, Observer, ReactFC } from '@aiva/schema';
 
 import { createPortal } from 'react-dom';
 

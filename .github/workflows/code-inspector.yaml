@@ -1,4 +1,4 @@
-# 本文件 tego 与 tego-standard 保持同步, 但是两边 test 命令有微小差异
+# 本文件 aiva 与 aiva-standard 保持同步, 但是两边 test 命令有微小差异
 name: Code Inspector
 
 on:

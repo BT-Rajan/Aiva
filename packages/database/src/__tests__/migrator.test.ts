@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import { Database, Migration, mockDatabase } from '@tachybase/database';
+import { Database, Migration, mockDatabase } from '@aiva/database';
 
 import { vi } from 'vitest';
 

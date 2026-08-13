@@ -15,7 +15,7 @@ Unit tests focus on testing individual functions, methods, or components in isol
 
 ```typescript
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mockDatabase } from '@tachybase/test';
+import { mockDatabase } from '@aiva/test';
 
 describe('MyFeature', () => {
   let db;

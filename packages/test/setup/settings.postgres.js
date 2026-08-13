@@ -1,6 +1,6 @@
-const defaultSettings = require('../../tego/presets/settings');
+const defaultSettings = require('../../aiva/presets/settings');
 
-/** @type {import('@tachybase/globals').Settings} */
+/** @type {import('@aiva/globals').Settings} */
 module.exports = {
   ...defaultSettings,
 
@@ -14,8 +14,8 @@ module.exports = {
     host: 'localhost',
     port: 5432,
     database: 'postgres',
-    user: 'tachybase',
-    password: 'tachybase',
+    user: 'aiva',
+    password: 'aiva',
     underscored: false,
     timezone: '+00:00',
     ssl: {

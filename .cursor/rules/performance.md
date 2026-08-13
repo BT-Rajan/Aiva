@@ -1,8 +1,8 @@
 # Performance Optimization Guidelines / 性能优化指南
 
-This document provides performance optimization guidelines for the Tego project.
+This document provides performance optimization guidelines for the Aiva project.
 
-本文档提供 Tego 项目的性能优化指南。
+本文档提供 Aiva 项目的性能优化指南。
 
 ## Quick Navigation / 快速导航
 

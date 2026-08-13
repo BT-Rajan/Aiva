@@ -115,21 +115,21 @@ import { useRequest } from 'ahooks'
 import dayjs from 'dayjs'
 
 // 3. Internal project imports - Core packages / 项目内部导入 - 核心包
-import { Application } from '@tego/core'
-import { Plugin, useAPIClient } from '@tego/client'
-import { Server } from '@tego/server'
+import { Application } from '@aiva/core'
+import { Plugin, useAPIClient } from '@aiva/client'
+import { Server } from '@aiva/server'
 
 // 3. Internal project imports - Functional modules / 项目内部导入 - 功能模块
-import { Database } from '@tachybase/database'
-import { AuthManager } from '@tachybase/auth'
-import { CacheManager } from '@tachybase/cache'
+import { Database } from '@aiva/database'
+import { AuthManager } from '@aiva/auth'
+import { CacheManager } from '@aiva/cache'
 import { UserService } from '../services/UserService'
 import { formatDate } from '../utils/date'
 
 // 4. Type imports / 类型导入
 import type { User } from '../types'
-import type { ApplicationOptions } from '@tego/core'
-import type { APIClientOptions } from '@tego/client'
+import type { ApplicationOptions } from '@aiva/core'
+import type { APIClientOptions } from '@aiva/client'
 ```
 
 ## Code Style / 代码风格

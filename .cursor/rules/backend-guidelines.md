@@ -2,9 +2,9 @@
 
 ## Purpose / 目的
 
-Establish consistent backend development patterns and best practices for Tego core framework.
+Establish consistent backend development patterns and best practices for Aiva core framework.
 
-为 Tego 核心框架建立一致的后端开发模式和最佳实践。
+为 Aiva 核心框架建立一致的后端开发模式和最佳实践。
 
 ## When to Use This Guide / 何时使用此指南
 
@@ -62,7 +62,7 @@ packages/server/src/
 ### 1. Application Class / Application 类
 
 ```typescript
-import { Application } from '@tego/core';
+import { Application } from '@aiva/core';
 
 const app = new Application({
   database: {
@@ -77,7 +77,7 @@ await app.load();
 ### 2. Database Operations / 数据库操作
 
 ```typescript
-import { Database } from '@tachybase/database';
+import { Database } from '@aiva/database';
 
 const db = new Database({
   dialect: 'postgres',
@@ -96,7 +96,7 @@ db.defineCollection({
 ### 3. Dependency Injection / 依赖注入
 
 ```typescript
-import { Container } from '@tachybase/di';
+import { Container } from '@aiva/di';
 
 const container = new Container();
 

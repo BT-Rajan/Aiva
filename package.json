@@ -1,36 +1,36 @@
 {
-  "name": "tego",
+  "name": "aiva",
   "version": "1.6.17",
   "private": true,
-  "homepage": "https://github.com/tegojs/tego#readme",
+  "homepage": "https://github.com/BT-Rajan/Aiva#readme",
   "bugs": {
-    "url": "https://github.com/tegojs/tego/issues"
+    "url": "https://github.com/BT-Rajan/Aiva/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tegojs/tego"
+    "url": "https://github.com/BT-Rajan/Aiva"
   },
   "license": "Apache-2.0",
   "scripts": {
-    "build": "tegod build",
-    "clean": "tegod clean",
-    "dev": "tegod dev",
-    "e2e": "tegod e2e",
+    "build": "aivad build",
+    "clean": "aivad clean",
+    "dev": "aivad dev",
+    "e2e": "aivad e2e",
     "preinstall": "npx only-allow pnpm",
-    "postinstall": "tegod postinstall",
+    "postinstall": "aivad postinstall",
     "lint": "oxlint",
     "metadata:sync": "node scripts/sync-package-metadata.js",
-    "pm": "tegod pm",
+    "pm": "aivad pm",
     "prepare": "husky",
     "settings:update": "node scripts/update-settings.js",
-    "start": "tego start",
-    "tego": "tego",
-    "tegod": "tegod",
+    "start": "aiva start",
+    "aiva": "aiva",
+    "aivad": "aivad",
     "test": "vitest run",
-    "tg": "tegod",
-    "tgi": "tegod install",
-    "tgu": "tegod upgrade",
-    "ui": "tegod ui"
+    "tg": "aivad",
+    "tgi": "aivad install",
+    "tgu": "aivad upgrade",
+    "ui": "aivad ui"
   },
   "lint-staged": {
     "*.{js,json,sql,ts,tsx}": [
@@ -47,8 +47,8 @@
     "@ianvs/prettier-plugin-sort-imports": "^4.7.0",
     "@inquirer/prompts": "^7.8.6",
     "@playwright/test": "^1.55.0",
-    "@tachybase/test": "workspace:*",
-    "@tego/devkit": "workspace:*",
+    "@aiva/test": "workspace:*",
+    "@aiva/devkit": "workspace:*",
     "@types/node": "20.17.10",
     "@types/react": "~18.3.23",
     "@vitest/coverage-v8": "3.2.4",
@@ -63,7 +63,7 @@
     "pretty-quick": "^4.2.2",
     "react": "~18.3.1",
     "react-dom": "~18.3.1",
-    "tego": "workspace:*",
+    "aiva": "workspace:*",
     "tsx": "^4.20.5",
     "vitest": "^3.2.4"
   },

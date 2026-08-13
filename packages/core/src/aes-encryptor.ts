@@ -67,13 +67,13 @@ export class AesEncryptor {
   }
 
   static async getKeyPath(appName: string) {
-    const appKeyPath = path.resolve(process.env.TEGO_RUNTIME_HOME, 'storage', 'apps', appName, 'aes_key.dat');
+    const appKeyPath = path.resolve(process.env.AIVA_RUNTIME_HOME, 'storage', 'apps', appName, 'aes_key.dat');
     const appKeyExists = await fs.exists(appKeyPath);
     if (appKeyExists) {
       return appKeyPath;
     }
     const envKeyPath = path.resolve(
-      process.env.TEGO_RUNTIME_HOME,
+      process.env.AIVA_RUNTIME_HOME,
       'storage',
       'environment-variables',
       appName,

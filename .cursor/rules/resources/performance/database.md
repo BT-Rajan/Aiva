@@ -56,7 +56,7 @@ const posts = await db.getRepository('posts').find(); // Could be thousands / �
 ## Caching / 缓存
 
 ```typescript
-import { Cache } from '@tachybase/cache';
+import { Cache } from '@aiva/cache';
 
 // Cache expensive queries / 缓存昂贵的查询
 const cacheKey = `user:${userId}`;

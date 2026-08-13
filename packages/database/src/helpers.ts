@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import TachybaseGlobal from '@tachybase/globals';
+import AivaGlobal from '@aiva/globals';
 
 import semver from 'semver';
 
@@ -42,11 +42,11 @@ function getValueOrFileContent(value?: string | boolean) {
 
 function extractSSLOptionsFromEnv() {
   return Promise.all([
-    getValueOrFileContent(TachybaseGlobal.settings.database.ssl?.mode),
-    getValueOrFileContent(TachybaseGlobal.settings.database.ssl?.ca),
-    getValueOrFileContent(TachybaseGlobal.settings.database.ssl?.key),
-    getValueOrFileContent(TachybaseGlobal.settings.database.ssl?.cert),
-    getValueOrFileContent(TachybaseGlobal.settings.database.ssl?.rejectUnauthorized),
+    getValueOrFileContent(AivaGlobal.settings.database.ssl?.mode),
+    getValueOrFileContent(AivaGlobal.settings.database.ssl?.ca),
+    getValueOrFileContent(AivaGlobal.settings.database.ssl?.key),
+    getValueOrFileContent(AivaGlobal.settings.database.ssl?.cert),
+    getValueOrFileContent(AivaGlobal.settings.database.ssl?.rejectUnauthorized),
   ]).then(([mode, ca, key, cert, rejectUnauthorized]) => {
     const sslOptions = {};
 
@@ -62,18 +62,18 @@ function extractSSLOptionsFromEnv() {
 
 export async function parseDatabaseOptionsFromEnv(): Promise<IDatabaseOptions> {
   const databaseOptions: IDatabaseOptions = {
-    logging: TachybaseGlobal.settings.database.logging ? customLogger : false,
-    dialect: TachybaseGlobal.settings.database.dialect,
-    storage: TachybaseGlobal.settings.database.storage,
-    username: TachybaseGlobal.settings.database.user,
-    password: TachybaseGlobal.settings.database.password,
-    database: TachybaseGlobal.settings.database.database,
-    host: TachybaseGlobal.settings.database.host,
-    port: TachybaseGlobal.settings.database.port,
-    timezone: TachybaseGlobal.settings.database.timezone,
-    tablePrefix: TachybaseGlobal.settings.database.tablePrefix,
-    schema: TachybaseGlobal.settings.database.schema,
-    underscored: TachybaseGlobal.settings.database.underscored,
+    logging: AivaGlobal.settings.database.logging ? customLogger : false,
+    dialect: AivaGlobal.settings.database.dialect,
+    storage: AivaGlobal.settings.database.storage,
+    username: AivaGlobal.settings.database.user,
+    password: AivaGlobal.settings.database.password,
+    database: AivaGlobal.settings.database.database,
+    host: AivaGlobal.settings.database.host,
+    port: AivaGlobal.settings.database.port,
+    timezone: AivaGlobal.settings.database.timezone,
+    tablePrefix: AivaGlobal.settings.database.tablePrefix,
+    schema: AivaGlobal.settings.database.schema,
+    underscored: AivaGlobal.settings.database.underscored,
   };
 
   const sslOptions = await extractSSLOptionsFromEnv();

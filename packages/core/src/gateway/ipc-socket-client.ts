@@ -1,6 +1,6 @@
 import * as events from 'node:events';
 import net from 'node:net';
-import { createConsoleLogger, Logger } from '@tachybase/logger';
+import { createConsoleLogger, Logger } from '@aiva/logger';
 
 import xpipe from 'xpipe';
 

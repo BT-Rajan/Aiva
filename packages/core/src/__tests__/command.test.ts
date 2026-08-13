@@ -1,4 +1,4 @@
-import { mockDatabase } from '@tachybase/database';
+import { mockDatabase } from '@aiva/database';
 
 import Application, { ApplicationOptions } from '../application';
 

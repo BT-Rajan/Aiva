@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import TachybaseGlobal from '@tachybase/globals';
+import AivaGlobal from '@aiva/globals';
 
 import dayjs from 'dayjs';
 
@@ -24,11 +24,11 @@ export default (app: Application) => {
     .option('--on [on]')
     .action(async (name, options) => {
       const pkg = options.pkg;
-      const pluginPaths = TachybaseGlobal.getInstance().get<string[]>('PLUGIN_PATHS');
+      const pluginPaths = AivaGlobal.getInstance().get<string[]>('PLUGIN_PATHS');
       const dir = await findRealPathFromPaths(pluginPaths, pkg);
       const filename = resolve(
         dir,
-        pkg === '@tego/core' ? 'src' : 'src/server',
+        pkg === '@aiva/core' ? 'src' : 'src/server',
         'migrations',
         `${dayjs().format('YYYYMMDDHHmmss')}-${name}.ts`,
       );
@@ -36,7 +36,7 @@ export default (app: Application) => {
       const keys: any[] = version.split('.');
       keys.push(1 * keys.pop() + 1);
       const nextVersion = keys.join('.');
-      const from = pkg === '@tego/core' ? `../migration` : '@tego/core';
+      const from = pkg === '@aiva/core' ? `../migration` : '@aiva/core';
       const data = `import { Migration } from '${from}';
 
 export default class extends Migration {

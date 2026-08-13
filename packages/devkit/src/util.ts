@@ -185,7 +185,7 @@ export async function updateJsonFile(target: string, fn: any) {
 }
 
 export function generateAppDir() {
-  const defaultServerRoot = join(process.cwd(), 'node_modules', 'tego');
+  const defaultServerRoot = join(process.cwd(), 'node_modules', 'aiva');
   const defaultClientRoot = join(process.cwd(), 'apps/web');
   process.env.APP_SERVER_ROOT = process.env.APP_SERVER_ROOT || defaultServerRoot;
   process.env.APP_CLIENT_ROOT = process.env.APP_CLIENT_ROOT || defaultClientRoot;
@@ -211,11 +211,11 @@ export async function genTsConfigPaths() {
       paths[`${packageJsonName}/client`] = [`${relativePath}/src/client`];
       paths[`${packageJsonName}/package.json`] = [`${relativePath}/package.json`];
       paths[packageJsonName] = [`${relativePath}/src`];
-      if (packageJsonName === '@tachybase/test') {
+      if (packageJsonName === '@aiva/test') {
         paths[`${packageJsonName}/server`] = [`${relativePath}/src/server`];
         paths[`${packageJsonName}/e2e`] = [`${relativePath}/src/e2e`];
       }
-      if (packageJsonName === '@tachybase/plugin-workflow-test') {
+      if (packageJsonName === '@aiva/plugin-workflow-test') {
         paths[`${packageJsonName}/e2e`] = [`${relativePath}/src/e2e`];
       }
     }),
@@ -229,12 +229,12 @@ export async function genTsConfigPaths() {
 
 export function generatePlaywrightPath(clean = false) {
   try {
-    const playwright = resolve(process.env.TEGO_RUNTIME_HOME!, 'storage/playwright/tests');
+    const playwright = resolve(process.env.AIVA_RUNTIME_HOME!, 'storage/playwright/tests');
     if (clean && _existsSync(playwright)) {
       rmSync(dirname(playwright), { force: true, recursive: true });
     }
     if (!_existsSync(playwright)) {
-      const testPkg = require.resolve('@tachybase/test/package.json');
+      const testPkg = require.resolve('@aiva/test/package.json');
       _cpSync(resolve(dirname(testPkg), 'playwright/tests'), playwright, { recursive: true });
     }
   } catch (error) {
@@ -256,14 +256,14 @@ export function initEnv() {
     MFSU_AD: 'none',
     WS_PATH: '/ws',
     SOCKET_PATH: 'storage/gateway.sock',
-    PLUGIN_PACKAGE_PREFIX: '@tachybase/plugin-,@tachybase/module-',
+    PLUGIN_PACKAGE_PREFIX: '@aiva/plugin-,@aiva/module-',
     SERVER_TSCONFIG_PATH: './tsconfig.server.json',
     PLAYWRIGHT_AUTH_FILE: 'storage/playwright/.auth/admin.json',
     PLUGIN_STATICS_PATH: '/static/plugins/',
     APP_SERVER_BASE_URL: '',
     APP_PUBLIC_PATH: '/',
-    TEGO_HOME: join(os.homedir(), '.tego'),
-    TEGO_RUNTIME_NAME: 'current',
+    AIVA_HOME: join(os.homedir(), '.aiva'),
+    AIVA_RUNTIME_NAME: 'current',
     IS_DEV_CMD: '1',
   };
 
@@ -299,11 +299,11 @@ export function initEnv() {
   }
 
   if (
-    !process.env.TEGO_RUNTIME_HOME &&
-    !process.env.TEGO_RUNTIME_NAME &&
+    !process.env.AIVA_RUNTIME_HOME &&
+    !process.env.AIVA_RUNTIME_NAME &&
     _existsSync(resolve(process.cwd(), 'storage'))
   ) {
-    process.env.TEGO_RUNTIME_HOME = process.cwd();
+    process.env.AIVA_RUNTIME_HOME = process.cwd();
   }
 
   for (const key in env) {
@@ -313,8 +313,8 @@ export function initEnv() {
     }
   }
 
-  if (!process.env.TEGO_RUNTIME_HOME) {
-    process.env.TEGO_RUNTIME_HOME = join(process.env.TEGO_HOME!, process.env.TEGO_RUNTIME_NAME!);
+  if (!process.env.AIVA_RUNTIME_HOME) {
+    process.env.AIVA_RUNTIME_HOME = join(process.env.AIVA_HOME!, process.env.AIVA_RUNTIME_NAME!);
   }
 
   if (!process.env.__env_modified__ && process.env.APP_PUBLIC_PATH) {

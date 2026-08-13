@@ -1,4 +1,4 @@
-import actions, { Context } from '@tachybase/actions';
+import actions, { Context } from '@aiva/actions';
 
 import { getRepositoryFromParams } from './utils';
 

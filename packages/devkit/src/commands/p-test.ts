@@ -22,7 +22,7 @@ async function runApp(dir: string, index = 0) {
   // 一个进程需要占用两个端口? (一个是应用端口，一个是 socket 端口)
   index = index * 2;
   const { Client } = require('pg');
-  const database = `tachybase${index}`;
+  const database = `aiva${index}`;
   const client = new Client({
     host: config['DB_HOST'],
     port: Number(config['DB_PORT']),
@@ -34,7 +34,7 @@ async function runApp(dir: string, index = 0) {
   await client.query(`DROP DATABASE IF EXISTS "${database}"`);
   await client.query(`CREATE DATABASE "${database}";`);
   await client.end();
-  return execa('pnpm', ['tachybase', 'e2e', 'test', dir, '--skip-reporter'], {
+  return execa('pnpm', ['aiva', 'e2e', 'test', dir, '--skip-reporter'], {
     shell: true,
     stdio: 'inherit',
     env: {
@@ -44,7 +44,7 @@ async function runApp(dir: string, index = 0) {
       APP_BASE_URL: undefined,
       APP_ENV: 'production',
       APP_PORT: 20000 + index + '',
-      DB_DATABASE: `tachybase${index}`,
+      DB_DATABASE: `aiva${index}`,
       SOCKET_PATH: `storage/e2e/gateway-e2e-${index}.sock`,
       PLAYWRIGHT_AUTH_FILE: `storage/playwright/.auth/admin-${index}.json`,
     },
@@ -52,7 +52,7 @@ async function runApp(dir: string, index = 0) {
 }
 
 export async function pTest(options: any) {
-  const dir = resolve(process.env.TEGO_RUNTIME_HOME!, 'storage/e2e');
+  const dir = resolve(process.env.AIVA_RUNTIME_HOME!, 'storage/e2e');
 
   if (!existsSync(dir)) {
     mkdirSync(dir, { recursive: true });

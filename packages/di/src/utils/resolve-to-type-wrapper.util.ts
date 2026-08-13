@@ -1,4 +1,4 @@
-import { Constructable } from '@tachybase/utils';
+import { Constructable } from '@aiva/utils';
 
 import { Token } from '../token.class';
 import { ServiceIdentifier } from '../types/service-identifier.type';

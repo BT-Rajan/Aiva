@@ -3,12 +3,12 @@ import { IncomingMessage, ServerResponse } from 'node:http';
 import { basename, resolve } from 'node:path';
 import { RecordableHistogram } from 'node:perf_hooks';
 import { EventEmitter } from 'node:stream';
-import { registerActions } from '@tachybase/actions';
-import { actions as authActions, AuthManager, AuthManagerOptions } from '@tachybase/auth';
-import { Cache, CacheManager, CacheManagerOptions } from '@tachybase/cache';
-import { DataSourceManager, SequelizeDataSource } from '@tachybase/data-source';
-import Database, { CollectionOptions, IDatabaseOptions } from '@tachybase/database';
-import { ContainerInstance } from '@tachybase/di';
+import { registerActions } from '@aiva/actions';
+import { actions as authActions, AuthManager, AuthManagerOptions } from '@aiva/auth';
+import { Cache, CacheManager, CacheManagerOptions } from '@aiva/cache';
+import { DataSourceManager, SequelizeDataSource } from '@aiva/data-source';
+import Database, { CollectionOptions, IDatabaseOptions } from '@aiva/database';
+import { ContainerInstance } from '@aiva/di';
 import {
   createLogger,
   createSystemLogger,
@@ -17,8 +17,8 @@ import {
   RequestLoggerOptions,
   SystemLogger,
   SystemLoggerOptions,
-} from '@tachybase/logger';
-import { ResourceOptions, Resourcer } from '@tachybase/resourcer';
+} from '@aiva/logger';
+import { ResourceOptions, Resourcer } from '@aiva/resourcer';
 import {
   applyMixins,
   AsyncEmitter,
@@ -27,7 +27,7 @@ import {
   importModule,
   Toposort,
   ToposortOptions,
-} from '@tachybase/utils';
+} from '@aiva/utils';
 
 import { Command, CommanderError, CommandOptions, ParseOptions } from 'commander';
 import { globSync } from 'glob';
@@ -86,7 +86,7 @@ export { Logger } from 'winston';
 export type PluginType = string | typeof Plugin;
 export type PluginConfiguration = PluginType | [PluginType, any];
 
-declare module '@tachybase/resourcer' {
+declare module '@aiva/resourcer' {
   interface ResourcerContext {
     app?: Application;
   }
@@ -130,7 +130,7 @@ declare module 'koa' {
 
 declare module 'koa' {
   interface ExtendableContext {
-    tego: Application;
+    aiva: Application;
     db: Database;
     cache: Cache;
     resourcer: Resourcer;
@@ -644,7 +644,7 @@ export class Application extends EventEmitter implements AsyncEmitter {
   }
 
   protected createCLI() {
-    const command = new AppCommand('tachybase')
+    const command = new AppCommand('aiva')
       .usage('[command] [options]')
       .hook('preAction', async (_, actionCommand) => {
         this._actionCommand = actionCommand;
@@ -723,7 +723,7 @@ export class Application extends EventEmitter implements AsyncEmitter {
   async loadCoreMigrations() {
     const migrations = await this.loadMigrations({
       directory: resolve(__dirname, 'migrations'),
-      namespace: '@tego/core',
+      namespace: '@aiva/core',
     });
     return {
       beforeLoad: {
@@ -822,7 +822,7 @@ export class Application extends EventEmitter implements AsyncEmitter {
 
     if (options.checkInstall && !(await this.isInstalled())) {
       throw new ApplicationNotInstall(
-        `Application ${this.name} is not installed, Please run 'pnpm tego install' command first`,
+        `Application ${this.name} is not installed, Please run 'pnpm aiva install' command first`,
       );
     }
 

@@ -1,5 +1,5 @@
-import { Context, Next } from '@tachybase/actions';
-import { ActionDef, App, Container, Inject, Service } from '@tachybase/di';
+import { Context, Next } from '@aiva/actions';
+import { ActionDef, App, Container, Inject, Service } from '@aiva/di';
 
 import Application from '../application';
 

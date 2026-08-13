@@ -1,4 +1,4 @@
-import { moment2str } from '@tachybase/utils';
+import { moment2str } from '@aiva/utils';
 
 import dayjs from 'dayjs';
 import { getJsDateFromExcel } from 'excel-date-to-js';

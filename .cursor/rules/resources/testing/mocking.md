@@ -30,7 +30,7 @@ const mockService = {
 ## Mocking Database / 模拟数据库
 
 ```typescript
-import { mockDatabase } from '@tachybase/test';
+import { mockDatabase } from '@aiva/test';
 
 describe('UserService', () => {
   let db;
@@ -56,7 +56,7 @@ describe('UserService', () => {
 ## Mocking Server / 模拟服务器
 
 ```typescript
-import { mockServer } from '@tachybase/test';
+import { mockServer } from '@aiva/test';
 
 describe('API Integration', () => {
   let app;
@@ -80,7 +80,7 @@ describe('API Integration', () => {
 
 ```typescript
 // Mock external API / 模拟外部 API
-vi.mock('@tachybase/api', () => ({
+vi.mock('@aiva/api', () => ({
   fetchUser: vi.fn().mockResolvedValue({ id: 1, name: 'Test' }),
 }));
 ```

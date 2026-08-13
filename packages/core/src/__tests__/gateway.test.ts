@@ -1,4 +1,4 @@
-import { startServerWithRandomPort, supertest, waitSecond } from '@tachybase/test';
+import { startServerWithRandomPort, supertest, waitSecond } from '@aiva/test';
 
 import { vi } from 'vitest';
 import ws from 'ws';
@@ -186,7 +186,7 @@ describe('gateway', () => {
             storage: ':memory:',
             logging: false,
           },
-          plugins: ['tachybase'],
+          plugins: ['aiva'],
         });
         await waitSecond();
         await app.runAsCLI(['install'], {

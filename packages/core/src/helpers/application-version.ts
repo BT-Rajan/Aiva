@@ -1,4 +1,4 @@
-import { Collection } from '@tachybase/database';
+import { Collection } from '@aiva/database';
 
 import semver from 'semver';
 
@@ -11,7 +11,7 @@ export class ApplicationVersion {
   constructor(app: Application) {
     this.app = app;
     app.db.collection({
-      origin: '@tego/core',
+      origin: '@aiva/core',
       name: 'applicationVersion',
       dataType: 'meta',
       timestamps: false,

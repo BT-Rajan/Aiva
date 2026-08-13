@@ -1,10 +1,10 @@
 import fs from 'node:fs/promises';
 import net from 'node:net';
 import { basename, dirname, join, resolve, sep } from 'node:path';
-import { CleanOptions, Collection, SyncOptions } from '@tachybase/database';
-import { Container } from '@tachybase/di';
-import TachybaseGlobal from '@tachybase/globals';
-import { Constructable, createDevPluginsSymlink, fsExists, importModule, isURL } from '@tachybase/utils';
+import { CleanOptions, Collection, SyncOptions } from '@aiva/database';
+import { Container } from '@aiva/di';
+import AivaGlobal from '@aiva/globals';
+import { Constructable, createDevPluginsSymlink, fsExists, importModule, isURL } from '@aiva/utils';
 
 import execa from 'execa';
 import fg from 'fast-glob';
@@ -116,7 +116,7 @@ export class PluginManager {
    * @internal
    */
   static async getPackageJson(packageName: string) {
-    const pluginPaths = TachybaseGlobal.getInstance().get<string[]>('PLUGIN_PATHS');
+    const pluginPaths = AivaGlobal.getInstance().get<string[]>('PLUGIN_PATHS');
     for (const basePath of pluginPaths) {
       const pkgPath = resolve(basePath, packageName, 'package.json');
       try {
@@ -134,7 +134,7 @@ export class PluginManager {
    * @internal
    */
   static async getPackageName(name: string) {
-    const pluginPaths = TachybaseGlobal.getInstance().get<string[]>('PLUGIN_PATHS');
+    const pluginPaths = AivaGlobal.getInstance().get<string[]>('PLUGIN_PATHS');
     if (!pluginPaths) {
       throw new Error(`${name} plugin does not exist (PLUGIN_PATHS not initialized)`);
     }
@@ -334,7 +334,7 @@ export class PluginManager {
         // Plugin is directly passed as a class
         P = plugin;
       } else if (options.isPreset) {
-        const presets = TachybaseGlobal.getInstance().get<Record<string, any>>('PRESETS');
+        const presets = AivaGlobal.getInstance().get<Record<string, any>>('PRESETS');
         P = presets?.[options.name];
         if (!P) {
           this.app.logger.warn(`preset plugin [${options.name}] not found in PRESETS`);
@@ -392,7 +392,7 @@ export class PluginManager {
     });
     const packageNames: string[] = items.map((item) => item.packageName);
     const source = [];
-    const pluginPaths = TachybaseGlobal.getInstance().get<string[]>('PLUGIN_PATHS');
+    const pluginPaths = AivaGlobal.getInstance().get<string[]>('PLUGIN_PATHS');
     for (const packageName of packageNames) {
       const file = require.resolve(packageName, { paths: [process.cwd(), ...pluginPaths] });
       const sourceDir = basename(dirname(file)) === 'src' ? 'src' : 'dist';
@@ -405,8 +405,8 @@ export class PluginManager {
     }
     for (const plugin of this.options.plugins || []) {
       if (typeof plugin === 'string') {
-        // TODO tachybase 的presets插件处理机制
-        if (plugin in TachybaseGlobal.getInstance().get<Record<string, any>>('PRESETS')) {
+        // TODO aiva 的presets插件处理机制
+        if (plugin in AivaGlobal.getInstance().get<Record<string, any>>('PRESETS')) {
           continue;
         }
         const packageName = await PluginManager.getPackageName(plugin);
@@ -701,7 +701,7 @@ export class PluginManager {
     const removeDir = async () => {
       await Promise.all(
         records.map(async (plugin) => {
-          const pluginPaths = TachybaseGlobal.getInstance().get<string[]>('PLUGIN_PATHS');
+          const pluginPaths = AivaGlobal.getInstance().get<string[]>('PLUGIN_PATHS');
           for (const basePath of pluginPaths) {
             const dir = resolve(basePath, plugin.packageName);
             try {
@@ -716,7 +716,7 @@ export class PluginManager {
           }
         }),
       );
-      await execa('pnpm', ['tachybase', 'postinstall']);
+      await execa('pnpm', ['aiva', 'postinstall']);
     };
     if (options?.force) {
       await this.repository.destroy({
@@ -758,7 +758,7 @@ export class PluginManager {
     if (options?.removeDir) {
       await removeDir();
     }
-    await execa('pnpm', ['tachybase', 'refresh']);
+    await execa('pnpm', ['aiva', 'refresh']);
   }
 
   /**
@@ -803,7 +803,7 @@ export class PluginManager {
           options['name'] = model?.name;
         }
         if (!options.name) {
-          options['name'] = urlOrName.replace('@tachybase/plugin-', '');
+          options['name'] = urlOrName.replace('@aiva/plugin-', '');
         }
       }
       await this.addByNpm({
@@ -824,7 +824,7 @@ export class PluginManager {
       await this.add(opts['name'] || urlOrName, opts, true);
     }
     await this.app.emitStartedEvent();
-    await execa('pnpm', ['tachybase', 'postinstall']);
+    await execa('pnpm', ['aiva', 'postinstall']);
   }
 
   /**
@@ -902,7 +902,7 @@ export class PluginManager {
     } else {
       await this.upgradeByNpm(options as any);
     }
-    const file = resolve(process.env.TEGO_RUNTIME_HOME, 'storage/app-upgrading');
+    const file = resolve(process.env.AIVA_RUNTIME_HOME, 'storage/app-upgrading');
     await fs.writeFile(file, '', 'utf-8');
     await this.app.upgrade();
   }
@@ -1146,8 +1146,8 @@ export class PluginManager {
     if (this['_initRuntimePlugins']) {
       return;
     }
-    if (TachybaseGlobal.settings.presets.runtimePlugins) {
-      const runtimePlugins = TachybaseGlobal.settings.presets.runtimePlugins;
+    if (AivaGlobal.settings.presets.runtimePlugins) {
+      const runtimePlugins = AivaGlobal.settings.presets.runtimePlugins;
       for (const plugin of runtimePlugins) {
         await this.add(plugin, { enabled: true });
       }

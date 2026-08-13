@@ -77,13 +77,13 @@ async function appReady() {
 
 async function runApp(options = {}) {
   console.log('installing...');
-  await run('tego', ['install', '-f']);
+  await run('aiva', ['install', '-f']);
   if (await isPortReachable(process.env.APP_PORT!)) {
     console.log('app started');
     return;
   }
   console.log('starting...');
-  run('tachybase', [process.env.APP_ENV === 'production' ? 'start' : 'dev'], options);
+  run('aiva', [process.env.APP_ENV === 'production' ? 'start' : 'dev'], options);
 }
 
 process.on('SIGINT', async () => {
@@ -225,7 +225,7 @@ export default (cli: Command) => {
     });
 
   e2e.command('reinstall-app').action(async (options) => {
-    await run('tego', ['install', '-f'], options);
+    await run('aiva', ['install', '-f'], options);
   });
 
   e2e.command('install-deps').action(async () => {

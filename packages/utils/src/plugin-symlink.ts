@@ -23,8 +23,8 @@ async function getStoragePluginNames(target) {
 }
 
 export async function createStoragePluginSymLink(pluginName) {
-  const storagePluginsPath = resolve(process.env.TEGO_RUNTIME_HOME, 'storage', 'plugins');
-  const nodeModulesPath = resolve(process.env.TEGO_RUNTIME_HOME, 'plugins', 'remote');
+  const storagePluginsPath = resolve(process.env.AIVA_RUNTIME_HOME, 'storage', 'plugins');
+  const nodeModulesPath = resolve(process.env.AIVA_RUNTIME_HOME, 'plugins', 'remote');
   try {
     if (pluginName.startsWith('@')) {
       const [orgName] = pluginName.split('/');
@@ -43,7 +43,7 @@ export async function createStoragePluginSymLink(pluginName) {
 }
 
 export async function createStoragePluginsSymlink() {
-  const storagePluginsPath = resolve(process.env.TEGO_RUNTIME_HOME, 'storage/plugins');
+  const storagePluginsPath = resolve(process.env.AIVA_RUNTIME_HOME, 'storage/plugins');
   if (!(await fsExists(storagePluginsPath))) {
     return;
   }
@@ -53,7 +53,7 @@ export async function createStoragePluginsSymlink() {
 
 export async function createDevPluginSymLink(pluginName: string) {
   const packagePluginsPath = resolve(process.cwd(), 'packages');
-  const nodeModulesPath = resolve(process.env.TEGO_RUNTIME_HOME, 'plugins', 'dev');
+  const nodeModulesPath = resolve(process.env.AIVA_RUNTIME_HOME, 'plugins', 'dev');
   try {
     const packageJson = JSON.parse(
       readFileSync(join(packagePluginsPath, pluginName, 'package.json'), { encoding: 'utf-8' }),

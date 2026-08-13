@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import { ArrayField, observer, ReactFC, RecursionField, useField, useFieldSchema } from '@tachybase/schema';
+import { ArrayField, observer, ReactFC, RecursionField, useField, useFieldSchema } from '@aiva/schema';
 
 import { Badge, Tabs, TabsProps } from 'antd';
 

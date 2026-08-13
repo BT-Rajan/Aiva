@@ -15,9 +15,9 @@ const colors = {
 };
 
 // 配置路径
-let PACKAGES_DIR = path.resolve(__dirname, '../../tego-standard/packages');
-const SETTINGS_PATH = path.resolve(__dirname, '../packages/tego/presets/settings.js');
-const ENV_EXAMPLE_PATH = path.resolve(__dirname, '../../tego-standard/.env.example');
+let PACKAGES_DIR = path.resolve(__dirname, '../../aiva-standard/packages');
+const SETTINGS_PATH = path.resolve(__dirname, '../packages/aiva/presets/settings.js');
+const ENV_EXAMPLE_PATH = path.resolve(__dirname, '../../aiva-standard/.env.example');
 
 // 需要排除的插件列表
 const EXCLUDE_PLUGINS = [
@@ -62,7 +62,7 @@ function promptForDirectory() {
     });
 
     console.log(
-      `\n${colors.yellow}Failed to auto discovery tego-standard directory, please enter it manually:${colors.reset}`,
+      `\n${colors.yellow}Failed to auto discovery aiva-standard directory, please enter it manually:${colors.reset}`,
     );
 
     rl.question('> ', (answer) => {
@@ -81,7 +81,7 @@ async function getPackagesDirectory() {
   }
 
   log(`Default packages directory not found: ${PACKAGES_DIR}`, 'warn');
-  log('Please provide the tego-standard directory path', 'warn');
+  log('Please provide the aiva-standard directory path', 'warn');
 
   while (true) {
     const userInput = await promptForDirectory();
@@ -92,12 +92,12 @@ async function getPackagesDirectory() {
     }
 
     // 检查用户输入的路径
-    let tegoStandardPath = userInput;
-    let packagesPath = path.join(tegoStandardPath, 'packages');
+    let aivaStandardPath = userInput;
+    let packagesPath = path.join(aivaStandardPath, 'packages');
 
     // 如果用户输入的已经是 packages 目录
-    if (tegoStandardPath.endsWith('packages')) {
-      packagesPath = tegoStandardPath;
+    if (aivaStandardPath.endsWith('packages')) {
+      packagesPath = aivaStandardPath;
     }
 
     if (fs.existsSync(packagesPath)) {
@@ -367,7 +367,7 @@ function buildPluginData(pluginFolders, builtinPlugins, externalPluginsFromEnv) 
 function generateSettingsContent(builtinPlugins, enabledPlugins, disabledPlugins) {
   log('Generating settings.js content...');
 
-  let content = `/** @type {import('@tachybase/globals').Settings} */
+  let content = `/** @type {import('@aiva/globals').Settings} */
 module.exports = {
   /**
    * 如果对应的环境变量没设置，则使用这里面的值，如果有设置，不用这里的值
@@ -378,14 +378,14 @@ module.exports = {
     APP_KEY: 'test-key',
     API_BASE_PATH: '/api/',
     INIT_APP_LANG: 'en-US',
-    INIT_ROOT_EMAIL: 'admin@tachybase.com',
-    INIT_ROOT_USERNAME: 'tego',
-    INIT_ROOT_PASSWORD: 'tego',
+    INIT_ROOT_EMAIL: 'admin@aiva.com',
+    INIT_ROOT_USERNAME: 'aiva',
+    INIT_ROOT_PASSWORD: 'aiva',
     INIT_ROOT_NICKNAME: 'Admin',
     PLUGIN_STORAGE_PATH: 'storage/plugins',
     WS_PATH: '/ws',
     SOCKET_PATH: 'storage/gateway.sock',
-    PLUGIN_PACKAGE_PREFIX: '@tachybase/plugin-,@tachybase/module-',
+    PLUGIN_PACKAGE_PREFIX: '@aiva/plugin-,@aiva/module-',
     SERVER_TSCONFIG_PATH: './tsconfig.server.json',
     PLAYWRIGHT_AUTH_FILE: 'storage/playwright/.auth/admin.json',
     PLUGIN_STATICS_PATH: '/static/plugins/',
@@ -435,7 +435,7 @@ module.exports = {
     /**
      *
      */
-    storage: 'storage/db/tego.sqlite',
+    storage: 'storage/db/aiva.sqlite',
 
     /**
      *
@@ -455,17 +455,17 @@ module.exports = {
     /**
      *
      */
-    // database: 'tego',
+    // database: 'aiva',
 
     /**
      *
      */
-    // user: 'tego',
+    // user: 'aiva',
 
     /**
      *
      */
-    // password: 'tego',
+    // password: 'aiva',
 
     /**
      *

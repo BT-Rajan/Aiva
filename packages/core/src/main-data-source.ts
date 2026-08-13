@@ -1,4 +1,4 @@
-import { DataSourceOptions, SequelizeDataSource } from '@tachybase/data-source';
+import { DataSourceOptions, SequelizeDataSource } from '@aiva/data-source';
 
 export class MainDataSource extends SequelizeDataSource {
   init(options: DataSourceOptions = {}) {

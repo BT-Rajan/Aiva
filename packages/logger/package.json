@@ -1,21 +1,21 @@
 {
-  "name": "@tachybase/logger",
+  "name": "@aiva/logger",
   "version": "1.6.17",
   "description": "logging library",
-  "homepage": "https://github.com/tegojs/tego#readme",
+  "homepage": "https://github.com/BT-Rajan/Aiva#readme",
   "bugs": {
-    "url": "https://github.com/tegojs/tego/issues"
+    "url": "https://github.com/BT-Rajan/Aiva/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tegojs/tego",
+    "url": "https://github.com/BT-Rajan/Aiva",
     "directory": "packages/logger"
   },
   "license": "Apache-2.0",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
   "dependencies": {
-    "@tachybase/globals": "workspace:*",
+    "@aiva/globals": "workspace:*",
     "chalk": "^4.1.2",
     "lodash": "^4.17.21",
     "triple-beam": "^1.4.1",

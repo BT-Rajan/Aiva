@@ -1,5 +1,5 @@
 import { IncomingMessage } from 'node:http';
-import { Logger } from '@tachybase/logger';
+import { Logger } from '@aiva/logger';
 
 import lodash from 'lodash';
 import { nanoid } from 'nanoid';

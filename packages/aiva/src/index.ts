@@ -1,9 +1,9 @@
 import './preload';
 
 import { performance } from 'node:perf_hooks';
-import TachybaseGlobal from '@tachybase/globals';
-import { createDevPluginsSymlink, createStoragePluginsSymlink } from '@tachybase/utils';
-import { Gateway } from '@tego/core';
+import AivaGlobal from '@aiva/globals';
+import { createDevPluginsSymlink, createStoragePluginsSymlink } from '@aiva/utils';
+import { Gateway } from '@aiva/core';
 
 import { Command } from 'commander';
 
@@ -20,12 +20,12 @@ if (!process.env.SERVE_PATH) {
 }
 
 const program = new Command();
-program.name('tego').version(require('../package.json').version);
+program.name('aiva').version(require('../package.json').version);
 
 const run = async () => {
   // 注册 presets 插件
-  TachybaseGlobal.getInstance().set('PRESETS', {
-    tachybase: PluginPresets,
+  AivaGlobal.getInstance().set('PRESETS', {
+    aiva: PluginPresets,
   });
 
   // 初始化插件链接
@@ -45,7 +45,7 @@ program.allowUnknownOption().action(async () => {
 
 program
   .command('init')
-  .description('init a tachybase application project')
+  .description('init a aiva application project')
   .option('--plugins <list>', 'Comma-separated list of plugins to install', (value) => {
     return value
       .split(',')

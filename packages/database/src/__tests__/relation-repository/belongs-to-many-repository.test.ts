@@ -1,5 +1,5 @@
-import { Collection } from '@tachybase/database';
-import { pgOnly } from '@tachybase/test';
+import { Collection } from '@aiva/database';
+import { pgOnly } from '@aiva/test';
 
 import Database from '../../database';
 import { BelongsToManyRepository } from '../../relation-repository/belongs-to-many-repository';

@@ -1,4 +1,4 @@
-import { isArr, isEmpty, isFn } from '@tachybase/schema';
+import { isArr, isEmpty, isFn } from '@aiva/schema';
 
 import dayjs, { ConfigType, Dayjs } from 'dayjs';
 

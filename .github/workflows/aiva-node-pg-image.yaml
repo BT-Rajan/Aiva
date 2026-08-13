@@ -1,4 +1,4 @@
-name: Tego Node PG Image
+name: Aiva Node PG Image
 
 on:
   workflow_dispatch:
@@ -33,9 +33,9 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          file: docker/tego-node-pg/Dockerfile
+          file: docker/aiva-node-pg/Dockerfile
           push: true
           platforms: linux/amd64,linux/arm64
           tags: |
-            tegojs/tego-node-pg:${{ github.event.inputs.docker_tag }}
-            tegojs/tego-node-pg:latest
+            aiva/aiva-node-pg:${{ github.event.inputs.docker_tag }}
+            aiva/aiva-node-pg:latest

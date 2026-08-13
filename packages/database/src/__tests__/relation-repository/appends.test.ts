@@ -1,4 +1,4 @@
-import Database, { BelongsToRepository, Collection, mockDatabase } from '@tachybase/database';
+import Database, { BelongsToRepository, Collection, mockDatabase } from '@aiva/database';
 
 describe('appends', () => {
   let db: Database;

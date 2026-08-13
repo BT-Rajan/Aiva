@@ -1,6 +1,6 @@
 import { Command } from 'commander';
 
-import { TachybaseBuilder } from '../builder';
+import { AivaBuilder } from '../builder';
 
 export default (cli: Command) => {
   cli
@@ -8,10 +8,10 @@ export default (cli: Command) => {
     .allowUnknownOption()
     .argument('[packages...]')
     .action(async (pkgs) => {
-      const tachybaseBuilder = new TachybaseBuilder({
+      const aivaBuilder = new AivaBuilder({
         onlyTar: true,
       });
 
-      await tachybaseBuilder.build(pkgs);
+      await aivaBuilder.build(pkgs);
     });
 };

@@ -14,7 +14,7 @@ import {
   onFormSubmitSuccess,
   ReactFC,
   toJS,
-} from '@tachybase/schema';
+} from '@aiva/schema';
 
 import { Drawer, DrawerProps } from 'antd';
 import { createPortal } from 'react-dom';

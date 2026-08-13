@@ -2,9 +2,9 @@
 
 ## Purpose / 目的
 
-Establish consistent database development patterns and best practices for Tego core framework.
+Establish consistent database development patterns and best practices for Aiva core framework.
 
-为 Tego 核心框架建立一致的数据库开发模式和最佳实践。
+为 Aiva 核心框架建立一致的数据库开发模式和最佳实践。
 
 ## When to Use This Guide / 何时使用此指南
 
@@ -24,7 +24,7 @@ Automatically activated in the following situations:
 ### Basic Collection / 基本集合
 
 ```typescript
-import { Database } from '@tachybase/database';
+import { Database } from '@aiva/database';
 
 const db = new Database({
   // ...

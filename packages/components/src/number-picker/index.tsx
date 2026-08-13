@@ -1,4 +1,4 @@
-import { connect, mapReadPretty } from '@tachybase/schema';
+import { connect, mapReadPretty } from '@aiva/schema';
 
 import { InputNumber } from 'antd';
 

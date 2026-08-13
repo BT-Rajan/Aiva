@@ -1,7 +1,7 @@
-export { APIClient, getSubAppName } from '@tachybase/sdk';
-export type { APIClientOptions, IResource } from '@tachybase/sdk';
-export { getRequireJs } from '@tachybase/requirejs';
-export type { RequireJS } from '@tachybase/requirejs';
+export { APIClient, getSubAppName } from '@aiva/sdk';
+export type { APIClientOptions, IResource } from '@aiva/sdk';
+export { getRequireJs } from '@aiva/requirejs';
+export type { RequireJS } from '@aiva/requirejs';
 
 export {
   CollectionsGraph,
@@ -29,7 +29,7 @@ export {
   toLocal,
   uid,
   unflatten,
-} from '@tachybase/utils/client';
+} from '@aiva/utils/client';
 export {
   type ArrayBaseMixins,
   ArrayBase,
@@ -62,7 +62,7 @@ export {
   useFormLayout,
   usePrefixCls,
   type IArrayBaseAdditionProps,
-} from '@tachybase/components';
-export type { ReactFC } from '@tachybase/schema';
-export { evaluate, evaluators, getOptions } from '@tachybase/evaluators/client';
-export type { Evaluator } from '@tachybase/evaluators/client';
+} from '@aiva/components';
+export type { ReactFC } from '@aiva/schema';
+export { evaluate, evaluators, getOptions } from '@aiva/evaluators/client';
+export type { Evaluator } from '@aiva/evaluators/client';

@@ -1,4 +1,4 @@
-import { Collection, Model } from '@tachybase/database';
+import { Collection, Model } from '@aiva/database';
 
 import jwt from 'jsonwebtoken';
 
@@ -38,15 +38,15 @@ export class BaseAuth extends Auth {
   }
 
   get jwt(): JwtService {
-    return this.ctx.tego.authManager.jwt;
+    return this.ctx.aiva.authManager.jwt;
   }
 
   get tokenController(): ITokenControlService {
-    return this.ctx.tego.authManager.tokenController;
+    return this.ctx.aiva.authManager.tokenController;
   }
 
   get userStatusService(): IUserStatusService {
-    return this.ctx.tego.authManager.userStatusService;
+    return this.ctx.aiva.authManager.userStatusService;
   }
 
   set user(user: Model) {
@@ -103,7 +103,7 @@ export class BaseAuth extends Auth {
     const { userId, userStatus = 'active', roleName, iat, temp, jti, exp, signInTime } = payload ?? {};
 
     const user = userId
-      ? await this.ctx.tego.cache.wrap(this.getCacheKey(userId), () =>
+      ? await this.ctx.aiva.cache.wrap(this.getCacheKey(userId), () =>
           this.userRepository.findOne({
             filter: {
               id: userId,
@@ -362,7 +362,7 @@ export class BaseAuth extends Auth {
         });
       }
     }
-    await this.ctx.tego.emitAsync('cache:del:roles', { userId });
+    await this.ctx.aiva.emitAsync('cache:del:roles', { userId });
     await this.ctx.cache.del(this.getCacheKey(userId));
     return await this.jwt.block(token);
   }

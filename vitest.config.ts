@@ -1,5 +1,5 @@
-import tegoConfig from '@tachybase/test/vitest';
+import aivaConfig from '@aiva/test/vitest';
 
 import { defineConfig, mergeConfig, type ViteUserConfig } from 'vitest/config';
 
-export default mergeConfig(tegoConfig as ViteUserConfig, defineConfig({}));
+export default mergeConfig(aivaConfig as ViteUserConfig, defineConfig({}));

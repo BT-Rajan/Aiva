@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { Field, isVoidField, observer, ReactFC, useField } from '@tachybase/schema';
+import { Field, isVoidField, observer, ReactFC, useField } from '@aiva/schema';
 
 import { CloseOutlined, EditOutlined, MessageOutlined } from '@ant-design/icons';
 import { Popover as AntdPopover } from 'antd';

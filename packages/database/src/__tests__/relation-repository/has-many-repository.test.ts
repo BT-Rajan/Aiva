@@ -1,4 +1,4 @@
-import Database, { Collection } from '@tachybase/database';
+import Database, { Collection } from '@aiva/database';
 
 import { BelongsToManyRepository } from '../../relation-repository/belongs-to-many-repository';
 import { HasManyRepository } from '../../relation-repository/hasmany-repository';

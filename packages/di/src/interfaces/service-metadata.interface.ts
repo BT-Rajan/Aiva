@@ -1,4 +1,4 @@
-import { Constructable } from '@tachybase/utils';
+import { Constructable } from '@aiva/utils';
 
 import { ContainerInstance } from '../container-instance.class';
 import { ContainerIdentifier } from '../types/container-identifier.type';

@@ -1,8 +1,8 @@
-import TachybaseGlobal from '@tachybase/globals';
+import AivaGlobal from '@aiva/globals';
 
 import ws from 'ws';
 
-export { mockDatabase } from '@tachybase/database';
+export { mockDatabase } from '@aiva/database';
 export { default as supertest } from 'supertest';
 export * from './mockServer';
 export * from './setupTestEnvironment';
@@ -21,14 +21,14 @@ function getDescribe() {
 }
 
 export const pgOnly: () => any = () => {
-  const isPostgres = TachybaseGlobal.settings?.database?.dialect === 'postgres';
+  const isPostgres = AivaGlobal.settings?.database?.dialect === 'postgres';
   const desc = getDescribe();
   if (isPostgres) {
     return desc;
   }
   return desc.skip || noopDescribe;
 };
-export const isPg = () => TachybaseGlobal.settings?.database?.dialect === 'postgres';
+export const isPg = () => AivaGlobal.settings?.database?.dialect === 'postgres';
 
 export function randomStr() {
   // create random string

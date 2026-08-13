@@ -1,31 +1,31 @@
 {
-  "name": "@tego/server",
+  "name": "@aiva/server",
   "version": "1.6.17",
   "description": "",
-  "homepage": "https://github.com/tegojs/tego#readme",
+  "homepage": "https://github.com/BT-Rajan/Aiva#readme",
   "bugs": {
-    "url": "https://github.com/tegojs/tego/issues"
+    "url": "https://github.com/BT-Rajan/Aiva/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tegojs/tego",
+    "url": "https://github.com/BT-Rajan/Aiva",
     "directory": "packages/server"
   },
   "license": "Apache-2.0",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
   "dependencies": {
-    "@tachybase/acl": "workspace:*",
-    "@tachybase/actions": "workspace:*",
-    "@tachybase/auth": "workspace:*",
-    "@tachybase/cache": "workspace:*",
-    "@tachybase/data-source": "workspace:*",
-    "@tachybase/database": "workspace:*",
-    "@tachybase/di": "workspace:*",
-    "@tachybase/evaluators": "workspace:*",
-    "@tachybase/logger": "workspace:*",
-    "@tachybase/resourcer": "workspace:*",
-    "@tachybase/utils": "workspace:*",
-    "@tego/core": "workspace:*"
+    "@aiva/acl": "workspace:*",
+    "@aiva/actions": "workspace:*",
+    "@aiva/auth": "workspace:*",
+    "@aiva/cache": "workspace:*",
+    "@aiva/data-source": "workspace:*",
+    "@aiva/database": "workspace:*",
+    "@aiva/di": "workspace:*",
+    "@aiva/evaluators": "workspace:*",
+    "@aiva/logger": "workspace:*",
+    "@aiva/resourcer": "workspace:*",
+    "@aiva/utils": "workspace:*",
+    "@aiva/core": "workspace:*"
   }
 }

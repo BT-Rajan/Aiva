@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { Cache } from '@tachybase/cache';
+import { Cache } from '@aiva/cache';
 
 import lodash from 'lodash';
 
@@ -116,11 +116,11 @@ export class Locale {
         const res = getResource(packageName, lang);
         if (res) {
           resources[packageName] = { ...res };
-          if (packageName.includes('@tachybase/plugin-')) {
-            resources[packageName.substring('@tachybase/plugin-'.length)] = { ...res };
+          if (packageName.includes('@aiva/plugin-')) {
+            resources[packageName.substring('@aiva/plugin-'.length)] = { ...res };
           }
-          if (packageName.includes('@tachybase/module-')) {
-            resources[packageName.substring('@tachybase/module-'.length)] = { ...res };
+          if (packageName.includes('@aiva/module-')) {
+            resources[packageName.substring('@aiva/module-'.length)] = { ...res };
           }
         }
       } catch (err) {
@@ -130,7 +130,7 @@ export class Locale {
 
     // map from web
     resources['core'] = resources['web'];
-    // compatible with @tachybase/module-client
+    // compatible with @aiva/module-client
     resources['client'] = resources['web'];
 
     Object.keys(resources).forEach((name) => {

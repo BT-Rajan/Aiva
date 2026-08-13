@@ -1,4 +1,4 @@
-import { Migration as DbMigration } from '@tachybase/database';
+import { Migration as DbMigration } from '@aiva/database';
 
 import Application from './application';
 import Plugin from './plugin';

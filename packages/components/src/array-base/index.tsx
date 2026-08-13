@@ -10,7 +10,7 @@ import {
   Schema,
   useField,
   useFieldSchema,
-} from '@tachybase/schema';
+} from '@aiva/schema';
 
 import { CopyOutlined, DeleteOutlined, DownOutlined, MenuOutlined, PlusOutlined, UpOutlined } from '@ant-design/icons';
 import { Button, ButtonProps } from 'antd';

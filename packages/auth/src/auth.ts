@@ -1,5 +1,5 @@
-import { Context } from '@tachybase/actions';
-import { Model } from '@tachybase/database';
+import { Context } from '@aiva/actions';
+import { Model } from '@aiva/database';
 
 import { Authenticator } from './auth-manager';
 
@@ -65,7 +65,7 @@ export abstract class Auth implements IAuth {
 
   async skipCheck() {
     const token = this.ctx.getBearerToken();
-    if (!token && this.ctx.tego.options.acl === false) {
+    if (!token && this.ctx.aiva.options.acl === false) {
       return true;
     }
     const { resourceName, actionName } = this.ctx.action;

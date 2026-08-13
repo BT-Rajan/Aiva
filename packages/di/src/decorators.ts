@@ -1,4 +1,4 @@
-import { Constructable } from '@tachybase/utils';
+import { Constructable } from '@aiva/utils';
 
 import { Container } from './container-instance.class';
 import { Inject } from './decorators/inject.decorator';

@@ -1,5 +1,5 @@
-import { registerActions } from '@tachybase/actions';
-import { Collection } from '@tachybase/database';
+import { registerActions } from '@aiva/actions';
+import { Collection } from '@aiva/database';
 
 import { mockServer } from './index';
 

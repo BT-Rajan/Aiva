@@ -1,5 +1,5 @@
 import path from 'node:path';
-import TachybaseGlobal from '@tachybase/globals';
+import AivaGlobal from '@aiva/globals';
 
 import winston from 'winston';
 import { DailyRotateFileTransportOptions } from 'winston-daily-rotate-file';
@@ -12,14 +12,14 @@ export const Transports = {
   console: (options?: winston.transports.ConsoleTransportOptions) => new winston.transports.Console(options),
   file: (options?: winston.transports.FileTransportOptions) =>
     new winston.transports.File({
-      maxsize: Number(TachybaseGlobal.settings.logger.maxSize ?? 1024 * 1024 * 20),
-      maxFiles: Number(TachybaseGlobal.settings.logger.maxFiles ?? 10),
+      maxsize: Number(AivaGlobal.settings.logger.maxSize ?? 1024 * 1024 * 20),
+      maxFiles: Number(AivaGlobal.settings.logger.maxFiles ?? 10),
       ...options,
     }),
   dailyRotateFile: (options?: DailyRotateFileTransportOptions) =>
     new winston.transports.DailyRotateFile({
-      maxSize: TachybaseGlobal.settings.logger.maxSize,
-      maxFiles: TachybaseGlobal.settings.logger.maxFiles ?? '14d',
+      maxSize: AivaGlobal.settings.logger.maxSize,
+      maxFiles: AivaGlobal.settings.logger.maxFiles ?? '14d',
       ...options,
     }),
 };

@@ -1,4 +1,4 @@
-import { Database, mockDatabase } from '@tachybase/database';
+import { Database, mockDatabase } from '@aiva/database';
 
 import { ViewFieldInference } from '../../view/view-inference';
 

@@ -1,5 +1,5 @@
-import { Context, Next } from '@tachybase/actions';
-import { Registry } from '@tachybase/utils';
+import { Context, Next } from '@aiva/actions';
+import { Registry } from '@aiva/utils';
 
 import { Auth, AuthExtend } from './auth';
 import { JwtOptions, JwtService } from './base/jwt-service';
@@ -115,7 +115,7 @@ export class AuthManager {
       const name = ctx.get(self.options.authKey) || self.options.default;
       let authenticator: Auth;
       try {
-        authenticator = await ctx.tego.authManager.get(name, ctx);
+        authenticator = await ctx.aiva.authManager.get(name, ctx);
         ctx.auth = authenticator;
       } catch (err) {
         ctx.auth = {} as Auth;

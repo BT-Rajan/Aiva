@@ -8,7 +8,7 @@ import {
   ObjectField,
   RecordScope,
   useParentForm,
-} from '@tachybase/schema';
+} from '@aiva/schema';
 
 import { FormLayout, IFormLayoutProps } from '../form-layout';
 import { PreviewText } from '../preview-text';

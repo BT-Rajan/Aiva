@@ -8,7 +8,7 @@ import {
   toArr,
   useField,
   useFieldSchema,
-} from '@tachybase/schema';
+} from '@aiva/schema';
 
 import { Badge, Card, Collapse, CollapsePanelProps, CollapseProps, Empty } from 'antd';
 import cls from 'classnames';

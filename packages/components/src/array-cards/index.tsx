@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrayField, ISchema, observer, ReactFC, RecursionField, useField, useFieldSchema } from '@tachybase/schema';
+import { ArrayField, ISchema, observer, ReactFC, RecursionField, useField, useFieldSchema } from '@aiva/schema';
 
 import { Card, CardProps, Empty } from 'antd';
 import cls from 'classnames';

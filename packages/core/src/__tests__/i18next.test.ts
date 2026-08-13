@@ -47,7 +47,7 @@ describe('i18next', () => {
       actions: {
         get: async (ctx, next) => {
           // Use app.i18n.t directly if ctx.t is not available (when localeManager is not initialized)
-          const t = ctx.t || ctx.tego?.i18n?.t?.bind(ctx.tego.i18n);
+          const t = ctx.t || ctx.aiva?.i18n?.t?.bind(ctx.aiva.i18n);
           ctx.body = t ? t('hello') : 'no translation function';
           await next();
         },

@@ -1,4 +1,4 @@
-import { uid } from '@tachybase/utils';
+import { uid } from '@aiva/utils';
 
 import Application from '../application';
 import { HandlerManager } from './handler-manager';

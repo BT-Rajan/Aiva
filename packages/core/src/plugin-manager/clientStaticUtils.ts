@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path, { resolve } from 'node:path';
-import TachybaseGlobal from '@tachybase/globals';
-import { fsExists } from '@tachybase/utils';
+import AivaGlobal from '@aiva/globals';
+import { fsExists } from '@aiva/utils';
 
 export const PLUGIN_STATICS_PATH = '/static/plugins/';
 
@@ -37,7 +37,7 @@ export function getDepPkgPath(packageName: string, cwd?: string) {
       return result;
     }
   } else {
-    const pluginPaths = TachybaseGlobal.getInstance().get<string[]>('PLUGIN_PATHS');
+    const pluginPaths = AivaGlobal.getInstance().get<string[]>('PLUGIN_PATHS');
     for (const basePath of pluginPaths) {
       if (!fs.existsSync(resolve(basePath, packageName))) {
         continue;
@@ -101,7 +101,7 @@ export function getExposeChangelogUrl(packageName: string) {
  *
  * @example
  * getPluginNameByClientStaticUrl('/static/plugins/dayjs/index.js') => 'dayjs'
- * getPluginNameByClientStaticUrl('/static/plugins/@tachybase/foo/README.md') => '@tachybase/foo'
+ * getPluginNameByClientStaticUrl('/static/plugins/@aiva/foo/README.md') => '@aiva/foo'
  */
 export function getPackageNameByExposeUrl(pathname: string) {
   pathname = pathname.replace(process.env.PLUGIN_STATICS_PATH, '');

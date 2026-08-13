@@ -1,5 +1,5 @@
 import React from 'react';
-import { connect, mapProps, mapReadPretty, ReactFC } from '@tachybase/schema';
+import { connect, mapProps, mapReadPretty, ReactFC } from '@aiva/schema';
 
 import { LoadingOutlined } from '@ant-design/icons';
 import { Select as AntdSelect } from 'antd';

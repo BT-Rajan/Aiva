@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { isArr, isValid } from '@tachybase/schema';
+import { isArr, isValid } from '@aiva/schema';
 
 interface IProps {
   breakpoints?: number[];

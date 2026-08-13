@@ -1,4 +1,4 @@
-import { isPlainObject } from '@tachybase/utils';
+import { isPlainObject } from '@aiva/utils';
 
 import { Model as SequelizeModel } from 'sequelize';
 

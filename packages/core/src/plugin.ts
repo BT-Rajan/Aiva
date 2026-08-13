@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import { basename, resolve } from 'node:path';
-import { Model, Transactionable } from '@tachybase/database';
-import { Container } from '@tachybase/di';
-import TachybaseGlobal from '@tachybase/globals';
-import { LoggerOptions } from '@tachybase/logger';
-import { fsExists, importModule } from '@tachybase/utils';
+import { Model, Transactionable } from '@aiva/database';
+import { Container } from '@aiva/di';
+import AivaGlobal from '@aiva/globals';
+import { LoggerOptions } from '@aiva/logger';
+import { fsExists, importModule } from '@aiva/utils';
 
 import { globSync } from 'glob';
 import type { ParseKeys, TOptions } from 'i18next';
@@ -214,8 +214,8 @@ export abstract class Plugin implements PluginInterface {
    */
   async loadCollections() {
     if (!this.options.packageName) {
-      // Skip silently for 'tachybase' virtual plugin
-      if (this.getName() === 'tachybase') {
+      // Skip silently for 'aiva' virtual plugin
+      if (this.getName() === 'aiva') {
         return;
       }
       this.app.logger.warn(
@@ -311,7 +311,7 @@ export abstract class Plugin implements PluginInterface {
 
     if (!options.withOutOpenFile) {
       const pluginPaths =
-        TachybaseGlobal.getInstance().get<string[]>('PLUGIN_PATHS') ||
+        AivaGlobal.getInstance().get<string[]>('PLUGIN_PATHS') ||
         [process.env.NODE_MODULES_PATH, resolve(process.cwd(), 'node_modules')].filter(Boolean); // 过滤 undefined
 
       let file: string | undefined;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { IFieldResetOptions, IFormFeedback, isFn, useParentForm } from '@tachybase/schema';
+import { IFieldResetOptions, IFormFeedback, isFn, useParentForm } from '@aiva/schema';
 
 import { Button, ButtonProps } from 'antd';
 

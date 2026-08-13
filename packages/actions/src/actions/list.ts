@@ -1,5 +1,5 @@
 import qs from 'node:querystring';
-import { assign } from '@tachybase/utils';
+import { assign } from '@aiva/utils';
 
 import { Op, QueryTypes } from 'sequelize';
 

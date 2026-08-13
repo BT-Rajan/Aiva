@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import url from 'node:url';
-import TachybaseGlobal from '@tachybase/globals';
+import AivaGlobal from '@aiva/globals';
 
 import dotenv from 'dotenv';
 import pg from 'pg';
@@ -157,15 +157,15 @@ class PostgresPool extends BasePool {
 
   getDatabaseConfiguration() {
     return {
-      host: TachybaseGlobal.settings.database.host,
-      port: TachybaseGlobal.settings.database.port,
-      username: TachybaseGlobal.settings.database.user,
-      password: TachybaseGlobal.settings.database.password,
+      host: AivaGlobal.settings.database.host,
+      port: AivaGlobal.settings.database.port,
+      username: AivaGlobal.settings.database.user,
+      password: AivaGlobal.settings.database.password,
     };
   }
 
   getConfiguredDatabaseName() {
-    return TachybaseGlobal.settings.database.database;
+    return AivaGlobal.settings.database.database;
   }
 }
 
@@ -180,19 +180,19 @@ class SqlitePool extends BasePool {
 
   getDatabaseConfiguration(): any {
     return {
-      storage: TachybaseGlobal.settings.database.storage,
+      storage: AivaGlobal.settings.database.storage,
     };
   }
 
   getConfiguredDatabaseName() {
-    const storagePath = TachybaseGlobal.settings.database.storage;
+    const storagePath = AivaGlobal.settings.database.storage;
     if (storagePath && storagePath !== ':memory:') {
       return path.basename(storagePath);
     }
   }
 
   getStoragePath() {
-    const storagePath = TachybaseGlobal.settings.database.storage;
+    const storagePath = AivaGlobal.settings.database.storage;
     if (storagePath && storagePath !== ':memory:') {
       // return path without file name
       return path.dirname(storagePath);

@@ -1,4 +1,4 @@
-import TachybaseGlobal from '@tachybase/globals';
+import AivaGlobal from '@aiva/globals';
 
 import supertest from 'supertest';
 
@@ -11,12 +11,12 @@ describe('application', () => {
   beforeEach(() => {
     app = new Application({
       database: {
-        username: TachybaseGlobal.settings.database.user,
-        password: TachybaseGlobal.settings.database.password,
-        database: TachybaseGlobal.settings.database.database,
-        host: TachybaseGlobal.settings.database.host,
-        port: TachybaseGlobal.settings.database.port,
-        dialect: TachybaseGlobal.settings.database.dialect,
+        username: AivaGlobal.settings.database.user,
+        password: AivaGlobal.settings.database.password,
+        database: AivaGlobal.settings.database.database,
+        host: AivaGlobal.settings.database.host,
+        port: AivaGlobal.settings.database.port,
+        dialect: AivaGlobal.settings.database.dialect,
         dialectOptions: {
           charset: 'utf8mb4',
           collate: 'utf8mb4_unicode_ci',

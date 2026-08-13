@@ -1,3 +1,3 @@
-import { defineConfig } from '@tachybase/test/e2e';
+import { defineConfig } from '@aiva/test/e2e';
 
 export default defineConfig();

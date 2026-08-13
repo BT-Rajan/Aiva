@@ -1,7 +1,7 @@
-import { mockServer, MockServer } from '@tachybase/test';
-import { uid } from '@tachybase/utils';
+import { mockServer, MockServer } from '@aiva/test';
+import { uid } from '@aiva/utils';
 
-import { AppSupervisor } from '@tego/core';
+import { AppSupervisor } from '@aiva/core';
 
 import Application from '../application';
 

@@ -1,4 +1,4 @@
-import { DataTypes } from '@tachybase/database';
+import { DataTypes } from '@aiva/database';
 
 import { Migration } from '../migration';
 

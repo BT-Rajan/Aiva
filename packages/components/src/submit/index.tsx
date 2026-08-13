@@ -1,5 +1,5 @@
 import React from 'react';
-import { IFormFeedback, observer, useParentForm } from '@tachybase/schema';
+import { IFormFeedback, observer, useParentForm } from '@aiva/schema';
 
 import { Button } from 'antd';
 import { ButtonProps } from 'antd/lib/button';

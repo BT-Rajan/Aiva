@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
-import { fsExists } from '@tachybase/utils';
+import { fsExists } from '@aiva/utils';
 
 import Application from '../application';
 import { ApplicationNotInstall } from '../errors/application-not-install';
@@ -15,7 +15,7 @@ export default (app: Application) => {
     .action(async (...cliArgs) => {
       const [options] = cliArgs;
       app.logger.debug('start options', options);
-      const file = resolve(process.env.TEGO_RUNTIME_HOME, 'storage/app-upgrading');
+      const file = resolve(process.env.AIVA_RUNTIME_HOME, 'storage/app-upgrading');
       const upgrading = await fsExists(file);
       if (upgrading) {
         await app.upgrade();
@@ -35,7 +35,7 @@ export default (app: Application) => {
       if (!(await app.isInstalled())) {
         app['_started'] = true;
         throw new ApplicationNotInstall(
-          `Application ${app.name} is not installed, Please run 'pnpm tego install' command first`,
+          `Application ${app.name} is not installed, Please run 'pnpm aiva install' command first`,
         );
       }
       await app.load();

@@ -1,4 +1,4 @@
-import { toFixedByStep } from '@tachybase/utils/client';
+import { toFixedByStep } from '@aiva/utils/client';
 
 describe('toFixedByStep', () => {
   it('less than precision', () => {

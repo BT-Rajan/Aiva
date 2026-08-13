@@ -1,4 +1,4 @@
-import { Repository } from '@tachybase/database';
+import { Repository } from '@aiva/database';
 
 import { vi } from 'vitest';
 

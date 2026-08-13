@@ -1,23 +1,23 @@
-# Tego Project Configuration / 项目配置
+# Aiva Project Configuration / 项目配置
 
 ## Project Overview / 项目概述
-Tego is a pluggable application framework that enables developers to build complex application logic. This is a monorepo project managed with pnpm workspace.
+Aiva is a pluggable application framework that enables developers to build complex application logic. This is a monorepo project managed with pnpm workspace.
 
-Tego 是一个插件化的应用框架，支持开发者构建复杂的应用逻辑。这是一个 monorepo 项目，使用 pnpm workspace 管理多个包。
+Aiva 是一个插件化的应用框架，支持开发者构建复杂的应用逻辑。这是一个 monorepo 项目，使用 pnpm workspace 管理多个包。
 
 ## Tech Stack / 技术栈
 - **Language / 语言**: TypeScript (5.8.3+)
 - **Frontend Framework / 前端框架**: React 18.3.1
 - **UI Library / UI 库**: Ant Design 5.22.5, Ant Design Pro Components
 - **Package Manager / 包管理**: pnpm 10.14.0
-- **Build Tools / 构建工具**: Tego CLI (tegod)
+- **Build Tools / 构建工具**: Aiva CLI (aivad)
 - **Linting / 代码检查**: oxlint, Prettier
 - **Testing / 测试**: Vitest, Playwright
 - **Node.js**: >= 20.19.0
 
 ## Project Structure / 项目结构
 ```
-tego/
+aiva/
 ├── packages/                # Packages / 包目录
 │   ├── acl/                 # ACL module / ACL 模块
 │   ├── actions/             # Actions module / Actions 模块
@@ -39,7 +39,7 @@ tego/
 │   ├── schema/              # Schema module / Schema 模块
 │   ├── sdk/                 # SDK package / SDK 包
 │   ├── server/              # Server module / 服务器模块
-│   ├── tego/                # Tego core package / Tego 核心包
+│   ├── aiva/                # Aiva core package / Aiva 核心包
 │   ├── test/                # Test utilities / 测试工具
 │   └── utils/               # Utils package / 工具包
 ├── storage/                  # Storage directory / 存储目录
@@ -66,50 +66,50 @@ tego/
 
 ### Package Naming Conventions / 包命名规范
 
-The project uses two package namespaces: `@tego/*` and `@tachybase/*`.
+The project uses two package namespaces: `@aiva/*` and `@aiva/*`.
 
-项目使用两种包命名空间：`@tego/*` 和 `@tachybase/*`。
+项目使用两种包命名空间：`@aiva/*` 和 `@aiva/*`。
 
-#### `@tego/*` Namespace / `@tego/*` 命名空间
+#### `@aiva/*` Namespace / `@aiva/*` 命名空间
 Used for core application packages:
 用于核心应用包：
 
-- `@tego/client` - Client-side application framework / 客户端应用框架
-- `@tego/core` - Core application logic / 核心应用逻辑
-- `@tego/server` - Server-side utilities / 服务端工具
+- `@aiva/client` - Client-side application framework / 客户端应用框架
+- `@aiva/core` - Core application logic / 核心应用逻辑
+- `@aiva/server` - Server-side utilities / 服务端工具
 
-#### `@tachybase/*` Namespace / `@tachybase/*` 命名空间
+#### `@aiva/*` Namespace / `@aiva/*` 命名空间
 Used for functional modules and utilities:
 用于功能模块和工具：
 
-- `@tachybase/actions` - Action handlers / 操作处理器
-- `@tachybase/auth` - Authentication / 认证模块
-- `@tachybase/cache` - Caching / 缓存模块
-- `@tachybase/components` - UI components / UI 组件
-- `@tachybase/data-source` - Data source management / 数据源管理
-- `@tachybase/database` - Database ORM / 数据库 ORM
-- `@tachybase/di` - Dependency injection / 依赖注入
-- `@tachybase/evaluators` - Expression evaluators / 表达式评估器
-- `@tachybase/logger` - Logging / 日志模块
-- `@tachybase/resourcer` - Resource management / 资源管理
-- `@tachybase/schema` - Schema definitions / Schema 定义
-- `@tachybase/sdk` - SDK utilities / SDK 工具
-- `@tachybase/test` - Testing utilities / 测试工具
-- `@tachybase/utils` - Utility functions / 工具函数
+- `@aiva/actions` - Action handlers / 操作处理器
+- `@aiva/auth` - Authentication / 认证模块
+- `@aiva/cache` - Caching / 缓存模块
+- `@aiva/components` - UI components / UI 组件
+- `@aiva/data-source` - Data source management / 数据源管理
+- `@aiva/database` - Database ORM / 数据库 ORM
+- `@aiva/di` - Dependency injection / 依赖注入
+- `@aiva/evaluators` - Expression evaluators / 表达式评估器
+- `@aiva/logger` - Logging / 日志模块
+- `@aiva/resourcer` - Resource management / 资源管理
+- `@aiva/schema` - Schema definitions / Schema 定义
+- `@aiva/sdk` - SDK utilities / SDK 工具
+- `@aiva/test` - Testing utilities / 测试工具
+- `@aiva/utils` - Utility functions / 工具函数
 
 **Import Examples / 导入示例**:
 
 ```typescript
 // Core packages / 核心包
-import { Application } from '@tego/core'
-import { Plugin } from '@tego/client'
-import { Server } from '@tego/server'
+import { Application } from '@aiva/core'
+import { Plugin } from '@aiva/client'
+import { Server } from '@aiva/server'
 
 // Functional modules / 功能模块
-import { AuthManager } from '@tachybase/auth'
-import { Database } from '@tachybase/database'
-import { CacheManager } from '@tachybase/cache'
-import { useAPIClient } from '@tego/client'
+import { AuthManager } from '@aiva/auth'
+import { Database } from '@aiva/database'
+import { CacheManager } from '@aiva/cache'
+import { useAPIClient } from '@aiva/client'
 ```
 
 ## Important Notes / 注意事项
@@ -143,6 +143,6 @@ import { useAPIClient } from '@tego/client'
 - 使用 PluginManager 管理插件生命周期
 
 ## Related Resources / 相关资源
-- Project Documentation / 项目文档: https://tachybase.org/
-- GitHub: https://github.com/tegojs/tego
+- Project Documentation / 项目文档: https://github.com/BT-Rajan/Aiva
+- GitHub: https://github.com/BT-Rajan/Aiva
 

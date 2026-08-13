@@ -35,44 +35,44 @@ const clientGlobalFiles: string[] = ['src/**', '!src/server/**', ...globExcludeF
 const sourceGlobalFiles: string[] = ['src/**/*.{ts,js,tsx,jsx,mjs}', '!src/**/__tests__'];
 
 const external = [
-  // tachybase
-  '@tachybase/acl',
-  '@tachybase/actions',
-  '@tachybase/auth',
-  '@tachybase/cache',
-  '@tachybase/client',
-  '@tachybase/database',
-  '@tachybase/data-source',
-  '@tachybase/evaluators',
-  '@tachybase/logger',
-  '@tachybase/resourcer',
-  '@tachybase/sdk',
-  '@tachybase/schema',
-  '@tachybase/components',
-  '@tachybase/requirejs',
-  '@tego/core',
-  '@tachybase/test',
-  '@tachybase/utils',
-  '@tachybase/globals',
-  '@tachybase/loader',
-  '@tego/client',
-  '@tego/server',
+  // aiva
+  '@aiva/acl',
+  '@aiva/actions',
+  '@aiva/auth',
+  '@aiva/cache',
+  '@aiva/client',
+  '@aiva/database',
+  '@aiva/data-source',
+  '@aiva/evaluators',
+  '@aiva/logger',
+  '@aiva/resourcer',
+  '@aiva/sdk',
+  '@aiva/schema',
+  '@aiva/components',
+  '@aiva/requirejs',
+  '@aiva/core',
+  '@aiva/test',
+  '@aiva/utils',
+  '@aiva/globals',
+  '@aiva/loader',
+  '@aiva/client',
+  '@aiva/server',
 
-  // @tachybase/auth
+  // @aiva/auth
   'jsonwebtoken',
 
-  // @tachybase/cache
+  // @aiva/cache
   'cache-manager',
 
-  // @tachybase/database
+  // @aiva/database
   'sequelize',
   'umzug',
   'async-mutex',
 
-  // @tachybase/evaluators
+  // @aiva/evaluators
   '@formulajs/formulajs',
 
-  // @tachybase/logger
+  // @aiva/logger
   'winston',
   'winston-daily-rotate-file',
 
@@ -121,7 +121,7 @@ const external = [
   'lodash',
   'china-division',
 ];
-const pluginPrefix = (process.env.PLUGIN_PACKAGE_PREFIX || '@tachybase/plugin-,@tachybase/module-').split(',');
+const pluginPrefix = (process.env.PLUGIN_PACKAGE_PREFIX || '@aiva/plugin-,@aiva/module-').split(',');
 
 const target_dir = 'dist';
 
@@ -323,7 +323,7 @@ export async function buildPluginClient(cwd: string, userConfig: UserConfig, sou
   const outDir = path.join(cwd, target_dir, 'client');
 
   const globals = excludePackages.reduce<Record<string, string>>((prev, curr) => {
-    if (curr.startsWith('@tachybase')) {
+    if (curr.startsWith('@aiva')) {
       prev[`${curr}/client`] = curr;
     }
     prev[curr] = curr;

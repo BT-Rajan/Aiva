@@ -1,5 +1,5 @@
 import { EventEmitter } from 'node:events';
-import { applyMixins, AsyncEmitter, uid } from '@tachybase/utils';
+import { applyMixins, AsyncEmitter, uid } from '@aiva/utils';
 
 import { IPubSubAdapter } from './types';
 

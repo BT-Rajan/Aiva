@@ -1,5 +1,5 @@
-import { mockDatabase } from '@tachybase/database';
-import { Application, ApplicationOptions, AppSupervisor, Gateway, PluginManager } from '@tego/core';
+import { mockDatabase } from '@aiva/database';
+import { Application, ApplicationOptions, AppSupervisor, Gateway, PluginManager } from '@aiva/core';
 
 import jwt from 'jsonwebtoken';
 import qs from 'qs';

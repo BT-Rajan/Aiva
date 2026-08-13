@@ -1,4 +1,4 @@
-import { connect, isVoidField, mapProps } from '@tachybase/schema';
+import { connect, isVoidField, mapProps } from '@aiva/schema';
 
 import { Transfer as AntdTransfer } from 'antd';
 

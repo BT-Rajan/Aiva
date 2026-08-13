@@ -1,4 +1,4 @@
-import { isArr, isFn } from '@tachybase/schema';
+import { isArr, isFn } from '@aiva/schema';
 
 import { getFlatOptions } from './hooks/useFlatOptions';
 

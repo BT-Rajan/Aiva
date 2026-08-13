@@ -5,7 +5,7 @@
  * 4. 吸底布局
  */
 import React, { HTMLProps, useLayoutEffect, useRef, useState } from 'react';
-import { ReactFC } from '@tachybase/schema';
+import { ReactFC } from '@aiva/schema';
 
 import { Space } from 'antd';
 import { SpaceProps } from 'antd/lib/space';

@@ -1,7 +1,7 @@
-import { Context } from '@tachybase/actions';
-import { Auth, AuthManager } from '@tachybase/auth';
-import Database, { Model } from '@tachybase/database';
-import { MockServer, mockServer } from '@tachybase/test';
+import { Context } from '@aiva/actions';
+import { Auth, AuthManager } from '@aiva/auth';
+import Database, { Model } from '@aiva/database';
+import { MockServer, mockServer } from '@aiva/test';
 
 import { vi } from 'vitest';
 
@@ -26,7 +26,7 @@ class BasicAuth extends Auth {
 
   async checkToken() {
     const token = this.ctx.getBearerToken();
-    const blocked = await this.ctx.tego.authManager.jwt.blacklist?.has(token);
+    const blocked = await this.ctx.aiva.authManager.jwt.blacklist?.has(token);
     if (blocked) {
       this.ctx.throw(401, 'token is not available');
     }
@@ -42,7 +42,7 @@ class BasicAuth extends Auth {
     if (!token) {
       return;
     }
-    return this.ctx.tego.authManager.jwt.block(token);
+    return this.ctx.aiva.authManager.jwt.block(token);
   }
 
   async getIdentity() {

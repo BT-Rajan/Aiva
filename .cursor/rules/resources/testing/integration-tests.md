@@ -15,7 +15,7 @@ Integration tests verify that multiple components work together correctly.
 
 ```typescript
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mockServer } from '@tachybase/test';
+import { mockServer } from '@aiva/test';
 
 describe('API Routes', () => {
   let app;

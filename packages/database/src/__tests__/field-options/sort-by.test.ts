@@ -1,4 +1,4 @@
-import { mockDatabase } from '@tachybase/test';
+import { mockDatabase } from '@aiva/test';
 
 import { BelongsToManyRepository, Database } from '../../index';
 

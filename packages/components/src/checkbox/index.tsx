@@ -1,4 +1,4 @@
-import { connect, mapProps, mapReadPretty } from '@tachybase/schema';
+import { connect, mapProps, mapReadPretty } from '@aiva/schema';
 
 import { Checkbox as AntdCheckbox } from 'antd';
 

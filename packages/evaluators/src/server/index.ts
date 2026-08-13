@@ -1,4 +1,4 @@
-import { Registry } from '@tachybase/utils';
+import { Registry } from '@aiva/utils';
 
 import { Evaluator } from '../utils';
 import formulajs from '../utils/formulajs';

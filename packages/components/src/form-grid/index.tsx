@@ -1,5 +1,5 @@
 import React, { useContext, useLayoutEffect, useMemo, useRef } from 'react';
-import { Grid, IGridOptions, markRaw, observer } from '@tachybase/schema';
+import { Grid, IGridOptions, markRaw, observer } from '@aiva/schema';
 
 import cls from 'classnames';
 

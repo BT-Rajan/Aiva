@@ -1,25 +1,25 @@
 {
-  "name": "tego",
+  "name": "aiva",
   "version": "1.6.17",
   "description": "",
   "keywords": [
-    "tego",
-    "tachybase"
+    "aiva",
+    "aiva"
   ],
-  "homepage": "https://tachybase.org",
+  "homepage": "https://github.com/BT-Rajan/Aiva",
   "bugs": {
-    "url": "https://github.com/tegojs/tego/issues"
+    "url": "https://github.com/BT-Rajan/Aiva/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tegojs/tego",
-    "directory": "apps/tego"
+    "url": "https://github.com/BT-Rajan/Aiva",
+    "directory": "packages/aiva"
   },
   "license": "Apache-2.0",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
   "bin": {
-    "tego": "./bin/tego.js"
+    "aiva": "./bin/aiva.js"
   },
   "scripts": {
     "build": "pkg . --no-bytecode --public-packages \"*\" --public --compress Brotli",
@@ -36,21 +36,21 @@
     "@koa/cors": "5.0.0",
     "@koa/multer": "3.1.0",
     "@socketregistry/yocto-spinner": "1.0.23",
-    "@tachybase/acl": "workspace:*",
-    "@tachybase/actions": "workspace:*",
-    "@tachybase/auth": "workspace:*",
-    "@tachybase/cache": "workspace:*",
-    "@tachybase/data-source": "workspace:*",
-    "@tachybase/database": "workspace:*",
-    "@tachybase/evaluators": "workspace:*",
-    "@tachybase/globals": "workspace:*",
-    "@tachybase/loader": "workspace:*",
-    "@tachybase/logger": "workspace:*",
-    "@tachybase/resourcer": "workspace:*",
-    "@tachybase/schema": "workspace:*",
-    "@tachybase/utils": "workspace:*",
-    "@tego/core": "workspace:*",
-    "@tego/server": "workspace:*",
+    "@aiva/acl": "workspace:*",
+    "@aiva/actions": "workspace:*",
+    "@aiva/auth": "workspace:*",
+    "@aiva/cache": "workspace:*",
+    "@aiva/data-source": "workspace:*",
+    "@aiva/database": "workspace:*",
+    "@aiva/evaluators": "workspace:*",
+    "@aiva/globals": "workspace:*",
+    "@aiva/loader": "workspace:*",
+    "@aiva/logger": "workspace:*",
+    "@aiva/resourcer": "workspace:*",
+    "@aiva/schema": "workspace:*",
+    "@aiva/utils": "workspace:*",
+    "@aiva/core": "workspace:*",
+    "@aiva/server": "workspace:*",
     "async-mutex": "0.5.0",
     "axios": "0.29.0",
     "cache-manager": "5.7.6",

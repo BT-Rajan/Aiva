@@ -1,4 +1,4 @@
-import { Constructable } from '@tachybase/utils';
+import { Constructable } from '@aiva/utils';
 
 /**
  * Thrown when DI cannot inject value into property decorated by @Inject decorator.

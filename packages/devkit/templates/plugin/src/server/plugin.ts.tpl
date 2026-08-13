@@ -1,4 +1,4 @@
-import { Plugin } from '@tego/server';
+import { Plugin } from '@aiva/server';
 
 export class Plugin{{{pascalCaseName}}} extends Plugin {
   async afterAdd() {}

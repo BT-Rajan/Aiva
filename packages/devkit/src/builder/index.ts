@@ -6,7 +6,7 @@ import { SkipPackage } from './buildable-packages/skip-package';
 import { getPackages } from './get-packages';
 import { IBuildablePackage, IBuildContext, IProject } from './interfaces';
 
-export class TachybaseBuilder {
+export class AivaBuilder {
   constructor(private ctx: IBuildContext) {}
 
   #messages: any[] = [];
@@ -50,11 +50,11 @@ export function createBuildablePackages(projects: IProject[], context: IBuildCon
       return new PluginPackage(name, dir, context);
     }
 
-    if (name === '@tego/web') {
+    if (name === '@aiva/web') {
       return new AppWebPackage(name, dir, context);
     }
 
-    if (name === '@tego/devkit') {
+    if (name === '@aiva/devkit') {
       return new SkipPackage(name, dir, context);
     }
 

@@ -1,4 +1,4 @@
-import { connect, mapProps } from '@tachybase/schema';
+import { connect, mapProps } from '@aiva/schema';
 
 import { Switch as AntdSwitch } from 'antd';
 

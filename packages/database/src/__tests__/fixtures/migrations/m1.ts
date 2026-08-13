@@ -1,4 +1,4 @@
-import { Migration } from '@tachybase/database';
+import { Migration } from '@aiva/database';
 
 export default class extends Migration {
   async up() {}

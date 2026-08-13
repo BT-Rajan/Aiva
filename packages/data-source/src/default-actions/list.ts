@@ -1,5 +1,5 @@
-import { Context } from '@tachybase/actions';
-import { assign } from '@tachybase/utils';
+import { Context } from '@aiva/actions';
+import { assign } from '@aiva/utils';
 
 import { getRepositoryFromParams, pageArgsToLimitArgs } from './utils';
 

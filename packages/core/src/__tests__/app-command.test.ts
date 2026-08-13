@@ -1,4 +1,4 @@
-import { mockDatabase } from '@tachybase/database';
+import { mockDatabase } from '@aiva/database';
 
 import { vi } from 'vitest';
 
@@ -30,8 +30,8 @@ describe('app command', () => {
     app.command('testaa').ipc();
     app.command('testbb');
 
-    expect(app.cli.parseHandleByIPCServer(['node', 'cli', 'tachybase', 'testaa'])).toBeTruthy();
-    expect(app.cli.parseHandleByIPCServer(['node', 'cli', 'tachybase', 'testbb'])).toBeFalsy();
+    expect(app.cli.parseHandleByIPCServer(['node', 'cli', 'aiva', 'testaa'])).toBeTruthy();
+    expect(app.cli.parseHandleByIPCServer(['node', 'cli', 'aiva', 'testbb'])).toBeFalsy();
   });
 
   it('should test sub command should handle by IPC Server or not', () => {
@@ -39,8 +39,8 @@ describe('app command', () => {
     subParent.command('testaa').ipc();
     subParent.command('testbb');
 
-    expect(app.cli.parseHandleByIPCServer(['node', 'cli', 'tachybase', 'subparent', 'testaa'])).toBeTruthy();
-    expect(app.cli.parseHandleByIPCServer(['node', 'cli', 'tachybase', 'subparent', 'testbb'])).toBeFalsy();
+    expect(app.cli.parseHandleByIPCServer(['node', 'cli', 'aiva', 'subparent', 'testaa'])).toBeTruthy();
+    expect(app.cli.parseHandleByIPCServer(['node', 'cli', 'aiva', 'subparent', 'testbb'])).toBeFalsy();
   });
 
   it('should correctly parse the command multiple times with varying parameters', async () => {

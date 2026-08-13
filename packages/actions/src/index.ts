@@ -1,6 +1,6 @@
-import { Cache } from '@tachybase/cache';
-import { Database } from '@tachybase/database';
-import { Action } from '@tachybase/resourcer';
+import { Cache } from '@aiva/cache';
+import { Database } from '@aiva/database';
+import { Action } from '@aiva/resourcer';
 
 import Koa from 'koa';
 import lodash from 'lodash';

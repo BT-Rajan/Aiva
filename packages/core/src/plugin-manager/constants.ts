@@ -1,44 +1,44 @@
-export const APP_NAME = 'tachybase';
+export const APP_NAME = 'aiva';
 export const DEFAULT_PLUGIN_STORAGE_PATH = 'storage/plugins';
 export const DEFAULT_PLUGIN_PATH = 'packages/';
-export const pluginPrefix = (process.env.PLUGIN_PACKAGE_PREFIX || '@tachybase/plugin-,@tachybase/module-').split(',');
+export const pluginPrefix = (process.env.PLUGIN_PACKAGE_PREFIX || '@aiva/plugin-,@aiva/module-').split(',');
 export const requireRegex = /require\s*\(['"`](.*?)['"`]\)/g;
 export const importRegex = /^import(?:['"\s]*([\w*${}\s,]+)from\s*)?['"\s]['"\s](.*[@\w_-]+)['"\s].*/gm;
 export const EXTERNAL = [
-  // tachybase
-  '@tachybase/acl',
-  '@tachybase/actions',
-  '@tachybase/auth',
-  '@tachybase/cache',
-  '@tachybase/client',
-  '@tachybase/database',
-  '@tachybase/evaluators',
-  '@tachybase/logger',
-  '@tachybase/resourcer',
-  '@tachybase/sdk',
-  '@tego/core',
-  '@tachybase/test',
-  '@tachybase/utils',
-  '@tachybase/globals',
-  '@tachybase/loader',
-  '@tego/client',
-  '@tego/server',
+  // aiva
+  '@aiva/acl',
+  '@aiva/actions',
+  '@aiva/auth',
+  '@aiva/cache',
+  '@aiva/client',
+  '@aiva/database',
+  '@aiva/evaluators',
+  '@aiva/logger',
+  '@aiva/resourcer',
+  '@aiva/sdk',
+  '@aiva/core',
+  '@aiva/test',
+  '@aiva/utils',
+  '@aiva/globals',
+  '@aiva/loader',
+  '@aiva/client',
+  '@aiva/server',
 
-  // @tachybase/auth
+  // @aiva/auth
   'jsonwebtoken',
 
-  // @tachybase/cache
+  // @aiva/cache
   'cache-manager',
 
-  // @tachybase/database
+  // @aiva/database
   'sequelize',
   'umzug',
   'async-mutex',
 
-  // @tachybase/evaluators
+  // @aiva/evaluators
   '@formulajs/formulajs',
 
-  // @tachybase/logger
+  // @aiva/logger
   'winston',
   'winston-daily-rotate-file',
 
@@ -76,9 +76,9 @@ export const EXTERNAL = [
   '@dnd-kit/utilities',
 
   // 内置类库 相关
-  '@tachybase/components',
-  '@tachybase/requirejs',
-  '@tachybase/schema',
+  '@aiva/components',
+  '@aiva/requirejs',
+  '@aiva/schema',
 
   // utils
   'dayjs',

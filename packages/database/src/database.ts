@@ -1,7 +1,7 @@
 import { EventEmitter } from 'node:events';
 import { basename, isAbsolute, resolve } from 'node:path';
-import { createConsoleLogger, createLogger, Logger, LoggerOptions } from '@tachybase/logger';
-import { applyMixins, AsyncEmitter } from '@tachybase/utils';
+import { createConsoleLogger, createLogger, Logger, LoggerOptions } from '@aiva/logger';
+import { applyMixins, AsyncEmitter } from '@aiva/utils';
 
 import chalk from 'chalk';
 import merge from 'deepmerge';
@@ -250,7 +250,7 @@ export class Database extends EventEmitter implements AsyncEmitter {
 
     if (options.storage && options.storage !== ':memory:') {
       if (!isAbsolute(options.storage)) {
-        opts.storage = resolve(process.env.TEGO_RUNTIME_HOME, options.storage);
+        opts.storage = resolve(process.env.AIVA_RUNTIME_HOME, options.storage);
       }
     }
 
@@ -324,7 +324,7 @@ export class Database extends EventEmitter implements AsyncEmitter {
       autoGenId: false,
       timestamps: false,
       dumpRules: 'required',
-      origin: '@tachybase/database',
+      origin: '@aiva/database',
       fields: [{ type: 'string', name: 'name', primaryKey: true }],
     });
 

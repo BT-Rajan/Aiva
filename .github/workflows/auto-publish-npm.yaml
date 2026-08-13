@@ -1,4 +1,4 @@
-# 本文件 tego 与 tego-standard 保持同步, 但是 Tego 多出了 Build tego binary 和 Upload release assets
+# 本文件 aiva 与 aiva-standard 保持同步, 但是 Aiva 多出了 Build aiva binary 和 Upload release assets
 name: Auto Publish to NPM
 
 on:
@@ -277,9 +277,9 @@ jobs:
               echo "- (none)"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Build tego binary
+      - name: Build aiva binary
         if: steps.check_branch.outputs.on_main == 'true'
-        run: pnpm --filter tego run build
+        run: pnpm --filter aiva run build
 
       - name: Upload release assets
         if: steps.check_branch.outputs.on_main == 'true'
@@ -287,11 +287,11 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           files: |
-            packages/tego/dist/tego-linux-x64
-            packages/tego/dist/tego-macos-x64
-            packages/tego/dist/tego-win-x64.exe
-            packages/tego/dist/tego-linux-arm64
-            packages/tego/dist/tego-macos-arm64
+            packages/aiva/dist/aiva-linux-x64
+            packages/aiva/dist/aiva-macos-x64
+            packages/aiva/dist/aiva-win-x64.exe
+            packages/aiva/dist/aiva-linux-arm64
+            packages/aiva/dist/aiva-macos-arm64
 
       - name: Publish Summary
         if: always() && steps.check_branch.outputs.on_main == 'true'

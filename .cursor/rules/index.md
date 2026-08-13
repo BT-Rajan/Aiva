@@ -1,8 +1,8 @@
-# Tego Cursor Rules Index / 项目 Cursor 规则索引
+# Aiva Cursor Rules Index / 项目 Cursor 规则索引
 
-This is the main rule configuration file for the Tego project, used to centrally manage and reference all project rules.
+This is the main rule configuration file for the Aiva project, used to centrally manage and reference all project rules.
 
-这是 Tego 项目的主规则配置文件，用于统一管理和引用所有项目规则。
+这是 Aiva 项目的主规则配置文件，用于统一管理和引用所有项目规则。
 
 ## Language Support / 语言支持
 

@@ -1,5 +1,5 @@
-import { pgOnly } from '@tachybase/test';
-import { uid } from '@tachybase/utils';
+import { pgOnly } from '@aiva/test';
+import { uid } from '@aiva/utils';
 
 import { Database, mockDatabase, ViewFieldInference } from '../../index';
 

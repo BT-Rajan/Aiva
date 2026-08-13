@@ -1,4 +1,4 @@
-import { createMockServer, mockDatabase, supertest } from '@tachybase/test';
+import { createMockServer, mockDatabase, supertest } from '@aiva/test';
 
 import { SequelizeDataSource } from '../sequelize-data-source';
 

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { isArr, isFn } from '@tachybase/schema';
+import { isArr, isFn } from '@aiva/schema';
 
 type IFilterOption = boolean | ((option: any, keyword: string) => boolean);
 

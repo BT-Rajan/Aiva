@@ -5,8 +5,8 @@ import process from 'node:process';
 import yoctoSpinner from '@socketregistry/yocto-spinner/index.cjs';
 import execa from 'execa';
 
-import { DEFAULT_BUILTIN_PLUGINS_PATH, DEFAULT_WEB_PACKAGE_NAME, INDEX_TEGO_URL } from './constants';
-import { downloadTar, TegoIndexManager } from './utils';
+import { DEFAULT_BUILTIN_PLUGINS_PATH, DEFAULT_WEB_PACKAGE_NAME, INDEX_AIVA_URL } from './constants';
+import { downloadTar, AivaIndexManager } from './utils';
 
 export async function prepare({
   name,
@@ -17,6 +17,16 @@ export async function prepare({
   plugins: string[];
   init?: boolean;
 }) {
+  // TODO(rebrand): remote plugin/frontend registry fetch is stubbed out.
+  // The old project's registry (index + hosted packages) was removed as part of
+  // detaching this codebase. Wire this back up once we have our own registry —
+  // see INDEX_AIVA_URL and DEFAULT_WEB_PACKAGE_NAME in ./constants.ts.
+  if (!INDEX_AIVA_URL) {
+    console.log('⚠️  Remote plugin/frontend registry is not configured — skipping download step.');
+    console.log('    Set INDEX_AIVA_URL in constants.ts once a registry is available.');
+    return;
+  }
+
   let npmExist = true;
   // 判断 npm 是否存在
   try {
@@ -33,9 +43,9 @@ export async function prepare({
   console.log();
 
   console.log('🚀 ~ start download ~ plugins');
-  const manager = new TegoIndexManager({
-    indexUrl: INDEX_TEGO_URL,
-    baseDir: process.env.TEGO_HOME!,
+  const manager = new AivaIndexManager({
+    indexUrl: INDEX_AIVA_URL,
+    baseDir: process.env.AIVA_HOME!,
   });
   const pluginIndex = await manager.getIndex();
   // download plugins

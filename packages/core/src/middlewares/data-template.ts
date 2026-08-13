@@ -1,5 +1,5 @@
-import { Context } from '@tachybase/actions';
-import { traverseJSON } from '@tachybase/database';
+import { Context } from '@aiva/actions';
+import { traverseJSON } from '@aiva/database';
 
 export const dataTemplate = async (ctx: Context, next) => {
   const { resourceName, actionName } = ctx.action;

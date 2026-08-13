@@ -1,6 +1,6 @@
 import path from 'node:path';
-import TachybaseGlobal from '@tachybase/globals';
-import { requireModule } from '@tachybase/utils';
+import AivaGlobal from '@aiva/globals';
+import { requireModule } from '@aiva/utils';
 
 const arr2obj = (items: any[]) => {
   const obj = {};
@@ -15,9 +15,9 @@ export const getResource = (packageName: string, lang: string, isPlugin = true) 
   const prefixes = [isPlugin ? 'dist' : 'lib'];
   if (process.env.APP_ENV !== 'production') {
     try {
-      require.resolve('@tachybase/client/src');
-      if (packageName === '@tachybase/module-web') {
-        packageName = '@tachybase/client';
+      require.resolve('@aiva/client/src');
+      if (packageName === '@aiva/module-web') {
+        packageName = '@aiva/client';
       }
     } catch (error) {
       // empty

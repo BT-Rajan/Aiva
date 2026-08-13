@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { connect, Field, isArr, mapProps, reaction, toArr, useField } from '@tachybase/schema';
+import { connect, Field, isArr, mapProps, reaction, toArr, useField } from '@aiva/schema';
 
 import { InboxOutlined, UploadOutlined } from '@ant-design/icons';
 import { Upload as AntdUpload, Button } from 'antd';

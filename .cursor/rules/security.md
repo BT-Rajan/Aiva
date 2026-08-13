@@ -1,8 +1,8 @@
 # Security Guidelines / 安全开发指南
 
-This document provides comprehensive security guidelines for the Tego project.
+This document provides comprehensive security guidelines for the Aiva project.
 
-本文档提供 Tego 项目的全面安全开发指南。
+本文档提供 Aiva 项目的全面安全开发指南。
 
 ## Quick Navigation / 快速导航
 

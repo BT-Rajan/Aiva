@@ -1,4 +1,4 @@
-import Database, { mockDatabase } from '@tachybase/database';
+import Database, { mockDatabase } from '@aiva/database';
 
 import { EagerLoadingTree } from '../../eager-loading/eager-loading-tree';
 

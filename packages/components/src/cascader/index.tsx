@@ -1,5 +1,5 @@
 import React from 'react';
-import { connect, mapProps, mapReadPretty } from '@tachybase/schema';
+import { connect, mapProps, mapReadPretty } from '@aiva/schema';
 
 import { LoadingOutlined } from '@ant-design/icons';
 import { Cascader as AntdCascader } from 'antd';

@@ -1,8 +1,8 @@
 # Cursor Configuration Documentation / Cursor 配置文档
 
-This directory contains all Cursor AI configuration files for the Tego project.
+This directory contains all Cursor AI configuration files for the Aiva project.
 
-此目录包含 Tego 项目的所有 Cursor AI 配置文件。
+此目录包含 Aiva 项目的所有 Cursor AI 配置文件。
 
 ## Directory Structure / 目录结构
 

@@ -1,8 +1,8 @@
 import { Settings } from './settings';
 
-class TachybaseGlobal {
+class AivaGlobal {
   // 私有静态实例
-  private static instance: TachybaseGlobal;
+  private static instance: AivaGlobal;
 
   #id = Date.now();
 
@@ -20,11 +20,11 @@ class TachybaseGlobal {
   }
 
   // 获取单例实例
-  public static getInstance(initData?: Record<string, any>): TachybaseGlobal {
-    if (!TachybaseGlobal.instance) {
-      TachybaseGlobal.instance = new TachybaseGlobal(initData);
+  public static getInstance(initData?: Record<string, any>): AivaGlobal {
+    if (!AivaGlobal.instance) {
+      AivaGlobal.instance = new AivaGlobal(initData);
     }
-    return TachybaseGlobal.instance;
+    return AivaGlobal.instance;
   }
 
   // 设置数据
@@ -57,13 +57,13 @@ class TachybaseGlobal {
   }
 
   static set settings(settings: Settings) {
-    TachybaseGlobal.getInstance().set('settings', settings);
+    AivaGlobal.getInstance().set('settings', settings);
   }
   static get settings(): Settings {
-    return TachybaseGlobal.getInstance().get('settings')!;
+    return AivaGlobal.getInstance().get('settings')!;
   }
 }
 
-export default TachybaseGlobal;
+export default AivaGlobal;
 
 export type { Settings };

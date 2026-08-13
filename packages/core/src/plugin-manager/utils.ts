@@ -1,7 +1,7 @@
 import { builtinModules } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
-import { createStoragePluginSymLink, importModule, isURL } from '@tachybase/utils';
+import { createStoragePluginSymLink, importModule, isURL } from '@aiva/utils';
 
 import axios, { AxiosRequestConfig } from 'axios';
 import decompress from 'decompress';
@@ -27,7 +27,7 @@ import { PluginData } from './types';
  * get temp dir
  *
  * @example
- * getTempDir() => '/tmp/tachybase'
+ * getTempDir() => '/tmp/aiva'
  */
 export async function getTempDir() {
   const temporaryDirectory = await fs.realpath(os.tmpdir());
@@ -38,7 +38,7 @@ export function getPluginStoragePath() {
   const pluginStoragePath = process.env.PLUGIN_STORAGE_PATH || DEFAULT_PLUGIN_STORAGE_PATH;
   return path.isAbsolute(pluginStoragePath)
     ? pluginStoragePath
-    : path.join(process.env.TEGO_RUNTIME_HOME, pluginStoragePath);
+    : path.join(process.env.AIVA_RUNTIME_HOME, pluginStoragePath);
 }
 
 export function getLocalPluginPackagesPathArr(): string[] {
@@ -264,7 +264,7 @@ export async function getPluginInfoByNpm(options: GetPluginInfoOptions) {
  * scan `src/server` directory to get server packages
  *
  * @example
- * getServerPackages('src/server') => ['dayjs', '@tachybase/plugin-bbb']
+ * getServerPackages('src/server') => ['dayjs', '@aiva/plugin-bbb']
  */
 export function getServerPackages(packageDir: string) {
   function isBuiltinModule(packageName: string) {
@@ -521,7 +521,7 @@ export async function getCompatible(packageName: string) {
     const packageVersion = externalVersion[packageName];
     const globalPackageName = deps[packageName]
       ? packageName
-      : deps[packageName.split('/')[0]] // @tachybase
+      : deps[packageName.split('/')[0]] // @aiva
         ? packageName.split('/')[0]
         : undefined;
 

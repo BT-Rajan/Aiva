@@ -1,5 +1,5 @@
-import { Database, mockDatabase } from '@tachybase/database';
-import { uid } from '@tachybase/utils';
+import { Database, mockDatabase } from '@aiva/database';
+import { uid } from '@aiva/utils';
 
 describe('view repository', () => {
   let db: Database;

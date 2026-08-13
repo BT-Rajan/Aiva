@@ -1,14 +1,14 @@
 {
-  "name": "@tachybase/evaluators",
+  "name": "@aiva/evaluators",
   "version": "1.6.17",
   "description": "",
-  "homepage": "https://github.com/tegojs/tego#readme",
+  "homepage": "https://github.com/BT-Rajan/Aiva#readme",
   "bugs": {
-    "url": "https://github.com/tegojs/tego/issues"
+    "url": "https://github.com/BT-Rajan/Aiva/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tegojs/tego",
+    "url": "https://github.com/BT-Rajan/Aiva",
     "directory": "packages/evaluators"
   },
   "license": "Apache-2.0",
@@ -38,7 +38,7 @@
   "types": "./lib/index.d.ts",
   "dependencies": {
     "@formulajs/formulajs": "4.5.3",
-    "@tachybase/utils": "workspace:*",
+    "@aiva/utils": "workspace:*",
     "lodash": "4.17.21",
     "mathjs": "15.2.0"
   },

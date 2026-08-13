@@ -1,10 +1,10 @@
-import { defineCollection } from '@tachybase/database';
+import { defineCollection } from '@aiva/database';
 
 export default defineCollection({
   name: 'applicationPlugins',
   dumpRules: 'required',
   repository: 'PluginManagerRepository',
-  origin: '@tego/core',
+  origin: '@aiva/core',
   fields: [
     { type: 'string', name: 'name', unique: true },
     { type: 'string', name: 'packageName', unique: true },

@@ -14,7 +14,7 @@ import {
   useField,
   useFieldSchema,
   VoidField,
-} from '@tachybase/schema';
+} from '@aiva/schema';
 
 import { Steps } from 'antd';
 import { StepProps, StepsProps } from 'antd/lib/steps';

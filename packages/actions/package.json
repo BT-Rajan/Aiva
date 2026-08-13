@@ -1,24 +1,24 @@
 {
-  "name": "@tachybase/actions",
+  "name": "@aiva/actions",
   "version": "1.6.17",
   "description": "",
-  "homepage": "https://github.com/tegojs/tego#readme",
+  "homepage": "https://github.com/BT-Rajan/Aiva#readme",
   "bugs": {
-    "url": "https://github.com/tegojs/tego/issues"
+    "url": "https://github.com/BT-Rajan/Aiva/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tegojs/tego",
+    "url": "https://github.com/BT-Rajan/Aiva",
     "directory": "packages/actions"
   },
   "license": "Apache-2.0",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
   "dependencies": {
-    "@tachybase/cache": "workspace:*",
-    "@tachybase/database": "workspace:*",
-    "@tachybase/resourcer": "workspace:*",
-    "@tachybase/utils": "workspace:*",
+    "@aiva/cache": "workspace:*",
+    "@aiva/database": "workspace:*",
+    "@aiva/resourcer": "workspace:*",
+    "@aiva/utils": "workspace:*",
     "koa": "^2.16.2",
     "lodash": "4.17.21",
     "sequelize": "^6.37.7"

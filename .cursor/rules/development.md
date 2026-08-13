@@ -16,8 +16,8 @@
 
 ```typescript
 // packages/plugin-my-feature/src/index.ts
-import { Plugin } from '@tego/client'
-import { Database } from '@tachybase/database'
+import { Plugin } from '@aiva/client'
+import { Database } from '@aiva/database'
 
 export class MyFeaturePlugin extends Plugin {
   async load() {
@@ -48,8 +48,8 @@ export class MyFeaturePlugin extends Plugin {
 
 ```typescript
 // packages/module-my-module/src/server/index.ts
-import { Application } from '@tego/core'
-import { Database } from '@tachybase/database'
+import { Application } from '@aiva/core'
+import { Database } from '@aiva/database'
 
 export class MyModule {
   constructor(private app: Application) {}
@@ -229,14 +229,14 @@ pnpm e2e              # Run E2E tests / 运行 E2E 测试
 ### Package Management / 包管理
 ```bash
 pnpm install          # Install dependencies / 安装依赖
-pnpm tgi              # tego install (tegod install)
-pnpm tgu              # tego upgrade (tegod upgrade)
+pnpm tgi              # aiva install (aivad install)
+pnpm tgu              # aiva upgrade (aivad upgrade)
 ```
 
 ### Devkit Commands / 开发工具命令
 ```bash
-pnpm tegod            # Run tego devkit / 运行 tego 开发工具
-pnpm tg               # Alias for tegod / tegod 的别名
+pnpm aivad            # Run aiva devkit / 运行 aiva 开发工具
+pnpm tg               # Alias for aivad / aivad 的别名
 pnpm pm               # Package manager / 包管理器
 pnpm ui               # Open devkit UI / 打开开发工具 UI
 ```

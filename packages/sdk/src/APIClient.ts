@@ -25,12 +25,12 @@ export class Auth {
   protected api: APIClient;
 
   protected KEYS = {
-    locale: 'TACHYBASE_LOCALE',
-    role: 'TACHYBASE_ROLE',
-    token: 'TACHYBASE_TOKEN',
-    authenticator: 'TACHYBASE_AUTH',
-    theme: 'TACHYBASE_THEME',
-    mainToken: 'TACHYBASE_TOKEN',
+    locale: 'AIVA_LOCALE',
+    role: 'AIVA_ROLE',
+    token: 'AIVA_TOKEN',
+    authenticator: 'AIVA_AUTH',
+    theme: 'AIVA_THEME',
+    mainToken: 'AIVA_TOKEN',
   };
 
   protected options = {

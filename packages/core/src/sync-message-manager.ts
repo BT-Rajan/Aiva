@@ -1,4 +1,4 @@
-import { Transactionable } from '@tachybase/database';
+import { Transactionable } from '@aiva/database';
 
 import Application from './application';
 import { PubSubCallback, PubSubManager, PubSubManagerPublishOptions } from './pub-sub-manager';

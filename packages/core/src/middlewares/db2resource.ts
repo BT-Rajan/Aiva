@@ -1,5 +1,5 @@
-import { Context } from '@tachybase/actions';
-import { getNameByParams, parseRequest, ResourceType } from '@tachybase/resourcer';
+import { Context } from '@aiva/actions';
+import { getNameByParams, parseRequest, ResourceType } from '@aiva/resourcer';
 
 export async function db2resource(ctx: Context, next: () => Promise<any>) {
   const dataSource = ctx.get('x-data-source');

@@ -9,7 +9,7 @@ import {
   SchemaKey,
   useField,
   useFieldSchema,
-} from '@tachybase/schema';
+} from '@aiva/schema';
 
 import { Badge, Tabs } from 'antd';
 import { TabPaneProps, TabsProps } from 'antd/lib/tabs';

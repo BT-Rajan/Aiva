@@ -1,5 +1,5 @@
-import { BelongsToManyRepository } from '@tachybase/database';
-import { isPg } from '@tachybase/test';
+import { BelongsToManyRepository } from '@aiva/database';
+import { isPg } from '@aiva/test';
 
 import Database from '../../database';
 import { InheritedCollection } from '../../inherited-collection';

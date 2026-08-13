@@ -1,4 +1,4 @@
-import { assign, MergeStrategies, requireModule } from '@tachybase/utils';
+import { assign, MergeStrategies, requireModule } from '@aiva/utils';
 
 import compose from 'koa-compose';
 import _ from 'lodash';

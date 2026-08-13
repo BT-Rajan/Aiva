@@ -1,4 +1,4 @@
-import { mockDatabase } from '@tachybase/test';
+import { mockDatabase } from '@aiva/test';
 
 import Koa from 'koa';
 import bodyParser from 'koa-bodyparser';

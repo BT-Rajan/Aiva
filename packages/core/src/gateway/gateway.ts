@@ -5,8 +5,8 @@ import http, { IncomingMessage, ServerResponse } from 'node:http';
 import { resolve } from 'node:path';
 import { parse } from 'node:url';
 import { promisify } from 'node:util';
-import { createSystemLogger, getLoggerFilePath, SystemLogger } from '@tachybase/logger';
-import { createStoragePluginsSymlink, Registry, Toposort, ToposortOptions, uid } from '@tachybase/utils';
+import { createSystemLogger, getLoggerFilePath, SystemLogger } from '@aiva/logger';
+import { createStoragePluginsSymlink, Registry, Toposort, ToposortOptions, uid } from '@aiva/utils';
 
 import { Command } from 'commander';
 import compression from 'compression';
@@ -46,7 +46,7 @@ export class Gateway extends EventEmitter {
   #port: number = process.env.APP_PORT ? parseInt(process.env.APP_PORT) : DEFAULT_PORT;
   #host = '0.0.0.0';
   private wsServer: WSServer;
-  private socketPath = resolve(process.env.TEGO_RUNTIME_HOME, 'storage', 'gateway.sock');
+  private socketPath = resolve(process.env.AIVA_RUNTIME_HOME, 'storage', 'gateway.sock');
   private handlers: Map<string, Handler> = new Map();
 
   loggers = new Registry<SystemLogger>();
@@ -55,7 +55,7 @@ export class Gateway extends EventEmitter {
     super();
     this.reset();
     if (process.env.SOCKET_PATH) {
-      this.socketPath = resolve(process.env.TEGO_RUNTIME_HOME, process.env.SOCKET_PATH);
+      this.socketPath = resolve(process.env.AIVA_RUNTIME_HOME, process.env.SOCKET_PATH);
     }
   }
 
@@ -169,19 +169,19 @@ export class Gateway extends EventEmitter {
       req.url = req.url.substring(APP_PUBLIC_PATH.length - 1);
       await compress(req, res);
       return handler(req, res, {
-        public: resolve(process.env.TEGO_RUNTIME_HOME),
+        public: resolve(process.env.AIVA_RUNTIME_HOME),
         directoryListing: false,
       });
     }
 
-    // pathname example: /static/plugins/@tachybase/plugins-acl/README.md
+    // pathname example: /static/plugins/@aiva/plugins-acl/README.md
     // protect server files
     if (pathname.startsWith(PLUGIN_STATICS_PATH) && !pathname.includes('/server/')) {
       await compress(req, res);
       const packageName = getPackageNameByExposeUrl(pathname);
-      // /static/plugins/@tachybase/plugins-acl/README.md => /User/projects/tachybase/plugins/acl
+      // /static/plugins/@aiva/plugins-acl/README.md => /User/projects/aiva/plugins/acl
       const publicDir = getPackageDirByExposeUrl(pathname);
-      // /static/plugins/@tachybase/plugins-acl/README.md => README.md
+      // /static/plugins/@aiva/plugins-acl/README.md => README.md
       const destination = pathname.replace(PLUGIN_STATICS_PATH, '').replace(packageName, '');
       return handler(req, res, {
         public: publicDir,
@@ -277,7 +277,7 @@ export class Gateway extends EventEmitter {
     if (!process.env.IS_DEV_CMD) {
       return;
     }
-    const file = resolve(process.env.TEGO_RUNTIME_HOME, 'storage/app.watch.ts');
+    const file = resolve(process.env.AIVA_RUNTIME_HOME, 'storage/app.watch.ts');
     if (!fs.existsSync(file)) {
       await fs.promises.writeFile(file, `export const watchId = '${uid()}';`, 'utf-8');
     }
@@ -454,7 +454,7 @@ export class Gateway extends EventEmitter {
   }
 
   static async getIPCSocketClient() {
-    const socketPath = resolve(process.env.TEGO_RUNTIME_HOME, process.env.SOCKET_PATH || 'storage/gateway.sock');
+    const socketPath = resolve(process.env.AIVA_RUNTIME_HOME, process.env.SOCKET_PATH || 'storage/gateway.sock');
     try {
       return await IPCSocketClient.getConnection(socketPath);
     } catch (error) {

@@ -15,10 +15,10 @@ log_format apm '"$time_local" client=$remote_addr '
 server {
     listen 80;
     server_name _;
-    root {{cwd}}/node_modules/@tachybase/app/dist/client;
+    root {{cwd}}/node_modules/@aiva/app/dist/client;
     index index.html;
     client_max_body_size 1000M;
-    access_log /var/log/nginx/tachybase.log apm;
+    access_log /var/log/nginx/aiva.log apm;
 
     gzip on;
     gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
@@ -44,7 +44,7 @@ server {
     }
 
     location {{publicPath}} {
-        alias {{cwd}}/node_modules/@tachybase/app/dist/client/;
+        alias {{cwd}}/node_modules/@aiva/app/dist/client/;
         try_files $uri $uri/ /index.html;
         add_header Last-Modified $date_gmt;
         add_header Cache-Control 'no-store, no-cache';

@@ -1,4 +1,4 @@
-import { importModule } from '@tachybase/utils';
+import { importModule } from '@aiva/utils';
 
 import _ from 'lodash';
 import { QueryInterface, Sequelize } from 'sequelize';

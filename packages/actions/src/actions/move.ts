@@ -5,7 +5,7 @@ import {
   Repository,
   SortField,
   TargetKey,
-} from '@tachybase/database';
+} from '@aiva/database';
 
 import { Model, Op } from 'sequelize';
 

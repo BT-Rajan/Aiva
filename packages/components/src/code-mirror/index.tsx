@@ -1,9 +1,9 @@
 import React from 'react';
-import { connect, mapReadPretty } from '@tachybase/schema';
+import { connect, mapReadPretty } from '@aiva/schema';
 
 import Editor, { loader, type Monaco } from '@monaco-editor/react';
 
-loader.config({ paths: { vs: 'https://assets.tachybase.com/monaco-editor@0.52.0/min/vs' } });
+loader.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.0/min/vs' } });
 
 // 在 Editor 挂载前配置 Monaco 语言服务
 const handleBeforeMount = (monaco: Monaco) => {

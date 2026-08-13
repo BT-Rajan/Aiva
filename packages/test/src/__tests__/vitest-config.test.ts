@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { defineTegoVitestConfig } from '../vitest';
+import { defineAivaVitestConfig } from '../vitest';
 
 const runtimeRequire = createRequire(path.resolve(process.cwd(), 'package.json'));
 const testPackageRoot = path.resolve(process.cwd(), 'packages/test');
@@ -24,16 +24,16 @@ afterEach(() => {
   tempPackageRoot = undefined;
 });
 
-describe('defineTegoVitestConfig', () => {
+describe('defineAivaVitestConfig', () => {
   it('keeps the CommonJS package entry compatible without built output', () => {
     const cjsEntry = runtimeRequire(path.resolve(tempPackageRoot!, 'vitest.js'));
 
     expect(cjsEntry.default.test?.projects).toHaveLength(2);
-    expect(cjsEntry.defineTegoVitestConfig().test?.projects).toHaveLength(2);
+    expect(cjsEntry.defineAivaVitestConfig().test?.projects).toHaveLength(2);
   });
 
   it('accepts a server setup file for external workspaces', () => {
-    const config = defineTegoVitestConfig({
+    const config = defineAivaVitestConfig({
       server: {
         setupFile: '/workspace/app/vitest.setup.server.ts',
       },

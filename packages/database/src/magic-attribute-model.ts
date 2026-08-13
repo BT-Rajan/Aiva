@@ -1,4 +1,4 @@
-import { merge } from '@tachybase/utils';
+import { merge } from '@aiva/utils';
 
 import _ from 'lodash';
 import { Utils } from 'sequelize';

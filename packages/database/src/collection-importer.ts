@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { importModule } from '@tachybase/utils';
+import { importModule } from '@aiva/utils';
 
 import { cloneDeep, isPlainObject } from 'lodash';
 

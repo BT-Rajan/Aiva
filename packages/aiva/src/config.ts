@@ -1,6 +1,6 @@
-import { parseDatabaseOptionsFromEnv } from '@tachybase/database';
-import TachybaseGlobal from '@tachybase/globals';
-import { getLoggerLevel, getLoggerTransport } from '@tachybase/logger';
+import { parseDatabaseOptionsFromEnv } from '@aiva/database';
+import AivaGlobal from '@aiva/globals';
+import { getLoggerLevel, getLoggerTransport } from '@aiva/logger';
 
 const DEFAULT_REQUEST_BODY_LIMIT = '10mb';
 const SIZE_LIMIT_PATTERN = /^[1-9]\d*(?:b|kb|mb|gb|tb)$/i;
@@ -30,18 +30,18 @@ export async function getConfig() {
     resourcer: {
       prefix: process.env.API_BASE_PATH || '/api/',
     },
-    plugins: ['tachybase'],
+    plugins: ['aiva'],
     cacheManager: {
-      defaultStore: TachybaseGlobal.settings.cache.defaultStore ?? 'memory',
+      defaultStore: AivaGlobal.settings.cache.defaultStore ?? 'memory',
       stores: {
         memory: {
           store: 'memory',
-          max: TachybaseGlobal.settings.cache.memoryMax ?? 2000,
+          max: AivaGlobal.settings.cache.memoryMax ?? 2000,
         },
-        ...(TachybaseGlobal.settings.cache.redisUrl
+        ...(AivaGlobal.settings.cache.redisUrl
           ? {
               redis: {
-                url: TachybaseGlobal.settings.cache.redisUrl,
+                url: AivaGlobal.settings.cache.redisUrl,
               },
             }
           : {}),

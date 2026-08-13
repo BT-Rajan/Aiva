@@ -1,4 +1,4 @@
-import { registerActions } from '@tachybase/actions';
+import { registerActions } from '@aiva/actions';
 
 import { mockServer as actionMockServer, MockServer } from './index';
 

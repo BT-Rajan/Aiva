@@ -1,4 +1,4 @@
-/** @type {import('@tachybase/globals').Settings} */
+/** @type {import('@aiva/globals').Settings} */
 module.exports = {
   /**
    * 如果对应的环境变量没设置，则使用这里面的值，如果有设置，不用这里的值
@@ -10,14 +10,14 @@ module.exports = {
     APP_REQUEST_BODY_LIMIT: '10mb',
     API_BASE_PATH: '/api/',
     INIT_APP_LANG: 'en-US',
-    INIT_ROOT_EMAIL: 'admin@tachybase.com',
-    INIT_ROOT_USERNAME: 'tego',
-    INIT_ROOT_PASSWORD: 'tego',
+    INIT_ROOT_EMAIL: 'admin@aiva.com',
+    INIT_ROOT_USERNAME: 'aiva',
+    INIT_ROOT_PASSWORD: 'aiva',
     INIT_ROOT_NICKNAME: 'Admin',
     PLUGIN_STORAGE_PATH: 'storage/plugins',
     WS_PATH: '/ws',
     SOCKET_PATH: 'storage/gateway.sock',
-    PLUGIN_PACKAGE_PREFIX: '@tachybase/plugin-,@tachybase/module-',
+    PLUGIN_PACKAGE_PREFIX: '@aiva/plugin-,@aiva/module-',
     SERVER_TSCONFIG_PATH: './tsconfig.server.json',
     PLAYWRIGHT_AUTH_FILE: 'storage/playwright/.auth/admin.json',
     PLUGIN_STATICS_PATH: '/static/plugins/',
@@ -67,7 +67,7 @@ module.exports = {
     /**
      *
      */
-    storage: 'storage/db/tego.sqlite',
+    storage: 'storage/db/aiva.sqlite',
 
     /**
      *
@@ -87,17 +87,17 @@ module.exports = {
     /**
      *
      */
-    // database: 'tego',
+    // database: 'aiva',
 
     /**
      *
      */
-    // user: 'tego',
+    // user: 'aiva',
 
     /**
      *
      */
-    // password: 'tego',
+    // password: 'aiva',
 
     /**
      *

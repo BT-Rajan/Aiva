@@ -1,4 +1,4 @@
-import { parse } from '@tachybase/utils';
+import { parse } from '@aiva/utils';
 
 import _ from 'lodash';
 

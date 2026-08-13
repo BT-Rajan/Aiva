@@ -1,4 +1,4 @@
-import { connect, mapProps, mapReadPretty } from '@tachybase/schema';
+import { connect, mapProps, mapReadPretty } from '@aiva/schema';
 
 import { Radio as AntdRadio } from 'antd';
 

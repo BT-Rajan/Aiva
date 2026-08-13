@@ -9,7 +9,7 @@ import { access, mkdir, readFile, rm, unlink, writeFile } from 'node:fs/promises
 import os from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
-import TachybaseGlobal from '@tachybase/globals';
+import AivaGlobal from '@aiva/globals';
 
 import { config } from 'dotenv';
 import npmRegistryFetch from 'npm-registry-fetch';
@@ -19,8 +19,8 @@ import { DEFAULT_WEB_PACKAGE_NAME, LAST_UPDATE_FILE_SUFFIX } from './constants';
 
 export function parseEnvironment() {
   const env = {
-    TEGO_HOME: join(os.homedir(), '.tego'),
-    TEGO_RUNTIME_NAME: 'current',
+    AIVA_HOME: join(os.homedir(), '.aiva'),
+    AIVA_RUNTIME_NAME: 'current',
   };
 
   // 允许 .env 不存在
@@ -30,13 +30,13 @@ export function parseEnvironment() {
     });
   }
 
-  // 如果存在 storage 的话，TEGO_RUNTIME_HOME 默认指向当前路径
+  // 如果存在 storage 的话，AIVA_RUNTIME_HOME 默认指向当前路径
   if (
-    !process.env.TEGO_RUNTIME_HOME &&
-    !process.env.TEGO_RUNTIME_NAME &&
+    !process.env.AIVA_RUNTIME_HOME &&
+    !process.env.AIVA_RUNTIME_NAME &&
     fs.existsSync(resolve(process.cwd(), 'storage'))
   ) {
-    process.env.TEGO_RUNTIME_HOME = process.cwd();
+    process.env.AIVA_RUNTIME_HOME = process.cwd();
   }
 
   for (const key in env) {
@@ -45,9 +45,9 @@ export function parseEnvironment() {
     }
   }
 
-  // 如果 TEGO_RUNTIME_HOME 还未设置，那就设置为 TEGO_HOME/TEGO_RUNTIME_NAME
-  if (!process.env.TEGO_RUNTIME_HOME) {
-    process.env.TEGO_RUNTIME_HOME = join(process.env.TEGO_HOME!, process.env.TEGO_RUNTIME_NAME!);
+  // 如果 AIVA_RUNTIME_HOME 还未设置，那就设置为 AIVA_HOME/AIVA_RUNTIME_NAME
+  if (!process.env.AIVA_RUNTIME_HOME) {
+    process.env.AIVA_RUNTIME_HOME = join(process.env.AIVA_HOME!, process.env.AIVA_RUNTIME_NAME!);
   }
 
   if (!process.env.__env_modified__ && process.env.APP_PUBLIC_PATH) {
@@ -75,7 +75,7 @@ export function guessServePath() {
     return resolve('client');
   }
 
-  const pluginPaths = TachybaseGlobal.getInstance().get<string[]>('PLUGIN_PATHS');
+  const pluginPaths = AivaGlobal.getInstance().get<string[]>('PLUGIN_PATHS');
   for (const basePath of pluginPaths) {
     if (fs.existsSync(resolve(basePath, DEFAULT_WEB_PACKAGE_NAME, 'dist/index.html'))) {
       return resolve(basePath, DEFAULT_WEB_PACKAGE_NAME, 'dist');
@@ -111,13 +111,13 @@ async function fileExists(path: string): Promise<boolean> {
   }
 }
 
-// 下载并缓存 tgz 到 ~/.tego/plugins
+// 下载并缓存 tgz 到 ~/.aiva/plugins
 export async function downloadTar(packageName: string, target: string) {
   const { url, shasum } = await getTarballMeta(packageName);
 
   const baseName = `${packageName.replace('/', '__')}@${shasum}`;
-  const cachedTar = join(process.env.TEGO_HOME!, 'plugins', `${baseName}.tar.gz`);
-  const cachedSha = join(process.env.TEGO_HOME!, 'plugins', `${baseName}.sha1`);
+  const cachedTar = join(process.env.AIVA_HOME!, 'plugins', `${baseName}.tar.gz`);
+  const cachedSha = join(process.env.AIVA_HOME!, 'plugins', `${baseName}.sha1`);
 
   const exists = await fileExists(cachedTar);
   const shaMatches = exists ? (await getFileSha1(cachedTar)) === shasum : false;
@@ -156,7 +156,7 @@ export async function downloadTar(packageName: string, target: string) {
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
-export class TegoIndexManager {
+export class AivaIndexManager {
   private indexUrl: string;
   private indexFile: string;
   private lastUpdateFile: string;
@@ -171,8 +171,8 @@ export class TegoIndexManager {
     lastUpdateSuffix?: string;
   }) {
     this.indexUrl = indexUrl;
-    this.indexFile = join(baseDir, 'index.tego.json');
-    this.lastUpdateFile = join(baseDir, 'index.tego.json' + lastUpdateSuffix);
+    this.indexFile = join(baseDir, 'index.aiva.json');
+    this.lastUpdateFile = join(baseDir, 'index.aiva.json' + lastUpdateSuffix);
   }
 
   private async readLastUpdateTime(): Promise<Date | null> {
@@ -199,7 +199,7 @@ export class TegoIndexManager {
   async getIndex(): Promise<any> {
     const lastUpdated = await this.readLastUpdateTime();
     if (lastUpdated && Date.now() - lastUpdated.getTime() < ONE_DAY_MS) {
-      console.info(`🕒 index.tego.json was updated within 1 day, skipping download.`);
+      console.info(`🕒 index.aiva.json was updated within 1 day, skipping download.`);
       const content = await readFile(this.indexFile, 'utf-8');
       return JSON.parse(content);
     }

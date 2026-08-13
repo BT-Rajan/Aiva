@@ -1,6 +1,6 @@
 import path from 'node:path';
-import { patchCjsResolverForTestRuntime, setupServerTestEnvironment } from '@tachybase/test/server';
-import { initEnv } from '@tego/devkit';
+import { patchCjsResolverForTestRuntime, setupServerTestEnvironment } from '@aiva/test/server';
+import { initEnv } from '@aiva/devkit';
 
 // Patch CJS resolver BEFORE any test modules load to prevent dual-instance bugs
 patchCjsResolverForTestRuntime();

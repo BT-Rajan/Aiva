@@ -1,4 +1,4 @@
-import { Context } from '@tachybase/actions';
+import { Context } from '@aiva/actions';
 
 import { ACL } from './acl';
 

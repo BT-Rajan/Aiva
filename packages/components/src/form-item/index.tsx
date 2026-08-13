@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { connect, isVoidField, mapProps, ReactFC } from '@tachybase/schema';
+import { connect, isVoidField, mapProps, ReactFC } from '@aiva/schema';
 
 import { CheckCircleOutlined, CloseCircleOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
 import { Popover, Tooltip } from 'antd';

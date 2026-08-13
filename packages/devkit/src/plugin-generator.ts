@@ -44,7 +44,7 @@ export class PluginGenerator extends Generator {
       ...this.context,
       packageName: name,
       packageVersion,
-      tegoVersion: require('../package.json').version,
+      aivaVersion: require('../package.json').version,
       pascalCaseName: capitalize(camelize(name.split('/').pop())),
     };
   }

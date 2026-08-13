@@ -1,13 +1,13 @@
 {
-  "name": "@tachybase/components",
+  "name": "@aiva/components",
   "version": "1.6.17",
-  "homepage": "https://github.com/tegojs/tego#readme",
+  "homepage": "https://github.com/BT-Rajan/Aiva#readme",
   "bugs": {
-    "url": "https://github.com/tegojs/tego/issues"
+    "url": "https://github.com/BT-Rajan/Aiva/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tegojs/tego",
+    "url": "https://github.com/BT-Rajan/Aiva",
     "directory": "packages/components"
   },
   "license": "Apache-2.0",
@@ -20,7 +20,7 @@
     "@dnd-kit/sortable": "^8.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@monaco-editor/react": "^4.7.0",
-    "@tachybase/schema": "workspace:*",
+    "@aiva/schema": "workspace:*",
     "antd": "5.22.5",
     "classnames": "^2.5.1",
     "dayjs": "1.11.13",

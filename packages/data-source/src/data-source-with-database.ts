@@ -1,4 +1,4 @@
-import Database from '@tachybase/database';
+import Database from '@aiva/database';
 
 export interface DataSourceWithDatabase {
   db: Database;

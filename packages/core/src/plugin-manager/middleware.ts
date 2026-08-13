@@ -1,5 +1,5 @@
-import { Context, Next } from '@tachybase/actions';
-import { koaMulter as multer } from '@tachybase/utils';
+import { Context, Next } from '@aiva/actions';
+import { koaMulter as multer } from '@aiva/utils';
 
 export async function uploadMiddleware(ctx: Context, next: Next) {
   if (ctx.action.resourceName === 'pm' && ['add', 'update'].includes(ctx.action.actionName)) {

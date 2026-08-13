@@ -1,8 +1,8 @@
 # Testing Guidelines / 测试指南
 
-This document provides comprehensive testing guidelines for the Tego project, covering unit tests, integration tests, and E2E tests.
+This document provides comprehensive testing guidelines for the Aiva project, covering unit tests, integration tests, and E2E tests.
 
-本文档提供 Tego 项目的全面测试指南，涵盖单元测试、集成测试和 E2E 测试。
+本文档提供 Aiva 项目的全面测试指南，涵盖单元测试、集成测试和 E2E 测试。
 
 ## Quick Navigation / 快速导航
 
@@ -19,7 +19,7 @@ This document provides comprehensive testing guidelines for the Tego project, co
 
 - **Unit/Integration Tests**: Vitest
 - **E2E Tests**: Playwright
-- **Test Utilities**: `@tachybase/test` package
+- **Test Utilities**: `@aiva/test` package
 
 ## Core Principles / 核心原则
 

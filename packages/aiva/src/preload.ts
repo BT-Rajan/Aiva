@@ -1,6 +1,6 @@
 import { Module } from 'node:module';
-import TachybaseGlobal from '@tachybase/globals';
-import { defineLoader } from '@tachybase/loader';
+import AivaGlobal from '@aiva/globals';
+import { defineLoader } from '@aiva/loader';
 
 import dayjs from 'dayjs';
 import advancedFormat from 'dayjs/plugin/advancedFormat';
@@ -36,7 +36,7 @@ if (!process.env.NODE_MODULES_PATH) {
 
 // 解析 process.env.NODE_MODULES_PATH
 const paths = process.env.NODE_MODULES_PATH.split(',');
-TachybaseGlobal.getInstance().set('PLUGIN_PATHS', paths);
+AivaGlobal.getInstance().set('PLUGIN_PATHS', paths);
 
 declare module 'node:module' {
   // 扩展 NodeJS.Module 静态属性
@@ -83,11 +83,11 @@ if (process.env.ENGINE_MODULES) {
 }
 
 // 加载路径包含两个，一个是引擎的启动目录，另一个是指定的插件目录
-const lookingPaths = [appRoot, ...TachybaseGlobal.getInstance().get('PLUGIN_PATHS')];
+const lookingPaths = [appRoot, ...AivaGlobal.getInstance().get('PLUGIN_PATHS')];
 
 // 带给子进程加载路径
-TachybaseGlobal.getInstance().set('WORKER_PATHS', lookingPaths);
-TachybaseGlobal.getInstance().set('WORKER_MODULES', [...whitelists]);
+AivaGlobal.getInstance().set('WORKER_PATHS', lookingPaths);
+AivaGlobal.getInstance().set('WORKER_MODULES', [...whitelists]);
 
 // 整个加载过程允许报错，保持和默认加载器一样的行为
 Module._load = defineLoader(whitelists, originalLoad, lookingPaths);

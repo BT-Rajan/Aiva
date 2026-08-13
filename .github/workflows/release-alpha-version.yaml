@@ -1,4 +1,4 @@
-# 本文件 tego 与 tego-standard 保持同步, 但是 tego-standard 多出 CHANGELOG 相关逻辑
+# 本文件 aiva 与 aiva-standard 保持同步, 但是 aiva-standard 多出 CHANGELOG 相关逻辑
 name: Release Alpha Version
 
 on:

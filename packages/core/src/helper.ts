@@ -2,11 +2,11 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import { resolve } from 'node:path';
 import { createHistogram, RecordableHistogram } from 'node:perf_hooks';
-import TachybaseGlobal from '@tachybase/globals';
-import { defineResolver } from '@tachybase/loader';
-import { requestLogger } from '@tachybase/logger';
-import { Resourcer } from '@tachybase/resourcer';
-import { uid } from '@tachybase/utils';
+import AivaGlobal from '@aiva/globals';
+import { defineResolver } from '@aiva/loader';
+import { requestLogger } from '@aiva/logger';
+import { Resourcer } from '@aiva/resourcer';
+import { uid } from '@aiva/utils';
 
 import cors from '@koa/cors';
 import { Command } from 'commander';
@@ -39,7 +39,7 @@ export function registerMiddlewares(app: Application, options: ApplicationOption
   app.use(
     async (ctx, next) => {
       ctx.reqId = randomUUID();
-      ctx.tego = app;
+      ctx.aiva = app;
       await next();
     },
     { tag: 'UUID' },
@@ -127,7 +127,7 @@ export const getCommandFullName = (command: Command) => {
 };
 
 export const tsxRerunning = async () => {
-  const file = resolve(process.env.TEGO_RUNTIME_HOME, 'storage/app.watch.ts');
+  const file = resolve(process.env.AIVA_RUNTIME_HOME, 'storage/app.watch.ts');
   await fs.promises.writeFile(file, `export const watchId = '${uid()}';`, 'utf-8');
 };
 
@@ -144,7 +144,7 @@ export const enablePerfHooks = (app: Application) => {
     actions: {
       view: async (ctx, next) => {
         const result = {};
-        const histograms = ctx.tego.perfHistograms as Map<string, RecordableHistogram>;
+        const histograms = ctx.aiva.perfHistograms as Map<string, RecordableHistogram>;
         const sortedHistograms = [...histograms.entries()].sort(([i, a], [j, b]) => b.mean - a.mean);
         sortedHistograms.forEach(([name, histogram]) => {
           result[name] = histogram;
@@ -153,7 +153,7 @@ export const enablePerfHooks = (app: Application) => {
         await next();
       },
       reset: async (ctx, next) => {
-        const histograms = ctx.tego.perfHistograms as Map<string, RecordableHistogram>;
+        const histograms = ctx.aiva.perfHistograms as Map<string, RecordableHistogram>;
         histograms.forEach((histogram: RecordableHistogram) => histogram.reset());
         await next();
       },
@@ -163,7 +163,7 @@ export const enablePerfHooks = (app: Application) => {
   app.acl.allow('perf', '*', 'public');
 };
 
-const globals = TachybaseGlobal.getInstance();
+const globals = AivaGlobal.getInstance();
 const lookingPaths = globals.get('WORKER_PATHS');
 const whitelists = new Set<string>(globals.get('WORKER_MODULES'));
 export const resolveRequest = defineResolver(whitelists, require.resolve, lookingPaths);

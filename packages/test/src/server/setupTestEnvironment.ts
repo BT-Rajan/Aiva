@@ -3,7 +3,7 @@ import { createRequire, Module } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import TachybaseGlobalModule from '@tachybase/globals';
+import AivaGlobalModule from '@aiva/globals';
 
 import { require as tsxRequire } from 'tsx/cjs/api';
 
@@ -18,15 +18,15 @@ export interface ServerTestEnvironmentOptions {
 }
 
 const runtimeRequire = createRequire(path.resolve(process.cwd(), 'package.json'));
-const selfRequire = createRequire(require.resolve('@tachybase/test/package.json'));
+const selfRequire = createRequire(require.resolve('@aiva/test/package.json'));
 const workspacePluginNameAliases: Record<string, string> = {
   map: 'block-map',
 };
-const ImportedTachybaseGlobal = (TachybaseGlobalModule as any).getInstance
-  ? TachybaseGlobalModule
-  : (TachybaseGlobalModule as any).default;
+const ImportedAivaGlobal = (AivaGlobalModule as any).getInstance
+  ? AivaGlobalModule
+  : (AivaGlobalModule as any).default;
 const testUnsafeBuiltinPlugins = new Set(['event-source', 'worker-thread']);
-const cjsResolverPatched = Symbol.for('tego.test.server-env-cjs-resolver-patched');
+const cjsResolverPatched = Symbol.for('aiva.test.server-env-cjs-resolver-patched');
 
 function patchSlowBuffer() {
   try {
@@ -38,8 +38,8 @@ function patchSlowBuffer() {
 }
 
 /**
- * Patch CJS _resolveFilename so that @tego/server and @tego/core always resolve
- * to the copy used by @tachybase/test. Call this at module level in your setup
+ * Patch CJS _resolveFilename so that @aiva/server and @aiva/core always resolve
+ * to the copy used by @aiva/test. Call this at module level in your setup
  * file (before setupServerTestEnvironment) to prevent dual-instance bugs.
  */
 export function patchCjsResolverForTestRuntime(workspaceRoot?: string) {
@@ -52,14 +52,14 @@ export function patchCjsResolverForTestRuntime(workspaceRoot?: string) {
   let testServerPath: string | undefined;
   let testCorePath: string | undefined;
   try {
-    testServerPath = selfRequire.resolve('@tego/server');
+    testServerPath = selfRequire.resolve('@aiva/server');
   } catch {
-    // @tego/server not available through selfRequire
+    // @aiva/server not available through selfRequire
   }
   try {
-    testCorePath = selfRequire.resolve('@tego/core');
+    testCorePath = selfRequire.resolve('@aiva/core');
   } catch {
-    // @tego/core not available through selfRequire
+    // @aiva/core not available through selfRequire
   }
 
   if (!testServerPath && !testCorePath) {
@@ -68,17 +68,17 @@ export function patchCjsResolverForTestRuntime(workspaceRoot?: string) {
 
   const runtimeResolutions = new Map<string, string>();
   if (testServerPath) {
-    runtimeResolutions.set('@tego/server', testServerPath);
+    runtimeResolutions.set('@aiva/server', testServerPath);
     try {
-      runtimeResolutions.set('@tego/server/package.json', selfRequire.resolve('@tego/server/package.json'));
+      runtimeResolutions.set('@aiva/server/package.json', selfRequire.resolve('@aiva/server/package.json'));
     } catch {
       // ignore
     }
   }
   if (testCorePath) {
-    runtimeResolutions.set('@tego/core', testCorePath);
+    runtimeResolutions.set('@aiva/core', testCorePath);
     try {
-      runtimeResolutions.set('@tego/core/package.json', selfRequire.resolve('@tego/core/package.json'));
+      runtimeResolutions.set('@aiva/core/package.json', selfRequire.resolve('@aiva/core/package.json'));
     } catch {
       // ignore
     }
@@ -103,8 +103,8 @@ function configureWorkerGlobalsForContexts(workspaceRoot: string, pluginPaths: s
   const workspaceRequire = createRequire(path.resolve(workspaceRoot, 'package.json'));
   const contexts = [runtimeRequire, selfRequire, workspaceRequire];
 
-  // Collect additional require contexts from @tego/core and @tego/server resolutions
-  for (const packageName of ['@tego/core', '@tego/server']) {
+  // Collect additional require contexts from @aiva/core and @aiva/server resolutions
+  for (const packageName of ['@aiva/core', '@aiva/server']) {
     for (const req of [selfRequire, workspaceRequire]) {
       try {
         contexts.push(createRequire(req.resolve(`${packageName}/package.json`)));
@@ -118,10 +118,10 @@ function configureWorkerGlobalsForContexts(workspaceRoot: string, pluginPaths: s
   const uniqueContexts = [...new Set(contexts)];
   for (const req of uniqueContexts) {
     try {
-      const tachybaseGlobal = getTachybaseGlobal(req);
-      tachybaseGlobal.getInstance().set('PLUGIN_PATHS', pluginPaths);
-      tachybaseGlobal.getInstance().set('WORKER_PATHS', workerPaths);
-      tachybaseGlobal.getInstance().set('WORKER_MODULES', []);
+      const aivaGlobal = getAivaGlobal(req);
+      aivaGlobal.getInstance().set('PLUGIN_PATHS', pluginPaths);
+      aivaGlobal.getInstance().set('WORKER_PATHS', workerPaths);
+      aivaGlobal.getInstance().set('WORKER_MODULES', []);
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'MODULE_NOT_FOUND') {
         throw error;
@@ -139,13 +139,13 @@ function createRuntimeRequire(workspaceRoot: string) {
   return runtimeRequire;
 }
 
-function getTachybaseGlobal(runtimeRequire: NodeJS.Require) {
+function getAivaGlobal(runtimeRequire: NodeJS.Require) {
   try {
-    const tachybaseGlobalModule = runtimeRequire('@tachybase/globals');
-    return tachybaseGlobalModule.getInstance ? tachybaseGlobalModule : tachybaseGlobalModule.default;
+    const aivaGlobalModule = runtimeRequire('@aiva/globals');
+    return aivaGlobalModule.getInstance ? aivaGlobalModule : aivaGlobalModule.default;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'MODULE_NOT_FOUND') {
-      return ImportedTachybaseGlobal;
+      return ImportedAivaGlobal;
     }
     throw error;
   }
@@ -161,8 +161,8 @@ function getCoreModules(workspaceRoot: string, workspaceRequire: NodeJS.Require 
     }
   };
 
-  addCore(() => selfRequire('@tego/core'));
-  addCore(() => workspaceRequire('@tego/core'));
+  addCore(() => selfRequire('@aiva/core'));
+  addCore(() => workspaceRequire('@aiva/core'));
   addCore(() => {
     const sourceEntry = path.resolve(workspaceRoot, 'packages/core/src/index.ts');
     if (!fs.existsSync(sourceEntry)) {
@@ -171,17 +171,17 @@ function getCoreModules(workspaceRoot: string, workspaceRequire: NodeJS.Require 
     return tsxRequire(sourceEntry, path.resolve(workspaceRoot, 'package.json'));
   });
 
-  addCore(() => selfRequire('@tego/server'));
-  addCore(() => workspaceRequire('@tego/server'));
-  addCore(() => createRequire(selfRequire.resolve('@tego/server/package.json'))('@tego/core'));
-  addCore(() => createRequire(workspaceRequire.resolve('@tego/server/package.json'))('@tego/core'));
+  addCore(() => selfRequire('@aiva/server'));
+  addCore(() => workspaceRequire('@aiva/server'));
+  addCore(() => createRequire(selfRequire.resolve('@aiva/server/package.json'))('@aiva/core'));
+  addCore(() => createRequire(workspaceRequire.resolve('@aiva/server/package.json'))('@aiva/core'));
 
   return [...new Set(cores)];
 }
 
 function createTestDbStorage() {
   const testDbName = `test-${Date.now()}-${Math.random().toString(36).slice(2)}.sqlite`;
-  const testDbDir = path.join(os.tmpdir(), 'tego-test');
+  const testDbDir = path.join(os.tmpdir(), 'aiva-test');
   fs.mkdirSync(testDbDir, { recursive: true });
   return path.join(testDbDir, testDbName);
 }
@@ -218,7 +218,7 @@ function workspacePackageDirByPackageName(
     return mappedPackageDir;
   }
 
-  const packageDir = packageName.replace('@tachybase/', '');
+  const packageDir = packageName.replace('@aiva/', '');
   const packageJsonPath = path.resolve(workspaceRoot, 'packages', packageDir, 'package.json');
   return fs.existsSync(packageJsonPath) ? packageDir : null;
 }
@@ -499,14 +499,14 @@ function patchPluginManager(
       }
     };
 
-    const addTachybasePresetPlugin = async (pluginName: string, pluginOptions: any = {}) => {
+    const addAivaPresetPlugin = async (pluginName: string, pluginOptions: any = {}) => {
       if (testUnsafeBuiltinPlugins.has(pluginName)) {
         return;
       }
       await addWorkspacePlugin(pluginName, { enabled: true, ...pluginOptions });
     };
 
-    const addTachybaseExternalPlugin = async (plugin: any, pluginOptions: any = {}) => {
+    const addAivaExternalPlugin = async (plugin: any, pluginOptions: any = {}) => {
       const pluginName = typeof plugin === 'string' ? plugin : plugin?.name;
       if (!pluginName || testUnsafeBuiltinPlugins.has(pluginName)) {
         return;
@@ -516,14 +516,14 @@ function patchPluginManager(
 
     for (const plugin of this.options.plugins || []) {
       const [pluginName, pluginOptions = {}] = Array.isArray(plugin) ? plugin : [plugin];
-      if (pluginName === 'tachybase') {
+      if (pluginName === 'aiva') {
         const currentOptions = getPluginManagerOptions(PluginManager);
         const currentSettings = currentOptions?.settings || options.settings;
         for (const builtinPlugin of currentSettings?.presets?.builtinPlugins || []) {
-          await addTachybasePresetPlugin(builtinPlugin, pluginOptions);
+          await addAivaPresetPlugin(builtinPlugin, pluginOptions);
         }
         for (const externalPlugin of currentSettings?.presets?.externalPlugins || []) {
-          await addTachybaseExternalPlugin(externalPlugin, pluginOptions);
+          await addAivaExternalPlugin(externalPlugin, pluginOptions);
         }
         continue;
       }
@@ -575,8 +575,8 @@ export function setupServerTestEnvironment(options: ServerTestEnvironmentOptions
   const pluginPaths = options.pluginPaths || [];
   const packageDirByPluginName = options.packageDirByPluginName || {};
   const runtimeRequire = createRuntimeRequire(workspaceRoot);
-  const TachybaseGlobal = getTachybaseGlobal(runtimeRequire);
-  const settings = runtimeRequire('tego/presets/settings');
+  const AivaGlobal = getAivaGlobal(runtimeRequire);
+  const settings = runtimeRequire('aiva/presets/settings');
   const testSettings = {
     ...settings,
     env: {
@@ -598,17 +598,17 @@ export function setupServerTestEnvironment(options: ServerTestEnvironmentOptions
     },
   };
 
-  ImportedTachybaseGlobal.settings = testSettings;
-  TachybaseGlobal.settings = testSettings;
+  ImportedAivaGlobal.settings = testSettings;
+  AivaGlobal.settings = testSettings;
 
-  ImportedTachybaseGlobal.getInstance().set('PLUGIN_PATHS', pluginPaths);
-  TachybaseGlobal.getInstance().set('PLUGIN_PATHS', pluginPaths);
+  ImportedAivaGlobal.getInstance().set('PLUGIN_PATHS', pluginPaths);
+  AivaGlobal.getInstance().set('PLUGIN_PATHS', pluginPaths);
   const workerPaths = [workspaceRoot, ...pluginPaths];
-  ImportedTachybaseGlobal.getInstance().set('WORKER_PATHS', workerPaths);
-  ImportedTachybaseGlobal.getInstance().set('WORKER_MODULES', []);
-  TachybaseGlobal.getInstance().set('WORKER_PATHS', workerPaths);
-  TachybaseGlobal.getInstance().set('WORKER_MODULES', []);
-  process.env.TEGO_RUNTIME_HOME = path.join(os.tmpdir(), 'test-sqlite');
+  ImportedAivaGlobal.getInstance().set('WORKER_PATHS', workerPaths);
+  ImportedAivaGlobal.getInstance().set('WORKER_MODULES', []);
+  AivaGlobal.getInstance().set('WORKER_PATHS', workerPaths);
+  AivaGlobal.getInstance().set('WORKER_MODULES', []);
+  process.env.AIVA_RUNTIME_HOME = path.join(os.tmpdir(), 'test-sqlite');
   process.env.APP_ENV_PATH = process.env.APP_ENV_PATH || '.env.test';
 
   // Node 26 compatibility: jsonwebtoken@8 references SlowBuffer which no longer exists

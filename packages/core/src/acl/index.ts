@@ -1,4 +1,4 @@
-import { ACL } from '@tachybase/acl';
+import { ACL } from '@aiva/acl';
 
 import { availableActions } from './available-action';
 

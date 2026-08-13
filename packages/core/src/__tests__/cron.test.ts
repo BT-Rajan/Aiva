@@ -1,4 +1,4 @@
-import { mockServer, MockServer } from '@tachybase/test';
+import { mockServer, MockServer } from '@aiva/test';
 
 import { vi } from 'vitest';
 

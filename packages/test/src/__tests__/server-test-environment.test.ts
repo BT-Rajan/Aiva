@@ -1,6 +1,6 @@
 import Module from 'node:module';
 import path from 'node:path';
-import TachybaseGlobal from '@tachybase/globals';
+import AivaGlobal from '@aiva/globals';
 
 import { require as tsxRequire } from 'tsx/cjs/api';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -30,7 +30,7 @@ function assertSupportedModuleLoadPatch(loader: typeof moduleLoader): asserts lo
   }
 }
 
-function mockMissingBuiltRuntimePackages(packages = ['@tachybase/globals', '@tego/core']) {
+function mockMissingBuiltRuntimePackages(packages = ['@aiva/globals', '@aiva/core']) {
   assertSupportedModuleLoadPatch(moduleLoader);
   const originalLoad = moduleLoader._load;
   const missingPackages = new Set(packages);
@@ -55,7 +55,7 @@ function loadWorkspaceCore() {
   );
 }
 
-let originalSettings: typeof TachybaseGlobal.settings;
+let originalSettings: typeof AivaGlobal.settings;
 let originalEnv: NodeJS.ProcessEnv;
 
 function restoreEnv() {
@@ -75,14 +75,14 @@ function restoreEnv() {
 }
 
 beforeEach(() => {
-  originalSettings = structuredClone(TachybaseGlobal.settings);
+  originalSettings = structuredClone(AivaGlobal.settings);
   originalEnv = { ...process.env };
 });
 
 afterEach(() => {
   restoreModuleLoad?.();
-  TachybaseGlobal.getInstance().clear();
-  TachybaseGlobal.settings = originalSettings;
+  AivaGlobal.getInstance().clear();
+  AivaGlobal.settings = originalSettings;
   restoreEnv();
 });
 
@@ -96,11 +96,11 @@ describe.sequential('setupServerTestEnvironment', () => {
       disableOtherPlugins: true,
     });
 
-    expect(TachybaseGlobal.settings.env.APP_ENV).toBe('test');
-    expect(TachybaseGlobal.settings.logger.level).toBe('error');
-    expect(TachybaseGlobal.settings.database.storage).toContain('tego-test');
-    expect(TachybaseGlobal.settings.presets.runtimePlugins).toEqual([]);
-    expect(TachybaseGlobal.getInstance().get('PLUGIN_PATHS')).toEqual([path.resolve(process.cwd(), 'packages')]);
+    expect(AivaGlobal.settings.env.APP_ENV).toBe('test');
+    expect(AivaGlobal.settings.logger.level).toBe('error');
+    expect(AivaGlobal.settings.database.storage).toContain('aiva-test');
+    expect(AivaGlobal.settings.presets.runtimePlugins).toEqual([]);
+    expect(AivaGlobal.getInstance().get('PLUGIN_PATHS')).toEqual([path.resolve(process.cwd(), 'packages')]);
   });
 
   it('updates environment options on subsequent calls', () => {
@@ -118,12 +118,12 @@ describe.sequential('setupServerTestEnvironment', () => {
       disableRuntimePlugins: false,
     });
 
-    expect(TachybaseGlobal.getInstance().get('PLUGIN_PATHS')).toEqual([secondPluginPath]);
-    expect(TachybaseGlobal.settings.presets.runtimePlugins).toEqual(originalSettings.presets.runtimePlugins);
+    expect(AivaGlobal.getInstance().get('PLUGIN_PATHS')).toEqual([secondPluginPath]);
+    expect(AivaGlobal.settings.presets.runtimePlugins).toEqual(originalSettings.presets.runtimePlugins);
   });
 
   it('patches the runtime core plugin manager', async () => {
-    mockMissingBuiltRuntimePackages(['@tego/core']);
+    mockMissingBuiltRuntimePackages(['@aiva/core']);
     setupServerTestEnvironment({
       workspaceRoot: process.cwd(),
       pluginPaths: [path.resolve(process.cwd(), 'packages')],
@@ -134,6 +134,6 @@ describe.sequential('setupServerTestEnvironment', () => {
 
     const runtimeCore = loadWorkspaceCore();
 
-    await expect(runtimeCore.PluginManager.getPackageName('test-runtime-plugin')).resolves.toBe('@tachybase/test');
+    await expect(runtimeCore.PluginManager.getPackageName('test-runtime-plugin')).resolves.toBe('@aiva/test');
   });
 });

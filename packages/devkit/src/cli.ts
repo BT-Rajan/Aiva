@@ -22,7 +22,7 @@ genTsConfigPaths();
 
 commands(cli).then(() => {
   if (semver.satisfies(process.version, '<20')) {
-    console.error(chalk.red('[tachybase cli]: Node.js version must be >= 20'));
+    console.error(chalk.red('[aiva cli]: Node.js version must be >= 20'));
     process.exit(1);
   }
 

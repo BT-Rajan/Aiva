@@ -1,5 +1,5 @@
-import { Context } from '@tachybase/actions';
-import { Collection, Model } from '@tachybase/database';
+import { Context } from '@aiva/actions';
+import { Collection, Model } from '@aiva/database';
 
 /**
  * 用户状态检查结果

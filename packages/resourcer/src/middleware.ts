@@ -1,4 +1,4 @@
-import { requireModule } from '@tachybase/utils';
+import { requireModule } from '@aiva/utils';
 
 import compose from 'koa-compose';
 

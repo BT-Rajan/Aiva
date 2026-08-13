@@ -3,7 +3,7 @@ import {
   BelongsToManyRepository,
   HasManyRepository,
   MultipleRelationRepository,
-} from '@tachybase/database';
+} from '@aiva/database';
 
 import { Context } from '..';
 import { getRepositoryFromParams } from '../utils';

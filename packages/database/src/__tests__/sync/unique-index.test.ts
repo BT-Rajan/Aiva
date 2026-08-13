@@ -1,4 +1,4 @@
-import { waitSecond } from '@tachybase/test';
+import { waitSecond } from '@aiva/test';
 
 import { Database, mockDatabase } from '../../index';
 
@@ -36,7 +36,7 @@ describe('unique index', () => {
       User.repository.create({
         values: {
           userName: 'test',
-          userEmail: 'test@tachybase.com',
+          userEmail: 'test@aiva.com',
         },
       }),
     ).resolves.toBeDefined();
@@ -46,7 +46,7 @@ describe('unique index', () => {
       User.repository.create({
         values: {
           userName: 'test',
-          userEmail: 'test123@tachybase.com',
+          userEmail: 'test123@aiva.com',
         },
       }),
     ).resolves.toBeDefined();
@@ -57,7 +57,7 @@ describe('unique index', () => {
       User.repository.create({
         values: {
           userName: 'test',
-          userEmail: 'test@tachybase.com',
+          userEmail: 'test@aiva.com',
         },
       }),
     ).rejects.toThrow();

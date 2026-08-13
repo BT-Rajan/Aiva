@@ -1,9 +1,9 @@
-import TachybaseGlobal from '@tachybase/globals';
+import AivaGlobal from '@aiva/globals';
 
 import { Database } from '../database';
 import { mockDatabase } from './index';
 
-const excludeSqlite = () => (TachybaseGlobal.settings.database.dialect !== 'sqlite' ? describe : describe.skip);
+const excludeSqlite = () => (AivaGlobal.settings.database.dialect !== 'sqlite' ? describe : describe.skip);
 
 excludeSqlite()('collection', () => {
   let db: Database;
