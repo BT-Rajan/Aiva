@@ -23,12 +23,10 @@ const program = new Command();
 program.name('aiva').version(require('../package.json').version);
 
 const run = async () => {
-  // 注册 presets 插件
   AivaGlobal.getInstance().set('PRESETS', {
     aiva: PluginPresets,
   });
 
-  // 初始化插件链接
   await createDevPluginsSymlink();
   await createStoragePluginsSymlink();
 

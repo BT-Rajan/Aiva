@@ -14,9 +14,6 @@ import {
   tree,
 } from './templatesOfCollection';
 
-/**
- * 一个空的 group 页面
- */
 export const groupPageEmpty: PageConfig = {
   type: 'submenu',
   name: 'Empty group',
@@ -25,9 +22,6 @@ export const groupPageEmpty: PageConfig = {
   },
 };
 
-/**
- * 一个空的 link 页面
- */
 export const linkPage: PageConfig = {
   type: 'link',
   name: 'Link',
@@ -37,9 +31,6 @@ export const linkPage: PageConfig = {
   },
 };
 
-/**
- * 一个空的且启用 tabs 的 page 页面
- */
 export const tabPageEmpty: PageConfig = {
   pageSchema: {
     'x-uid': 'esny2dg7yz8',
@@ -67,10 +58,6 @@ export const tabPageEmpty: PageConfig = {
   },
 };
 
-/**
- * 1. 一个数据表，且拥有一个对一的关系字段
- * 2. 一个 Table 卡片，且基于上面的 collection
- */
 export const oneEmptyTable: PageConfig = {
   collections: [
     {
@@ -279,9 +266,6 @@ export const oneEmptyTable: PageConfig = {
   },
 };
 
-/**
- * 1. 页面中有一个空的 Form 卡片
- */
 export const oneEmptyForm: PageConfig = {
   collections: generalWithM2oSingleSelect,
   pageSchema: {
@@ -554,9 +538,6 @@ export const oneEmptyFormWithActions: PageConfig = {
   },
 };
 
-/**
- * 1. 页面中有一个空的 Details 卡片
- */
 export const oneEmptyDetailsBlock: PageConfig = {
   collections: generalWithM2oSingleSelect,
   pageSchema: {
@@ -682,9 +663,6 @@ export const oneEmptyDetailsBlock: PageConfig = {
   },
 };
 
-/**
- * 1. 页面中有一个空的 List 卡片
- */
 export const oneEmptyListBlock: PageConfig = {
   collections: generalWithM2oSingleSelect,
   pageSchema: {
@@ -831,9 +809,6 @@ export const oneEmptyListBlock: PageConfig = {
   },
 };
 
-/**
- * 1. 页面中有一个空的 Grid Card 卡片
- */
 export const oneEmptyGridCardBlock: PageConfig = {
   collections: generalWithM2oSingleSelect,
   pageSchema: {
@@ -983,9 +958,6 @@ export const oneEmptyGridCardBlock: PageConfig = {
   },
 };
 
-/**
- * 1. 页面中有一个空的 Filter Form 卡片
- */
 export const oneEmptyFilterFormBlock: PageConfig = {
   collections: generalWithM2oSingleSelect,
   pageSchema: {
@@ -1094,9 +1066,6 @@ export const oneEmptyFilterFormBlock: PageConfig = {
   },
 };
 
-/**
- * 1. 页面中有一个空的 Filter Collapse 卡片
- */
 export const oneEmptyFilterCollapseBlock: PageConfig = {
   collections: generalWithM2oSingleSelect,
   pageSchema: {
@@ -1179,9 +1148,6 @@ export const oneEmptyFilterCollapseBlock: PageConfig = {
   },
 };
 
-/**
- * 页面中有一个空的 Table 卡片，并且有这些按钮：Add new / Delete / Refresh / Add record / Filter / view / edit / delete / duplicate
- */
 export const oneEmptyTableBlockWithActions: PageConfig = {
   collections: generalWithM2oSingleSelect,
   pageSchema: {
@@ -1785,12 +1751,6 @@ export const oneEmptyTableBlockWithActions: PageConfig = {
   },
 };
 
-/**
- * 页面中有一个 Table 卡片，并且有这些按钮：Add new / Delete / Refresh / Add record / Filter / view / edit / delete / duplicate；
- * 1. 其中 Add new 弹窗中有一个新增表单卡片；
- * 2. 其中 view 弹窗中有一个详情表单卡片；
- * 3. 其中 edit 弹窗中有一个编辑表单卡片；
- */
 export const oneTableBlockWithActionsAndFormBlocks: PageConfig = {
   collections: generalWithSingleLineText,
   pageSchema: {
@@ -2643,9 +2603,6 @@ export const oneTableBlockWithActionsAndFormBlocks: PageConfig = {
   },
 };
 
-/**
- * 一个空的 Table 卡片，并且有这些按钮：Bulk edit
- */
 export const oneEmptyTableBlockWithCustomizeActions: PageConfig = {
   collections: generalWithM2oSingleSelect,
   pageSchema: {
@@ -2866,9 +2823,6 @@ export const oneEmptyTableBlockWithCustomizeActions: PageConfig = {
   },
 };
 
-/**
- * 一个基于 Users 表的 Form 卡片，且有一个 Roles 字段，并且是数据选择器模式
- */
 export const oneFormBlockWithRolesFieldBasedUsers: PageConfig = {
   pageSchema: {
     _isJSONSchemaObject: true,
@@ -3084,9 +3038,6 @@ export const oneFormBlockWithRolesFieldBasedUsers: PageConfig = {
   },
 };
 
-/**
- * 一个 Form 卡片，包含所有的关系字段，且都是数据选择器模式
- */
 export const oneFormBlockWithAllAssociationFieldsAndSelectorMode: PageConfig = {
   collections: generalWithAssociation,
   pageSchema: {
@@ -3715,9 +3666,6 @@ export const oneFormBlockWithAllAssociationFieldsAndSelectorMode: PageConfig = {
   },
 };
 
-/**
- * 页面中有一个详情卡片，且有一个名为 toGeneral 的关系字段（m2o），指向 General 表
- */
 export const oneDetailBlockWithM2oFieldToGeneral: PageConfig = {
   collections: generalWithM2oSingleSelect,
   pageSchema: {
@@ -3880,13 +3828,6 @@ export const oneDetailBlockWithM2oFieldToGeneral: PageConfig = {
   },
 };
 
-/**
- * 1. 一个 Table 卡片
- * 2. 点击 Add new 有一个 Form 卡片
- * 3. 点击 View 有一个 Details 卡片
- * 4. 点击 Edit 有一个 Form 卡片
- * 5. 所有字段都是 basic 字段
- */
 export const oneTableBlockWithAddNewAndViewAndEditAndBasicFields: PageConfig = {
   collections: generalWithBasic,
   pageSchema: {
@@ -4570,7 +4511,7 @@ export const oneTableBlockWithAddNewAndViewAndEditAndBasicFields: PageConfig = {
                                     _isJSONSchemaObject: true,
                                     version: '2.0',
                                     type: 'void',
-                                    title: '{{ t("View record") }}', // 使用较长的命名，是为了防止在 linux 环境下点击没反应的问题
+                                    title: '{{ t("View record") }}',
                                     'x-action': 'view',
                                     'x-designer': 'Action.Designer',
                                     'x-component': 'Action.Link',
@@ -5829,13 +5770,6 @@ export const oneTableBlockWithAddNewAndViewAndEditAndBasicFields: PageConfig = {
   },
 };
 
-/**
- * 1. 一个 Table 卡片
- * 2. 点击 Add new 有一个 Form 卡片，里面有一个 sub-table 字段
- * 3. 点击 View 有一个 Details 卡片，里面有一个 sub-table 字段
- * 4. 点击 Edit 有一个 Form 卡片，里面有一个 sub-table 字段
- * 5. sub-table 中的所有字段都是 basic 字段
- */
 export const oneTableBlockWithAddNewAndViewAndEditAndBasicFieldsAndSubTable: PageConfig = {
   collections: [
     ...generalWithBasic,
@@ -6255,13 +6189,6 @@ export const oneTableBlockWithAddNewAndViewAndEditAndBasicFieldsAndSubTable: Pag
   },
 };
 
-/**
- * 1. 一个 Table 卡片
- * 2. 点击 Add new 有一个 Form 卡片
- * 3. 点击 View 有一个 Details 卡片
- * 4. 点击 Edit 有一个 Form 卡片
- * 5. 所有字段都是 choices 字段
- */
 export const oneTableBlockWithAddNewAndViewAndEditAndChoicesFields: PageConfig = {
   collections: generalWithChoices,
   pageSchema: {
@@ -7689,13 +7616,6 @@ export const oneTableBlockWithAddNewAndViewAndEditAndChoicesFields: PageConfig =
   },
 };
 
-/**
- * 1. 一个 Table 卡片
- * 2. 点击 Add new 有一个 Form 卡片
- * 3. 点击 View 有一个 Details 卡片
- * 4. 点击 Edit 有一个 Form 卡片
- * 5. 所有字段都是 media 字段
- */
 export const oneTableBlockWithAddNewAndViewAndEditAndMediaFields: PageConfig = {
   collections: generalWithMedia,
   pageSchema: {
@@ -8778,13 +8698,6 @@ export const oneTableBlockWithAddNewAndViewAndEditAndMediaFields: PageConfig = {
   },
 };
 
-/**
- * 1. 一个 Table 卡片
- * 2. 点击 Add new 有一个 Form 卡片
- * 3. 点击 View 有一个 Details 卡片
- * 4. 点击 Edit 有一个 Form 卡片
- * 5. 所有字段都是 datetime 字段
- */
 export const oneTableBlockWithAddNewAndViewAndEditAndDatetimeFields: PageConfig = {
   collections: generalWithDatetime,
   pageSchema: {
@@ -9754,13 +9667,6 @@ export const oneTableBlockWithAddNewAndViewAndEditAndDatetimeFields: PageConfig 
   },
 };
 
-/**
- * 1. 一个 Table 卡片
- * 2. 点击 Add new 有一个 Form 卡片
- * 3. 点击 View 有一个 Details 卡片
- * 4. 点击 Edit 有一个 Form 卡片
- * 5. 所有字段都是 relation 字段
- */
 export const oneTableBlockWithAddNewAndViewAndEditAndAssociationFields: PageConfig = {
   collections: generalWithAssociation,
   pageSchema: {
@@ -11053,9 +10959,6 @@ export const oneTableBlockWithAddNewAndViewAndEditAndAssociationFields: PageConf
   },
 };
 
-/**
- * 页面中有一个 filter form 卡片，包含所有关系字段类型的字段
- */
 export const oneFilterFormBlockWithAllAssociationFields: PageConfig = {
   collections: generalWithAssociation,
   pageSchema: {
@@ -11376,13 +11279,6 @@ export const oneFilterFormBlockWithAllAssociationFields: PageConfig = {
   },
 };
 
-/**
- * 1. 一个 Table 卡片
- * 2. 点击 Add new 有一个 Form 卡片
- * 3. 点击 View 有一个 Details 卡片
- * 4. 点击 Edit 有一个 Form 卡片
- * 5. 所有字段都是 advanced 字段
- */
 export const oneTableBlockWithAddNewAndViewAndEditAndAdvancedFields: PageConfig = {
   collections: generalWithAdvanced,
   pageSchema: {
@@ -12587,13 +12483,6 @@ export const oneTableBlockWithAddNewAndViewAndEditAndAdvancedFields: PageConfig 
   },
 };
 
-/**
- * 1. 一个 Table 卡片
- * 2. 点击 Add new 有一个 Form 卡片
- * 3. 点击 View 有一个 Details 卡片
- * 4. 点击 Edit 有一个 Form 卡片
- * 5. 所有字段都是 systemInfo 字段
- */
 export const oneTableBlockWithAddNewAndViewAndEditAndSystemInfoFields: PageConfig = {
   collections: generalWithSystemInfo,
   pageSchema: {
@@ -14579,9 +14468,6 @@ export const oneEmptyMarkdown: PageConfig = {
   },
 };
 
-/**
- * 一个 collapse block 和一个 table block 且它们的数据表相同
- */
 export const oneCollapseAndOneTableWithSameCollection: PageConfig = {
   collections: generalWithChoices,
   pageSchema: {
@@ -14802,9 +14688,6 @@ export const oneCollapseAndOneTableWithSameCollection: PageConfig = {
   },
 };
 
-/**
- * 一个包含多层级关系字段的表单卡片
- */
 
 export const oneFormWithMultiLevelAssociationFields: PageConfig = {
   collections: generalWithMultiLevelM2oFields,
@@ -15056,9 +14939,6 @@ export const oneFormWithMultiLevelAssociationFields: PageConfig = {
   },
 };
 
-/**
- * 一个包含多层级关系字段的子表单卡片，并包含在一个表单卡片中
- */
 
 export const oneSubformWithMultiLevelAssociationFields: PageConfig = {
   collections: generalWithMultiLevelM2oFields,
@@ -15373,9 +15253,6 @@ export const oneSubformWithMultiLevelAssociationFields: PageConfig = {
   },
 };
 
-/**
- * 一个包含多层级关系字段的子表单卡片，并包含在一个表单卡片中，该卡片存在于一个编辑弹窗中
- */
 
 export const oneTableSubformWithMultiLevelAssociationFields: PageConfig = {
   collections: generalWithMultiLevelM2oFields,
@@ -17087,9 +16964,6 @@ export const oneTableSubformWithMultiLevelAssociationFields: PageConfig = {
   },
 };
 
-/**
- * 一个包含多层级关系字段的子表格卡片，并包含在一个表单卡片中，该卡片存在于一个编辑弹窗中
- */
 
 export const oneTableSubtableWithMultiLevelAssociationFields: PageConfig = {
   collections: generalWithMultiLevelM2mFields,
@@ -18098,9 +17972,6 @@ export const oneTableSubtableWithMultiLevelAssociationFields: PageConfig = {
   },
 };
 
-/**
- * 一个 table block，在点击 add new 打开的弹窗中，有一个 form block，其文本字段设置了一个使用了 `当前表单` 变量的默认值
- */
 
 export const formBlockDefaultValueTemplate: PageConfig = {
   collections: generalWithMultiLevelM2oFields,
@@ -18632,9 +18503,6 @@ export const formBlockDefaultValueTemplate: PageConfig = {
   },
 };
 
-/**
- * 一个基于 users 表创建的表单卡片
- */
 
 export const oneFormBlockBasedOnUsers: PageConfig = {
   pageSchema: {
@@ -18746,9 +18614,6 @@ export const oneFormBlockBasedOnUsers: PageConfig = {
   },
 };
 
-/**
- * 一个表单和一个表格，且使用同一个数据表创建
- */
 
 export const oneFormAndOneTableWithSameCollection: PageConfig = {
   collections: generalWithBasic,
@@ -19045,9 +18910,6 @@ export const oneFormAndOneTableWithSameCollection: PageConfig = {
   },
 };
 
-/**
- * 一个空页面，且有两个 tab 子页面，用于测试拖拽 tab 标签
- */
 export const twoTabsPage = {
   pageSchema: {
     'x-uid': 'h8q2mcgo3cq',
@@ -19087,9 +18949,6 @@ export const twoTabsPage = {
   },
 };
 
-/**
- * 页面中有两个 table block，且它们的数据表相同
- */
 
 export const twoTableWithSameCollection: PageConfig = {
   pageSchema: {
@@ -19351,9 +19210,6 @@ export const twoTableWithSameCollection: PageConfig = {
   },
 };
 
-/**
- * 页面中有两个 table block，且它们的数据表之间相互关联
- */
 
 export const twoTableWithAssociationFields: PageConfig = {
   pageSchema: {
@@ -19616,15 +19472,9 @@ export const twoTableWithAssociationFields: PageConfig = {
   },
 };
 
-/**
- * 页面中有两个 table block，且它们的数据表之间通过外键关联
- */
 
 export const twoTableWithForeignKey: PageConfig = {};
 
-/**
- * 一个空的 table block，且基于 users 表创建
- */
 export const oneEmptyTableBlockBasedOnUsers = {
   pageSchema: {
     _isJSONSchemaObject: true,
@@ -19763,9 +19613,6 @@ export const oneEmptyTableBlockBasedOnUsers = {
   },
 };
 
-/**
- * 用于测试 table 行的 checkbox
- */
 export const checkboxForTableRow = {
   collections: [
     {

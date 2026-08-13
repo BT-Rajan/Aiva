@@ -160,7 +160,6 @@ export class BaseAuth extends Auth {
 
     const tokenPolicy = await this.tokenController.getConfig();
 
-    // 这个sessionExpirationTime比如设为7天,则会在第7天立即出现重新登录,使用体验不好
     // if (signInTime && Date.now() - signInTime > tokenPolicy.sessionExpirationTime) {
     //   this.ctx.throw(401, {
     //     message: this.ctx.t('Your session has expired. Please sign in again.', { ns: localeNamespace }),
@@ -277,11 +276,6 @@ export class BaseAuth extends Auth {
     return null;
   }
 
-  /**
-   * 签新 token
-   * @param userId 用户 ID
-   * @returns 新 token
-   */
   private async signNewToken(userId: number) {
     const user = await this.userRepository.findOne({
       filter: { id: userId },

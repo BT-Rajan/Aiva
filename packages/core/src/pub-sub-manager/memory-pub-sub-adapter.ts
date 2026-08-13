@@ -59,7 +59,6 @@ export class MemoryPubSubAdapter implements IPubSubAdapter {
     }
     await this.emitter.emitAsync(channel, message);
     await this.emitter.emitAsync('__publish__', channel, message);
-    // 用于处理延迟问题
     if (this.options.debounce) {
       await sleep(Number(this.options.debounce));
     }

@@ -2,7 +2,6 @@ import { createMockServer, mockDatabase, supertest } from '@aiva/test';
 
 import { SequelizeDataSource } from '../sequelize-data-source';
 
-// 使用 sequential 以避免资源共享时的竞争条件
 describe.sequential('example', () => {
   test('case1', async () => {
     const app = await createMockServer({

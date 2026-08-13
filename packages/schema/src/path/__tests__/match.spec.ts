@@ -66,15 +66,12 @@ test('test matchGroup', () => {
 });
 
 test('exclude match', () => {
-  //路径长度相等
   expect(Path.parse('*(!aaa)').match('ggg')).toBeTruthy();
   expect(Path.parse('*(!aaa)').match('aaa')).toBeFalsy();
   expect(Path.parse('*(!aaa.bbb)').match('ggg.ddd')).toBeTruthy();
   expect(Path.parse('*(!aaa.ccc)').match('aaa.ccc')).toBeFalsy();
-  //长路径匹配短路径
   expect(Path.parse('*(!aaa.bbb)').match('ggg')).toBeTruthy();
   expect(Path.parse('*(!aaa.bbb)').match('aaa')).toBeFalsy();
-  //短路径匹配长路径
   expect(Path.parse('*(!aaa)').match('aaa.bbb')).toBeTruthy();
   expect(Path.parse('*(!aaa)').match('aaa.ccc')).toBeTruthy();
   expect(Path.parse('*(!aaa)').match('bbb.ccc')).toBeTruthy();

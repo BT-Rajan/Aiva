@@ -16,7 +16,6 @@ export const useCompatFactory = <T extends { dispose: () => void }>(factory: () 
   if (!instRef.current) {
     instRef.current = factory();
   }
-  //StrictMode/ConcurrentMode会导致组件无法正确触发UnMount，所以只能自己做垃圾回收
   if (!gcRef.current) {
     gcRef.current = new GarbageCollector(() => {
       if (instRef.current) {

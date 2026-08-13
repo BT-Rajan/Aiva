@@ -62,7 +62,6 @@ export const BaseItem: React.FC<React.PropsWithChildren<IFormItemProps>> = ({ ch
   const wrapperStyle = { ...formLayout.wrapperStyle };
   const prefixCls = usePrefixCls('formily-item', props);
   const [wrapSSR, hashId] = useStyle(prefixCls);
-  // 固定宽度
   let enableCol = false;
   if (labelWidth || wrapperWidth) {
     if (labelWidth) {
@@ -73,7 +72,6 @@ export const BaseItem: React.FC<React.PropsWithChildren<IFormItemProps>> = ({ ch
       wrapperStyle.width = wrapperWidth === 'auto' ? undefined : wrapperWidth;
       wrapperStyle.maxWidth = wrapperWidth === 'auto' ? undefined : wrapperWidth;
     }
-    // 栅格模式
   }
   if (labelCol || wrapperCol) {
     if (!labelStyle.width && !wrapperStyle.width && layout !== 'vertical') {
@@ -249,7 +247,6 @@ export const BaseItem: React.FC<React.PropsWithChildren<IFormItemProps>> = ({ ch
   );
 };
 
-// 适配
 export const FormItem: ComposeFormItem = Object.assign(
   connect(
     BaseItem,

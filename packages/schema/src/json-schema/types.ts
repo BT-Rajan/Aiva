@@ -197,25 +197,15 @@ export type ISchema<
 
   ['x-value']?: any;
 
-  //顺序描述
   ['x-index']?: number;
-  //交互模式
   ['x-pattern']?: Pattern;
-  //展示状态
   ['x-display']?: Display;
-  //校验器
   ['x-validator']?: Validator;
-  //装饰器
   ['x-decorator']?: Decorator | (string & {}) | ((...args: any[]) => any);
-  //装饰器属性
   ['x-decorator-props']?: DecoratorProps;
-  //组件
   ['x-component']?: Component | (string & {}) | ((...args: any[]) => any);
-  //组件属性
   ['x-component-props']?: ComponentProps;
-  //组件响应器
   ['x-reactions']?: SchemaReactions<ReactionField>;
-  //内容
   ['x-content']?: any;
 
   ['x-data']?: any;

@@ -15,7 +15,7 @@ describe('convertEnvToSettings', () => {
     const result = convertEnvToSettings(input as any);
 
     expect(result.logger.transport).toEqual(['console', 'dailyRotateFile']);
-    expect(result.logger.max_files).toBeUndefined(); // 未提供
+    expect(result.logger.max_files).toBeUndefined();
     expect(result.logger.maxFiles).toBe('7d');
     expect(result.database.storage).toBe('storage/db/aiva.sqlite');
     expect(result.cache.default_store).toBe('memory');

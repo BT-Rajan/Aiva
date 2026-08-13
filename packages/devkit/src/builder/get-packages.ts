@@ -9,13 +9,6 @@ import { ROOT_PATH } from './build/constant';
 import { toUnixPath } from './build/utils';
 import { IProject } from './interfaces';
 
-/**
- * 获取构建包的绝对路径，支持项目路径和 npm 两种形式
- * @example
- * pnpm build packages/client @aiva/acl => ['/home/xx/packages/client', '/home/xx/packages/acl']
- * pnpm build packages/plugin-auth-* => ['/home/xx/packages/plugin-auth-a', '/home/xx/packages/plugin-auth-b']
- * pnpm build => all packages
- */
 function getPackagesPath(pkgs: string[]) {
   const allPackageJson = fg.sync(['apps/*/package.json', 'packages/*/package.json'], {
     cwd: ROOT_PATH,
@@ -73,7 +66,6 @@ export function sortPackages(packages: Project[]): IProject[] {
   for (const pkg of packages) {
     const pkgJson = fs.readJsonSync(`${pkg.dir}/package.json`);
     const after = Object.keys({ ...pkgJson.dependencies, ...pkgJson.devDependencies, ...pkgJson.peerDependencies });
-    // FIXME 理应在最初的时候转成 IProject，而不是排序的时候
     sorter.add(pkg as IProject, { after, group: pkg.manifest.name });
   }
   return sorter.nodes;

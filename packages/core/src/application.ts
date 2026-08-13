@@ -70,13 +70,10 @@ import { InstallOptions, PluginManager } from './plugin-manager';
 import { createPubSubManager, PubSubManager, PubSubManagerOptions } from './pub-sub-manager';
 import { SyncMessageManager } from './sync-message-manager';
 
-// WebSocket 事件类型
 type WSEventType = 'close' | 'error' | 'message' | 'connection';
 
-// WebSocket 事件处理函数类型
 type WSEventHandler = (ws: WebSocket & { id: string }, ...args: any[]) => Promise<void> | void;
 
-// 每种事件类型的处理函数集合
 interface WSEventHandlers {
   [eventType: string]: Set<WSEventHandler>;
 }
@@ -228,7 +225,6 @@ export class Application extends EventEmitter implements AsyncEmitter {
   private _middleware = new Toposort<Koa.Middleware>();
   public middlewareSourceMap: WeakMap<Function, string> = new WeakMap();
 
-  // WebSocket 事件处理器集合
   private wsEventHandlers: WSEventHandlers = {
     close: new Set(),
     error: new Set(),
@@ -248,7 +244,6 @@ export class Application extends EventEmitter implements AsyncEmitter {
     // TODO implements more robust event emitters
     this.setMaxListeners(100);
 
-    // 初始化 WebSocket 事件处理
     this.initWSEventHandlers();
   }
 
@@ -678,7 +673,6 @@ export class Application extends EventEmitter implements AsyncEmitter {
 
     command.exitOverride((err) => {
       if ((err instanceof CommanderError && err.code === 'commander.helpDisplayed') || err.code === 'commander.help') {
-        // ✅ 用户只是显示了 help，不需要报错
         return;
       }
       throw err;
@@ -1163,10 +1157,6 @@ export class Application extends EventEmitter implements AsyncEmitter {
     return db;
   }
 
-  /**
-   * 初始化 WebSocket 事件处理
-   * 注册应用级别的事件，用于与 WSServer 通信
-   */
   private initWSEventHandlers() {
     this.on('ws:registerEventHandler', ({ eventType, handler }) => {
       this.registerWSEventHandler(eventType, handler);
@@ -1177,12 +1167,6 @@ export class Application extends EventEmitter implements AsyncEmitter {
     });
   }
 
-  /**
-   * 为 WebSocket 事件注册处理函数
-   * 这是一个适配器方法，将事件处理函数注册到 Gateway 的 WSServer
-   * @param eventType 事件类型
-   * @param handler 事件处理函数
-   */
   registerWSEventHandler(eventType: WSEventType, handler: WSEventHandler) {
     const gateway = Gateway.getInstance();
     const wsServer = gateway['wsServer'];
@@ -1194,11 +1178,6 @@ export class Application extends EventEmitter implements AsyncEmitter {
     return this;
   }
 
-  /**
-   * 移除 WebSocket 事件处理函数
-   * @param eventType 事件类型
-   * @param handler 事件处理函数
-   */
   removeWSEventHandler(eventType: WSEventType, handler: WSEventHandler) {
     const gateway = Gateway.getInstance();
     const wsServer = gateway['wsServer'];

@@ -18,118 +18,42 @@ export interface ResourcerContext {
 export interface KoaMiddlewareOptions {
   skipIfDataSourceExists?: boolean;
 
-  /**
-   * 前缀
-   */
   prefix?: string;
 
-  /**
-   * 自定义 resource name 的获取规则
-   *
-   * 默认规则 relatedTable ? relatedTable.table : table
-   */
   nameRule?: (params: ParsedParams) => string;
 
-  /**
-   * 自定义 action name
-   *
-   * 默认为
-   *
-   * - list 查看列表
-   * - create 新增数据
-   * - get 查看数据详情
-   * - update 更新数据
-   * - delete 删除数据
-   */
   accessors?: {
-    /**
-     * 查看列表
-     */
     list?: string;
 
-    /**
-     * 新增数据
-     */
     create?: string;
 
-    /**
-     * 查看数据详情
-     */
     get?: string;
 
-    /**
-     * 更新数据
-     */
     update?: string;
 
-    /**
-     * 删除数据
-     */
     delete?: string;
   };
 }
 
 export interface ResourcerOptions {
-  /**
-   * 前缀
-   */
   prefix?: string;
 
-  /**
-   * 自定义 action name
-   *
-   * 默认为
-   *
-   * - list 查看列表
-   * - create 新增数据
-   * - get 查看数据详情
-   * - update 更新数据
-   * - delete 删除数据
-   */
   accessors?: {
-    /**
-     * 查看列表
-     */
     list?: string;
 
-    /**
-     * 新增数据
-     */
     create?: string;
 
-    /**
-     * 查看数据详情
-     */
     get?: string;
 
-    /**
-     * 更新数据
-     */
     update?: string;
 
-    /**
-     * 删除数据
-     */
     delete?: string;
   };
 }
 
 export interface ExecuteOptions {
-  /**
-   * 资源名称
-   */
   resource: string;
 
-  /**
-   * 自定义 action name
-   *
-   * 默认
-   * - list 查看列表
-   * - create 新增数据
-   * - get 查看数据详情
-   * - update 更新数据
-   * - delete 删除数据
-   */
   action: ActionName;
 }
 
@@ -140,14 +64,8 @@ export interface Handlers {
 }
 
 export interface ImportOptions {
-  /**
-   * 指定配置所在路径
-   */
   directory: string;
 
-  /**
-   * 文件后缀，默认值 ['js', 'ts', 'json']
-   */
   extensions?: string[];
 }
 
@@ -157,9 +75,6 @@ export class Resourcer {
    */
   public readonly options: ResourcerOptions;
   protected resources = new Map<string, Resource>();
-  /**
-   * 全局定义的 action handlers
-   */
   protected handlers = new Map<ActionName, any>();
   protected actionHandlers = new Map<ActionName, any>();
   protected middlewareHandlers = new Map<string, any>();
@@ -171,16 +86,6 @@ export class Resourcer {
     this.middlewares = new Toposort<any>();
   }
 
-  /**
-   * 载入指定目录下的 resource 配置（配置的文件驱动）
-   *
-   * TODO: 配置的文件驱动现在会全部初始化，大数据时可能存在性能瓶颈，后续可以加入动态加载
-   *
-   * @param {object}   [options]
-   * @param {string}   [options.directory] 指定配置所在路径
-   * @param {array}    [options.extensions = ['js', 'ts', 'json']] 文件后缀
-   *
-   */
   public async import(options: ImportOptions): Promise<Map<string, Resource>> {
     const { extensions = ['js', 'ts', 'json'], directory } = options;
     // Normalize path separators for glob (use forward slashes on all platforms)
@@ -198,12 +103,6 @@ export class Resourcer {
     return resources;
   }
 
-  /**
-   * resource 配置
-   *
-   * @param name
-   * @param options
-   */
   define(options: ResourceOptions) {
     const { name } = options;
     const resource = new Resource(options, this);
@@ -240,11 +139,6 @@ export class Resourcer {
     this.registerActionHandlers(handlers);
   }
 
-  /**
-   * 注册全局的 action handlers
-   *
-   * @param handlers
-   */
   registerActionHandlers(handlers: Handlers) {
     for (const [name, handler] of Object.entries(handlers)) {
       this.registerActionHandler(name, handler);
@@ -301,7 +195,6 @@ export class Resourcer {
    * @internal
    */
   getAction(name: string, action: ActionName): Action {
-    // 支持注册局部 action
     if (this.actionHandlers.has(`${name}:${action}`)) {
       return this.getResource(name).getAction(`${name}:${action}`);
     }
@@ -354,7 +247,6 @@ export class Resourcer {
       try {
         const resource = this.getResource(getNameByParams(params));
 
-        // 为关系资源时，暂时需要再执行一遍 parseRequest
         if (resource.options.type && resource.options.type !== 'single') {
           params = parseRequest(
             {
@@ -373,7 +265,6 @@ export class Resourcer {
           }
         }
 
-        // action 需要 clone 之后再赋给 ctx
         ctx.action = this.getAction(getNameByParams(params), params.actionName).clone();
 
         ctx.action.setContext(ctx);

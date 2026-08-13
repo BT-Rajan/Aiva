@@ -13,19 +13,13 @@ type IncludeType = {
   [key: string]: any;
 };
 
-// 合并函数
 function mergeInclude(left: IncludeType[], right: IncludeType[]): IncludeType[] {
-  // 存储合并后的结果
   const merged: IncludeType[] = [];
 
-  // 对左边的项进行遍历
   left.forEach((baseItem) => {
-    // 查找右边中与 baseItem.association 相匹配的项
     const updateItem = right.find((updateItem) => updateItem.association === baseItem.association);
 
-    // 如果找到匹配的项，进行合并
     if (updateItem) {
-      // 合并 include，递归合并嵌套的 include
       const mergedInclude =
         baseItem.include?.map((baseInclude) => {
           const updateInclude = updateItem.include
@@ -34,21 +28,17 @@ function mergeInclude(left: IncludeType[], right: IncludeType[]): IncludeType[] 
           return updateInclude ? mergeInclude([baseInclude], [updateInclude])[0] : baseInclude;
         }) || [];
 
-      // 合并后的项
       merged.push({
-        ...baseItem, // 合并 baseItem 的其他属性
-        ...updateItem, // 覆盖 baseItem 的属性
-        include: mergedInclude, // 合并后的 include
+        ...baseItem,
+        ...updateItem,
+        include: mergedInclude,
       });
     } else {
-      // 如果没有找到匹配项，则保留原始项
       merged.push(baseItem);
     }
   });
 
-  // 对右边的项进行遍历，检查是否有 left 中没有的项
   right.forEach((updateItem) => {
-    // 如果左边没有找到对应的项，则将其直接加入结果
     if (!left.find((baseItem) => baseItem.association === updateItem.association)) {
       merged.push(updateItem);
     }

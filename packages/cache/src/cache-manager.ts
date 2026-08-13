@@ -78,7 +78,6 @@ export class CacheManager {
         },
         { name: 'connect to redis' },
       );
-      // TODO: 由于目前是守护进程启动服务,服务异常会自行重启,考虑是否加入断线重连
     } else {
       store = await caching(s, { ...globalConfig, ...config });
     }

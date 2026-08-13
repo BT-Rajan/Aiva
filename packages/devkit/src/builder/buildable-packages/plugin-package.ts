@@ -101,7 +101,6 @@ const external = [
   'i18next',
   'react-i18next',
 
-  // dnd-kit 相关
   '@dnd-kit/accessibility',
   '@dnd-kit/core',
   '@dnd-kit/modifiers',

@@ -1,6 +1,5 @@
 import { expect, test as setup } from '@playwright/test';
 
-// 保存登录状态，避免每次都要登录
 setup('admin', async ({ page }) => {
   await page.goto('/');
   await page.getByPlaceholder('Username/Email').click();
@@ -11,7 +10,6 @@ setup('admin', async ({ page }) => {
 
   await expect(page.getByTestId('user-center-button')).toBeVisible();
 
-  // 开启配置状态
   await page.evaluate(() => {
     localStorage.setItem('AIVA_DESIGNABLE', 'true');
   });

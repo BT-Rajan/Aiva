@@ -6,9 +6,6 @@ export interface RadioFieldOptions extends BaseColumnFieldOptions {
   type: 'radio';
 }
 
-/**
- * 暂时只支持全局，不支持批量
- */
 export class RadioField extends Field {
   get dataType() {
     return DataTypes.BOOLEAN;

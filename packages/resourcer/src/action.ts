@@ -31,11 +31,6 @@ export type FieldsOptions =
 
 export type FieldsOptionsFn = (ctx: ActionContext) => FieldsOptions | Promise<FieldsOptions>;
 
-/**
- * 过滤参数
- *
- * TODO：细节待定
- */
 export interface FilterOptions {
   [key: string]: any;
 }
@@ -45,26 +40,7 @@ export type FilterOptionsFn = (ctx: ActionContext) => FilterOptions | Promise<Fi
 export type ParamsCallback = (ctx: ActionContext) => ActionParams | Promise<ActionParams>;
 
 export interface ActionOptions {
-  /**
-   * 默认数据
-   */
   values?: any;
-  /**
-   * 字段
-   *
-   * 示例一：
-   * ['col1', 'col2', 'relation.col1'];
-   *
-   * 示例二：
-   * {
-   *  only: ['col1'],
-   * }
-   *
-   * 示例三：
-   * {
-   *  except: ['col1'],
-   * }
-   */
   fields?: string[];
 
   appends?: string[];
@@ -75,60 +51,19 @@ export interface ActionOptions {
 
   blacklist?: string[];
 
-  /**
-   * 过滤
-   */
   filter?: FilterOptions;
-  /**
-   * 排序
-   */
   sort?: string[];
-  /**
-   * 当前页码
-   */
   page?: number;
-  /**
-   * 每页显示数量
-   */
   pageSize?: number;
-  /**
-   * 最大每页显示数量
-   */
   maxPageSize?: number;
-  /**
-   * 中间件
-   */
   middleware?: MiddlewareType;
-  /**
-   * 中间件
-   *
-   * 与 middleware 用法相同
-   */
   middlewares?: MiddlewareType;
-  /**
-   * 当前 Action 待执行的方法
-   *
-   * 支持 Function 和 require 调用
-   */
   handler?: HandlerType;
-  /**
-   * 其他扩展配置
-   */
   [key: string]: any;
 }
 
-/**
- * action params 与 action options 略有不同
- * - options 的参数更灵活，主要用于开发配置
- * - params 是开发配置参数 + 客户端参数的结合体
- */
 export interface ActionParams {
   filterByTk?: any;
-  /**
-   * 输出哪些字段
-   *
-   * 与 ActionOptions 的不同，这里的 fields 是 object，提供 only，except，appends 三种情况
-   */
   fields?: string[];
 
   appends?: string[];
@@ -139,27 +74,10 @@ export interface ActionParams {
 
   blacklist?: string[];
 
-  /**
-   * 过滤
-   */
   filter?: FilterOptions;
-  /**
-   * 排序
-   *
-   * 与 ActionOptions 的不同，这里的 sort 只有一种 array 类型
-   */
   sort?: string[];
-  /**
-   * 当前页码
-   */
   page?: number;
-  /**
-   * 每页显示数量
-   */
   pageSize?: number;
-  /**
-   * 数据，默认为 options.defaultValues + request.body
-   */
   values?: any;
   /**
    * This method is deprecated and should not be used.
@@ -202,9 +120,6 @@ export interface ActionParams {
     keywords?: string[];
     isSearchAllFields?: boolean;
   };
-  /**
-   * 其他扩展配置
-   */
   [key: string]: any;
 }
 

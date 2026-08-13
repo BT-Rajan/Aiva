@@ -17,7 +17,6 @@ describe('find with associations', () => {
     await db.close();
   });
 
-  // 关系数据分页测试
   it('should filter with associations by pagination', async () => {
     const Org = db.collection({
       name: 'organizations',

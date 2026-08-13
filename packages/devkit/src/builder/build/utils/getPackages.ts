@@ -8,13 +8,6 @@ import fs from 'fs-extra';
 import { ROOT_PATH } from '../constant';
 import { toUnixPath } from './utils';
 
-/**
- * 获取构建包的绝对路径，支持项目路径和 npm 两种形式
- * @example
- * pnpm build packages/client @aiva/acl => ['/home/xx/packages/client', '/home/xx/packages/acl']
- * pnpm build packages/plugin-auth-* => ['/home/xx/packages/plugin-auth-a', '/home/xx/packages/plugin-auth-b']
- * pnpm build => all packages
- */
 function getPackagesPath(pkgs: string[]) {
   const allPackageJson = fg.sync(['apps/*/package.json', 'packages/*/package.json'], {
     cwd: ROOT_PATH,

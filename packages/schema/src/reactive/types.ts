@@ -87,11 +87,11 @@ export type BindFunction<F = (...args: any[]) => any> = (callback?: F, context?:
 export type BoundaryFunction = <F extends (...args: any) => any>(fn?: F) => ReturnType<F>;
 
 export interface IBoundable {
-  bound?: <T extends (...args: any[]) => any>(callback: T, context?: any) => T; //高阶绑定
+  bound?: <T extends (...args: any[]) => any>(callback: T, context?: any) => T;
 }
 export interface IAction extends IBoundable {
-  <T>(callback?: () => T): T; //原地action
-  scope?: (<T>(callback?: () => T) => T) & IBoundable; //原地局部action
+  <T>(callback?: () => T): T;
+  scope?: (<T>(callback?: () => T) => T) & IBoundable;
 }
 
 export interface IBatch extends IAction {

@@ -51,12 +51,8 @@ type UpdateValue = { [key: string]: any };
 interface UpdateOptions extends Transactionable {
   filter?: any;
   filterByTk?: number | string;
-  // 字段白名单
   whitelist?: string[];
-  // 字段黑名单
   blacklist?: string[];
-  // 关系数据默认会新建并建立关联处理，如果是已存在的数据只关联，但不更新关系数据
-  // 如果需要更新关联数据，可以通过 updateAssociationValues 指定
   updateAssociationValues?: string[];
   sanitized?: boolean;
   sourceModel?: Model;

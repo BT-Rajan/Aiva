@@ -19,7 +19,6 @@ export function transactionWrapperBuilder(transactionGenerator) {
           newTransaction = true;
         }
 
-        // 需要将 newTransaction 注入到被装饰函数参数内
         if (newTransaction) {
           try {
             let callArguments;

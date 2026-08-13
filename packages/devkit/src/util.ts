@@ -101,17 +101,12 @@ export async function postCheck(opts: { port?: string }) {
  */
 async function runWithTsx(argv: string[], options?: Options<any>) {
   try {
-    // 先尝试使用 tsx 命令（保持原有实现）
     await run('tsx', argv, options);
   } catch (error: any) {
-    // 如果 tsx 命令未找到（ENOENT），使用 node 直接调用 tsx CLI 作为后备方案
-    // 这样可以确保在所有平台上都能正常工作
     if (error.code === 'ENOENT') {
-      // 使用 node 直接调用 tsx 的 CLI 入口点，这样可以正确处理所有 tsx 特定的标志
       const tsxCliPath = require.resolve('tsx/dist/cli.mjs');
       await run('node', [tsxCliPath, ...argv], options);
     } else {
-      // 其他错误（如 TypeScript 编译错误、运行时错误等）应该直接抛出，不进行回退
       throw error;
     }
   }
@@ -278,7 +273,6 @@ export function initEnv() {
   }
 
   if (!process.env.APP_ENV_PATH && process.argv[2] === 'e2e') {
-    // 用于存放 playwright 自动生成的相关的文件
     generatePlaywrightPath();
     if (!_existsSync('.env.e2e') && _existsSync('.env.e2e.example')) {
       const env = readFileSync('.env.e2e.example');

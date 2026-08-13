@@ -6,9 +6,7 @@ export interface AvailableActionOptions {
   displayName?: string;
   aliases?: string[] | string;
   resource?: string;
-  // 对新数据进行操作
   onNewRecord?: boolean;
-  // 允许配置字段
   allowConfigureFields?: boolean;
 }
 

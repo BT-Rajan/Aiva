@@ -60,7 +60,6 @@ export abstract class DataSource extends EventEmitter {
         return next();
       }
       const resourceName = getNameByParams(params);
-      // 如果资源名称未被定义
       if (this.resourceManager.isDefined(resourceName)) {
         return next();
       }

@@ -185,7 +185,6 @@ export class PluginPresets extends Plugin {
     }
     return AivaGlobal.settings.misc.forbidSubAppPlugins;
   }
-  // 从环境变量读取禁止子应用装载的插件
   async forbidSubAppPlugin() {
     if (this.app.name === 'main') {
       return;

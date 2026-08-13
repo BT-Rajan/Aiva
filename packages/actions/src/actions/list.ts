@@ -16,7 +16,6 @@ const MAX_ASSOCIATION_SORT_DEPTH = 2;
 function findArgs(ctx: Context) {
   const resourceName = ctx.action.resourceName;
   const params = ctx.action.params;
-  // 处理 sort 字段
   const includeSort = params.sort?.filter((item) => typeof item === 'string' && item.split('.').length > 1) ?? [];
   const sortItems = [];
   includeSort.forEach((sort) => {
@@ -54,13 +53,11 @@ function findArgs(ctx: Context) {
     }
   }
 
-  // 考虑默认深度为MAX_ASSOCIATION_SORT_DEPTH
   params.sort = params.sort?.filter((item) => item.split('.').length <= 1 + MAX_ASSOCIATION_SORT_DEPTH) ?? [];
 
   if (params.tree) {
     const [collectionName, associationName] = resourceName.split('.');
     const collection = ctx.db.getCollection(resourceName);
-    // tree collection 或者关系表是 tree collection
     if (collection.options.tree && !(associationName && collectionName === collection.name)) {
       const foreignKey =
         collection.treeParentField?.collection.model.rawAttributes[collection.treeParentField?.foreignKey]?.field ||

@@ -120,7 +120,6 @@ describe('option parser', () => {
         fields: ['id', 'posts'],
       };
 
-      // 转换为 attributes: ['id'], include: [{association: 'posts'}]
       const parser = new OptionsParser(options, {
         collection: User,
       });

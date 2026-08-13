@@ -35,7 +35,6 @@ async function prepare() {
       }
     }
   }
-  // 如果当前路径下包含 storage，则把当前目录也放进去
   if (fs.existsSync(path.join(process.cwd(), 'storage'))) {
     result.push(process.cwd());
   }
@@ -54,13 +53,11 @@ async function prepare() {
     })),
   });
 
-  // 如果选择已经存在的运行时，那就直接走接下去的逻辑
   if (selected === runtime) {
     process.env.AIVA_RUNTIME_NAME = runtime;
     process.env.AIVA_RUNTIME_HOME = runtimeDir;
     return;
   } else if (selected === '创建新的配置目录，请指定') {
-    // 如果选择的是创建新的配置目录
     runtime = await input({
       message: '请输入新的配置目录',
     });
@@ -76,13 +73,11 @@ async function prepare() {
     process.env.AIVA_RUNTIME_NAME = '__NO_RUNTIME_NAME__';
     process.env.AIVA_RUNTIME_HOME = process.cwd();
   } else {
-    // 其他目录
     process.env.AIVA_RUNTIME_NAME = selected;
     process.env.AIVA_RUNTIME_HOME = path.join(process.env.AIVA_HOME!, selected);
     return;
   }
 
-  // 判断是否已经存在配置
   if (!fs.existsSync(settingsFile)) {
     const answer = await confirm({
       message: `环境 "${runtime}" 尚未初始化，是否要初始化？`,
@@ -94,12 +89,10 @@ async function prepare() {
       process.exit(1);
     }
 
-    // 调安装
     process.env.AIVA_RUNTIME_NAME = runtime;
     process.env.AIVA_RUNTIME_HOME = runtimeDir;
     await runAppCommand('init', []);
 
-    // 再次确认
     const ok = await confirm({
       message: `请修改 ${settingsFile}，调整相关配置，确认后下一步`,
       default: true,
@@ -110,7 +103,6 @@ async function prepare() {
       process.exit(1);
     }
 
-    // 安装应用
     await runAppCommand('install', ['-f']);
   }
 }

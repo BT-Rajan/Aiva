@@ -4,10 +4,6 @@ import { configure } from '@testing-library/react';
 import dotenv from 'dotenv';
 import { vi } from 'vitest';
 
-/**
- * 解决 TypeError: URL.createObjectURL is not a function
- * 解决 ReferenceError: Worker is not defined
- */
 import 'jsdom-worker';
 
 import path from 'node:path';
@@ -52,8 +48,6 @@ globalThis.DOMMatrix ??= DOMMatrixMock as any;
 globalThis.ImageData ??= class ImageDataMock {} as any;
 globalThis.Path2D ??= class Path2DMock {} as any;
 
-// 解决 TypeError: window.matchMedia is not a function
-// 参见： https://github.com/vitest-dev/vitest/issues/821#issuecomment-1046954558
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn().mockImplementation((query) => ({
@@ -68,15 +62,9 @@ Object.defineProperty(window, 'matchMedia', {
   })),
 });
 
-// 解决 Error: Not implemented: window.computedStyle(elt, pseudoElt)
-// 参见：https://github.com/nickcolley/jest-axe/issues/147#issuecomment-758804533
 const { getComputedStyle } = window;
 window.getComputedStyle = (elt) => getComputedStyle(elt);
 
-/**
- * 解决 TypeError: range.getBoundingClientRect is not a function
- * 参见：https://github.com/jsdom/jsdom/issues/3002
- */
 document.createRange = () => {
   const range = new Range();
 

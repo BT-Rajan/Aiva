@@ -19,7 +19,6 @@ async function runApp(dir: string, index = 0) {
     ...parse(data),
     ...process.env,
   };
-  // 一个进程需要占用两个端口? (一个是应用端口，一个是 socket 端口)
   index = index * 2;
   const { Client } = require('pg');
   const database = `aiva${index}`;

@@ -1,6 +1,3 @@
-/**
- * 可构建的项目，可以设计成兼容 pnpm、npm、yarn 等 monorepo
- */
 export interface IProject {
   dir: string;
   manifest: {

@@ -20,9 +20,6 @@ export interface Context extends Koa.Context {
   body: any;
   app: any;
 
-  /**
-   * 是否包裹 data 对象，比如返回的 body 为 "success"，withoutDataWrapping 为 false 的时候，返回的 body 会被包成 { "data": "success" }
-   */
   withoutDataWrapping?: boolean;
 
   [key: string]: any;

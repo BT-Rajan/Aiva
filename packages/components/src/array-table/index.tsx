@@ -364,7 +364,6 @@ const InternalArrayTable: ReactFC<TableProps<any>> = observer((props: TableProps
               />
               <div style={{ marginTop: 5, marginBottom: 5 }}>{pager}</div>
               {sources.map((column, key) => {
-                //专门用来承接对Column的状态管理
                 if (!isColumnComponent(column.schema)) return;
                 return React.createElement(RecursionField, {
                   name: column.name,
@@ -393,7 +392,6 @@ const Addition: ArrayBaseMixins['Addition'] = (props) => {
     <ArrayBase.Addition
       {...props}
       onClick={(e) => {
-        // 如果添加数据后将超过当前页，则自动切换到下一页
         const total = array?.field?.value.length || 0;
         if (total === totalPage * pageSize + 1 && isFn(changePage)) {
           changePage(totalPage + 1);

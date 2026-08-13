@@ -28,14 +28,12 @@ export async function prepare({
   }
 
   let npmExist = true;
-  // 判断 npm 是否存在
   try {
     await execa('npm', ['--version']);
   } catch {
     npmExist = false;
   }
 
-  // 安装前端代码
   console.log('🚀 ~ start download ~ front end files');
   const spinner = yoctoSpinner({ text: `Loading ${DEFAULT_WEB_PACKAGE_NAME}` }).start();
   await downloadTar(DEFAULT_WEB_PACKAGE_NAME, `${DEFAULT_BUILTIN_PLUGINS_PATH}/${DEFAULT_WEB_PACKAGE_NAME}`);

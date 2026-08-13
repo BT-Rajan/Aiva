@@ -2,12 +2,6 @@ import { isArr, isFn } from '@aiva/schema';
 
 import { getFlatOptions } from './hooks/useFlatOptions';
 
-/**
- * 获取树列表某个键值的集合
- * @param tree 树列表
- * @param primaryKey 键名称
- * @returns 键值数组集合
- */
 const getTreeKeys = (tree: any[], primaryKey = '') =>
   isArr(tree)
     ? tree.reduce((prev, current) => {
@@ -18,13 +12,6 @@ const getTreeKeys = (tree: any[], primaryKey = '') =>
       }, [])
     : [];
 
-/**
- * 判断树列表中是否有任一 key 被选中
- * @param tree 树列表
- * @param selected 已选中的 keys
- * @param primaryKey 键名
- * @returns
- */
 const hasSelectedKey = (tree: any[], selected: any[], primaryKey: string) => {
   const keys = getTreeKeys(tree, primaryKey);
   const mergedKeys = [...keys, ...selected];
@@ -32,39 +19,22 @@ const hasSelectedKey = (tree: any[], selected: any[], primaryKey: string) => {
   return validKeys.length !== mergedKeys.length;
 };
 
-/**
- * 判断列表项是否全部被选中
- * @param list 一阶列表
- * @param selected 当前选中的字段值集合
- * @param primaryKey 键名称
- * @returns 是否全部被选中
- */
 const isAllSelected = (list: any[], selected: any[], primaryKey = '') => {
   const validList = list.filter((item) => !item?.disabled);
   const selectedList = validList.filter((item) => selected?.includes(item[primaryKey]));
   return selectedList.length === validList.length;
 };
 
-/**
- * 完善TableUI Keys（添加选中所有子元素的父元素，或移除未选中所有子元素的父元素）
- * @param flatDataSource 完整数据平铺列表
- * @param selected 当前选中的字段值集合
- * @param primaryKey 键名称
- * @returns 完整的字段值集合
- */
 const completedKeys = (flatDataSource: any[] = [], selected: any[], primaryKey = '') => {
   let allSelectedKeys = [...selected];
   flatDataSource.forEach((item) => {
     if (item.children?.length) {
-      // 优先递归子元素
       allSelectedKeys = completedKeys(item.children, allSelectedKeys, primaryKey);
       if (isAllSelected(item.children, allSelectedKeys, primaryKey)) {
-        // 如果该元素的子元素全部选中，且该元素未禁用，则也选中该项（即包含全选子元素的父元素）
         if (!item?.disabled) {
           allSelectedKeys = [...new Set([...allSelectedKeys, item[primaryKey]])];
         }
       } else {
-        // 如果该元素的子元素未全部选中，则移除该项
         allSelectedKeys = allSelectedKeys.filter((key) => key !== item[primaryKey]);
       }
     }
@@ -72,13 +42,6 @@ const completedKeys = (flatDataSource: any[] = [], selected: any[], primaryKey =
   return allSelectedKeys;
 };
 
-/**
- * 获取数列表中被选中的有效路径
- * @param tree 数列表
- * @param selected 当前选中的字段值集合
- * @param primaryKey 键名称
- * @returns 有效的树路径
- */
 const getSelectedPath = (tree: any[] = [], selected: string[], primaryKey: string | number) => {
   const pathData: any[] = [];
 
@@ -95,12 +58,6 @@ const getSelectedPath = (tree: any[] = [], selected: string[], primaryKey: strin
   return pathData;
 };
 
-/**
- * 删除树列表的某个 key/value 键值对
- * @param tree
- * @param key
- * @returns
- */
 const deleteTreeItem = (tree: any[], key: string) =>
   tree.map((item) => {
     const validItem = { ...item };
@@ -111,18 +68,6 @@ const deleteTreeItem = (tree: any[], key: string) =>
     return validItem;
   });
 
-/**
- * 根据 valueType 获取最终输出值
- * @param keys 当前选中的 key 集合（all完整类型）
- * @param records 当前选中的 option 集合
- * @param dataSource 数据源集合
- * @param primaryKey 键名
- * @param originalValueType 值输出类型
- * @param originalOptionAsValue
- * @param mode
- * @param checkStrictly
- * @returns 最终输出的 keys 和 options
- */
 const getOutputData = (
   keys: any[], // selected
   options: any[],
@@ -133,13 +78,12 @@ const getOutputData = (
   mode = '',
   checkStrictly: boolean | undefined,
 ) => {
-  const valueType = checkStrictly !== false ? 'all' : originalValueType; // valueType 在 Strictly 为 false 时生效
-  const optionAsValue = valueType === 'path' ? false : originalOptionAsValue; // optionAsValue 在 path 模式不生效
+  const valueType = checkStrictly !== false ? 'all' : originalValueType;
+  const optionAsValue = valueType === 'path' ? false : originalOptionAsValue;
   let outputValue: any[] = [];
   let outputOptions: any[] = [];
 
   if (valueType === 'parent') {
-    // 移除所有选中值的子值
     let childrenKeys: any[] = [];
     options.forEach((option: { children: any[] }) => {
       childrenKeys = [...childrenKeys, ...getTreeKeys(option.children, primaryKey)];
@@ -150,7 +94,6 @@ const getOutputData = (
     outputValue = [...keys];
     outputOptions = [...options];
     outputOptions.forEach((option) => {
-      // 移除当前有子值被选中的父值
       if (hasSelectedKey(option.children, keys, primaryKey)) {
         outputValue = outputValue.filter((key) => key !== option[primaryKey]);
         outputOptions = outputOptions.filter((options) => options[primaryKey] !== option[primaryKey]);
@@ -175,18 +118,6 @@ const getOutputData = (
   return { outputValue, outputOptions };
 };
 
-/**
- * 根据 valueType 获取 TableUI 显示值
- * @param keys 回填的数据（输出的）keys 集合
- * @param flatDataSource 平铺的数据源集合
- * @param primaryKey 键名称
- * @param originalValueType 值输出类型
- * @param originalOptionAsValue
- * @param mode
- * @param checkStrictly
- * @param rowKey
- * @returns [] TableUI keys 集合
- */
 const getUISelected = (
   value: any,
   flatDataSource: any[] | undefined,
@@ -197,8 +128,8 @@ const getUISelected = (
   checkStrictly: boolean | undefined,
   rowKey: string | ((record: any) => string) | undefined,
 ): string[] => {
-  const valueType = checkStrictly !== false ? 'all' : originalValueType; // valueType 在 Strictly 为 false 时生效
-  const optionAsValue = valueType === 'path' ? false : originalOptionAsValue; // optionAsValue 在 path 模式不生效
+  const valueType = checkStrictly !== false ? 'all' : originalValueType;
+  const optionAsValue = valueType === 'path' ? false : originalOptionAsValue;
 
   let keys = mode === 'single' ? [value] : isArr(value) ? value : [];
   keys =
@@ -227,15 +158,6 @@ const getUISelected = (
   return newKeys;
 };
 
-/**
- * 获取兼容筛选模式下是否全部选中子元素
- * @param selected 已选中项
- * @param dataSource 当前数据结构
- * @param usableKeys 当前数据结构的可执行项
- * @param checkStrictly
- * @param primaryKey
- * @returns 是否全部选中
- */
 const getCompatibleAllSelected = (
   selected: any[],
   dataSource: any[] | undefined,
@@ -246,14 +168,11 @@ const getCompatibleAllSelected = (
   if (!usableKeys.length) {
     return false;
   }
-  // 当前模式下已选中的项
   const currentSelected = selected.filter((item: any) => usableKeys.includes(item));
-  // 获取有效选中（父子模式或非父子模式）
   const validSelected =
     checkStrictly !== false
-      ? currentSelected // 非父子模式选中项
-      : completedKeys(dataSource, currentSelected, primaryKey); // 父子模式选中项
-  // 有效选中项数量等于可执行项数量则全部选中子元素
+      ? currentSelected
+      : completedKeys(dataSource, currentSelected, primaryKey);
   return validSelected.length === usableKeys.length;
 };
 

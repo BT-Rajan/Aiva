@@ -439,7 +439,6 @@ export class Path {
     }
   };
 
-  //别名组匹配
   matchAliasGroup = (name: Pattern, alias: Pattern) => {
     const namePath = Path.parse(name);
     const aliasPath = Path.parse(alias);

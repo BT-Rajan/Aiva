@@ -2,7 +2,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const readline = require('node:readline');
 
-// ANSI 颜色代码
 const colors = {
   reset: '\x1b[0m',
   bright: '\x1b[1m',
@@ -14,12 +13,10 @@ const colors = {
   cyan: '\x1b[36m',
 };
 
-// 配置路径
 let PACKAGES_DIR = path.resolve(__dirname, '../../aiva-standard/packages');
 const SETTINGS_PATH = path.resolve(__dirname, '../packages/aiva/presets/settings.js');
 const ENV_EXAMPLE_PATH = path.resolve(__dirname, '../../aiva-standard/.env.example');
 
-// 需要排除的插件列表
 const EXCLUDE_PLUGINS = [
   'action-share',
   'devkit',
@@ -30,17 +27,13 @@ const EXCLUDE_PLUGINS = [
   'workflow-test',
 ];
 
-// 特殊处理：这些 module- 开头的文件夹视为 plugin
 const MODULE_AS_PLUGIN = [
-  // 默认启用
   'instrumentation',
-  // 默认不启用
   'hera',
   'multi-app',
   'tenant',
 ];
 
-// 日志函数
 function log(message, level = 'info') {
   const configs = {
     info: { prefix: '[INFO]', color: colors.cyan },
@@ -53,7 +46,6 @@ function log(message, level = 'info') {
   console.log(`${config.color}${config.prefix}${colors.reset} ${message}`);
 }
 
-// 提示用户输入目录
 function promptForDirectory() {
   return new Promise((resolve) => {
     const rl = readline.createInterface({
@@ -72,9 +64,7 @@ function promptForDirectory() {
   });
 }
 
-// 验证并获取 packages 目录
 async function getPackagesDirectory() {
-  // 首先尝试默认路径
   if (fs.existsSync(PACKAGES_DIR)) {
     log(`Using packages directory: ${PACKAGES_DIR}`, 'info');
     return PACKAGES_DIR;
@@ -91,11 +81,9 @@ async function getPackagesDirectory() {
       process.exit(1);
     }
 
-    // 检查用户输入的路径
     let aivaStandardPath = userInput;
     let packagesPath = path.join(aivaStandardPath, 'packages');
 
-    // 如果用户输入的已经是 packages 目录
     if (aivaStandardPath.endsWith('packages')) {
       packagesPath = aivaStandardPath;
     }
@@ -111,7 +99,6 @@ async function getPackagesDirectory() {
   }
 }
 
-// 读取 .env.example 获取内置插件列表
 function readBuiltinPlugins() {
   log('Reading builtin plugins from .env.example...');
 
@@ -144,7 +131,6 @@ function readBuiltinPlugins() {
   }
 }
 
-// 读取 .env.example 获取外部插件列表
 function readExternalPlugins() {
   log('Reading external plugins from .env.example...');
 
@@ -188,11 +174,9 @@ function readExternalPlugins() {
   }
 }
 
-// 读取所有插件文件夹
 async function getAllPluginFolders() {
   log('Reading plugin folders...');
 
-  // 确保目录存在
   await getPackagesDirectory();
 
   const folders = fs
@@ -204,7 +188,6 @@ async function getAllPluginFolders() {
   return folders;
 }
 
-// 预处理插件列表
 function preprocessPluginList(folders) {
   log('Preprocessing plugin list...');
 
@@ -213,18 +196,16 @@ function preprocessPluginList(folders) {
   const specialModules = [];
 
   const filtered = folders.filter((folder) => {
-    // 特殊处理：某些 module- 视为 plugin
     if (folder.startsWith('module-')) {
       const moduleName = folder.replace('module-', '');
       if (MODULE_AS_PLUGIN.includes(moduleName)) {
         specialModules.push(folder);
-        return true; // 保留这个 module 作为 plugin 处理
+        return true;
       }
       skippedModules.push(folder);
       return false;
     }
 
-    // 只保留 plugin- 开头的
     if (!folder.startsWith('plugin-')) {
       nonPluginFolders.push(folder);
       return false;
@@ -233,17 +214,14 @@ function preprocessPluginList(folders) {
     return true;
   });
 
-  // 统一输出跳过的模块
   if (skippedModules.length > 0) {
     log(`Skipped ${skippedModules.length} modules: ${skippedModules.join(', ')}`, 'info');
   }
 
-  // 输出特殊处理的模块
   if (specialModules.length > 0) {
     log(`Treating ${specialModules.length} modules as plugins: ${specialModules.join(', ')}`, 'info');
   }
 
-  // 警告非预期的文件夹
   if (nonPluginFolders.length > 0) {
     log(`Warning: Non-plugin folders found: ${nonPluginFolders.join(', ')}`, 'warn');
   }
@@ -252,21 +230,17 @@ function preprocessPluginList(folders) {
   return filtered;
 }
 
-// 处理插件包名
 function processPluginName(folderName) {
   let processedName = folderName;
 
-  // 特殊处理: plugin-prototype-game-runesweeper -> plugin-demos-game-runesweeper
   if (folderName === 'plugin-prototype-game-runesweeper') {
     processedName = 'plugin-demos-game-runesweeper';
     log(`Special rename: ${folderName} -> ${processedName}`, 'warn');
   }
-  // 将 plugin-auth-prototype- 开头的改为 plugin-auth-
   else if (folderName.startsWith('plugin-auth-prototype-')) {
     processedName = folderName.replace('plugin-auth-prototype-', 'plugin-auth-');
     log(`Auth prototype rename: ${folderName} -> ${processedName}`, 'warn');
   }
-  // 将 plugin-prototype- 开头的改为 plugin-
   else if (folderName.startsWith('plugin-prototype-')) {
     processedName = folderName.replace('plugin-prototype-', 'plugin-');
     log(`Prototype rename: ${folderName} -> ${processedName}`, 'warn');
@@ -275,21 +249,17 @@ function processPluginName(folderName) {
   return processedName;
 }
 
-// 获取插件的短名称(去掉 plugin- 或 module- 前缀)
 function getPluginShortName(folderName) {
   const processedName = processPluginName(folderName);
-  // 处理 plugin- 前缀
   if (processedName.startsWith('plugin-')) {
     return processedName.replace(/^plugin-/, '');
   }
-  // 处理 module- 前缀（对于特殊的 module 作为 plugin 的情况）
   if (processedName.startsWith('module-')) {
     return processedName.replace(/^module-/, '');
   }
   return processedName;
 }
 
-// 读取插件信息
 function readPluginInfo(folderName) {
   const packageJsonPath = path.join(PACKAGES_DIR, folderName, 'package.json');
 
@@ -312,7 +282,6 @@ function readPluginInfo(folderName) {
   }
 }
 
-// 构建插件数据数组
 function buildPluginData(pluginFolders, builtinPlugins, externalPluginsFromEnv) {
   log('Building plugin data...');
 
@@ -324,33 +293,28 @@ function buildPluginData(pluginFolders, builtinPlugins, externalPluginsFromEnv) 
   for (const folder of pluginFolders) {
     const info = readPluginInfo(folder);
     if (info) {
-      // 检查是否在排除列表中
       if (EXCLUDE_PLUGINS.includes(info.shortName)) {
         excludedPlugins.push(info.shortName);
         log(`Excluding plugin: ${info.shortName}`, 'info');
         continue;
       }
 
-      // 跳过内置插件
       if (builtinPlugins.includes(info.shortName)) {
         log(`Skipping builtin plugin: ${info.shortName}`, 'info');
         continue;
       }
 
-      // 根据 .env.example 中的配置判断是否启用
       if (envEnabled.includes(info.shortName)) {
         enabledPlugins.push(info);
       } else if (envDisabled.includes(info.shortName)) {
         disabledPlugins.push(info);
       } else {
-        // 不在 .env.example 中的新插件，默认禁用
         log(`New plugin not in .env.example: ${info.shortName}, setting as disabled`, 'warn');
         disabledPlugins.push(info);
       }
     }
   }
 
-  // 按短名称排序
   enabledPlugins.sort((a, b) => a.shortName.localeCompare(b.shortName));
   disabledPlugins.sort((a, b) => a.shortName.localeCompare(b.shortName));
 
@@ -363,7 +327,6 @@ function buildPluginData(pluginFolders, builtinPlugins, externalPluginsFromEnv) 
   return { enabledPlugins, disabledPlugins };
 }
 
-// 生成 settings.js 内容
 function generateSettingsContent(builtinPlugins, enabledPlugins, disabledPlugins) {
   log('Generating settings.js content...');
 
@@ -524,7 +487,6 @@ module.exports = {
     builtinPlugins: [
 `;
 
-  // 添加内置插件
   for (let i = 0; i < builtinPlugins.length; i++) {
     const plugin = builtinPlugins[i];
     content += `      '${plugin}',\n`;
@@ -537,14 +499,12 @@ module.exports = {
     externalPlugins: [
 `;
 
-  // 添加默认启用的插件
   for (const plugin of enabledPlugins) {
     content += `      { name: '${plugin.shortName}', enabledByDefault: true },\n`;
   }
 
   content += '\n';
 
-  // 添加默认禁用的插件
   for (const plugin of disabledPlugins) {
     content += `      { name: '${plugin.shortName}', enabledByDefault: false },\n`;
   }
@@ -605,7 +565,6 @@ module.exports = {
   return content;
 }
 
-// 写入 settings.js 文件
 function writeSettingsFile(filePath, content) {
   try {
     fs.writeFileSync(filePath, content, 'utf-8');
@@ -615,30 +574,23 @@ function writeSettingsFile(filePath, content) {
   }
 }
 
-// 主函数
 async function main() {
   log('=== Starting settings.js update ===', 'info');
 
-  // 1. 读取内置插件列表
   const builtinPlugins = readBuiltinPlugins();
 
-  // 2. 读取外部插件列表
   const externalPluginsFromEnv = readExternalPlugins();
 
-  // 3. 读取所有文件夹
   const allFolders = await getAllPluginFolders();
 
-  // 4. 预处理插件列表
   const pluginFolders = preprocessPluginList(allFolders);
 
-  // 5. 构建插件数据
   const { enabledPlugins, disabledPlugins } = buildPluginData(pluginFolders, builtinPlugins, externalPluginsFromEnv);
 
   if (enabledPlugins.length === 0 && disabledPlugins.length === 0) {
     log('No external plugin data found!', 'warn');
   }
 
-  // 6. 生成并写入 settings.js
   const settingsContent = generateSettingsContent(builtinPlugins, enabledPlugins, disabledPlugins);
   writeSettingsFile(SETTINGS_PATH, settingsContent);
 
@@ -649,7 +601,6 @@ async function main() {
   log(`Total external plugins: ${enabledPlugins.length + disabledPlugins.length}`, 'info');
 }
 
-// 运行主函数
 main().catch((error) => {
   log(`Unexpected error: ${error.message}`, 'error');
   process.exit(1);

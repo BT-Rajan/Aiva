@@ -10,19 +10,14 @@ function findPackageJson(filePath) {
   const packageJsonPath = path.resolve(directory, 'package.json');
 
   if (fs.existsSync(packageJsonPath)) {
-    return directory; // 返回找到的 package.json 所在目录
+    return directory;
   } else if (directory !== '/') {
-    // 递归寻找直到根目录
     return findPackageJson(directory);
   } else {
     throw new Error('package.json not found.');
   }
 }
 
-/**
- * get package.json path for specific NPM package
- * TODO：这里在支持多路径后逻辑不好维护
- */
 export function getDepPkgPath(packageName: string, cwd?: string) {
   if (cwd) {
     try {

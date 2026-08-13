@@ -51,7 +51,6 @@ export const parseVariables = async (ctx, next) => {
       },
       // @deprecated
       $date: getDateVars(),
-      // 新的命名方式，防止和 formily 内置变量冲突
       $nDate: getDateVars(),
       $user: getUser(ctx),
       $nRole: ctx.state.currentRole,

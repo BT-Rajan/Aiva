@@ -1,8 +1,5 @@
 /** @type {import('@aiva/globals').Settings} */
 module.exports = {
-  /**
-   * 如果对应的环境变量没设置，则使用这里面的值，如果有设置，不用这里的值
-   */
   env: {
     APP_ENV: 'development',
     APP_PORT: 3000,
@@ -23,7 +20,6 @@ module.exports = {
     PLUGIN_STATICS_PATH: '/static/plugins/',
     APP_SERVER_BASE_URL: '',
     APP_PUBLIC_PATH: '/',
-    // 开发环境测试locale 强制使用 cache
     // FORCE_LOCALE_CACHE: '1',
   },
   logger: {
@@ -150,9 +146,6 @@ module.exports = {
   },
 
   presets: {
-    /**
-     * 默认启用，并且不可删除
-     */
     builtinPlugins: [
       'acl',
       'app-info',
@@ -174,9 +167,6 @@ module.exports = {
       'worker-thread',
       'workflow',
     ],
-    /**
-     * 可删除
-     */
     externalPlugins: [
       { name: 'action-bulk-edit', enabledByDefault: true },
       { name: 'action-bulk-update', enabledByDefault: true },
@@ -255,22 +245,10 @@ module.exports = {
   },
 
   worker: {
-    /**
-     * -1 为不限制，自动设置为核心数量
-     * 0 禁用 worker
-     * 其他值为 worker 数量
-     */
     count: -1,
 
-    /**
-     * -1 为最大为核心数量
-     * 其他值为最大 worker 数量
-     */
     countMax: -1,
 
-    /**
-     * 错误尝试次数
-     */
     // errorRetry: 3,
 
     /**

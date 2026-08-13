@@ -74,7 +74,6 @@ test('test setIn dose not affect other items', () => {
 });
 
 test('destruct getIn', () => {
-  // getIn 通过解构表达式从扁平数据转为复合嵌套数据
   const value = { a: { b: { c: 2, d: 333 } } };
   expect(getIn({ a: { b: { kk: 2, mm: 333 } } }, 'a.b.{c:kk,d:mm}')).toEqual({
     c: 2,
@@ -112,7 +111,6 @@ test('destruct getIn', () => {
 
 test('destruct setIn', () => {
   const value = { a: { b: { c: 2, d: 333 } } };
-  // setIn 从复杂嵌套结构中解构数据出来对其做赋值处理
   expect(
     setIn(
       {},
@@ -340,7 +338,6 @@ test('test setIn with invalid value', () => {
   };
   setIn(value, 'a', null);
   setIn(value, 'b', undefined);
-  // undefined 与 null 互转
   setIn(value, 'array.0', undefined);
   setIn(value, 'array.1', null);
   setIn(value, 'array.2.nil', undefined);

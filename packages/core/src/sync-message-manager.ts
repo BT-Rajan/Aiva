@@ -32,9 +32,7 @@ export class SyncMessageManager {
   }
 
   get debounce() {
-    // 内存级adapter,debounce可以为0
     let defaultDebounce;
-    // TODO: 应该在初始化的地方get,set
     if (this.app.pubSubManager.adapter.constructor.name === 'MemoryPubSubAdapter') {
       defaultDebounce = 0;
     } else {

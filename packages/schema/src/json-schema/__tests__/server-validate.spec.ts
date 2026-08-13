@@ -1,7 +1,6 @@
 import { ISchema, Schema, SchemaKey } from '..';
 import { createForm, Form } from '../../core';
 
-// 这是schema
 const schemaJson = {
   type: 'object',
   title: 'xxx配置',
@@ -40,11 +39,9 @@ const schemaJson = {
     },
   },
 };
-// 这是需要校验的数据
 const schemaData = {
-  string: '123456', // 超过5个字
-  // number 字段不存在
-  url: 'xxxxx', // 不合法的url
+  string: '123456',
+  url: 'xxxxx',
   arr: [
     {
       string: '1',
@@ -53,8 +50,7 @@ const schemaData = {
       string: '2',
     },
     {
-      // 数组超出2项
-      string: '', // 没有填
+      string: '',
     },
   ],
 };

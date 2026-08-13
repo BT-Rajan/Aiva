@@ -175,7 +175,6 @@ export class OptionsParser {
       }
       sortField.push(direction);
 
-      // mysql null值排到最后, TODO: 多对一和一对一的环境仅考虑一层
       if (this.database.isMySQLCompatibleDialect()) {
         const fieldName = sortField[0];
         if (typeof fieldName === 'string') {
@@ -230,7 +229,6 @@ export class OptionsParser {
         OptionsParser.appendInheritInspectAttribute(attributes, this.collection);
       }
 
-      // 将fields拆分为 attributes 和 appends
       for (const field of this.options.fields) {
         if (this.isAssociationPath(field)) {
           // field is association field

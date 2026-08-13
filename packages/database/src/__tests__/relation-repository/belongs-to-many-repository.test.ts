@@ -621,7 +621,6 @@ describe('belongs to many', () => {
     let p2Tag = await Post2TagRepository.findOne();
     expect(p2Tag.posts_tags.tagged_at).toBeNull();
 
-    // 设置p1与t1关联的tagged_at
     await PostTagRepository.update({
       filter: {
         name: 't1',

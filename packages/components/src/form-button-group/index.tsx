@@ -1,9 +1,3 @@
-/**
- * 1. FormItem网格布局
- * 2. 居中，居右，居左布局
- * 3. 行内布局
- * 4. 吸底布局
- */
 import React, { HTMLProps, useLayoutEffect, useRef, useState } from 'react';
 import { ReactFC } from '@aiva/schema';
 

@@ -75,7 +75,6 @@ export class HandlerManager {
   wrapper(channel, callback, options) {
     const { debounce = 0, callbackCaller } = options;
     return async (wrappedMessage) => {
-      // 内存消息队列不再使用JSON.parse
       let json;
       if (this.adapterType !== 'MemoryPubSubAdapter') {
         json = JSON.parse(wrappedMessage);

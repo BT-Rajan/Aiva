@@ -40,9 +40,7 @@ export class Locale {
   }
 
   async getETag(lang: string) {
-    // TODO: 开发环境做文件监听变动这个缓存, 目前开发环境默认不缓存,需要重新拉取
     if (process.env.APP_ENV !== 'production' && !process.env.FORCE_LOCALE_CACHE) {
-      // 此处之前不该reset(),会导致所有内存缓存被重置
       await this.cache.del(`eTag:${lang}`);
     }
     return await this.wrapCache(`eTag:${lang}`, async () => {
@@ -84,7 +82,6 @@ export class Locale {
   async getCacheResources(lang: string) {
     this.resourceCached.set(lang, true);
     if (process.env.APP_ENV !== 'production' && !process.env.FORCE_LOCALE_CACHE) {
-      // 此处之前不该reset(),会导致所有内存缓存被重置
       await this.cache.del(`resources:${lang}`);
     }
     return await this.wrapCache(`resources:${lang}`, () => this.getResources(lang));
@@ -95,7 +92,6 @@ export class Locale {
     const names = this.app.pm.getAliases();
     if (process.env.APP_ENV !== 'production') {
       const keys = Object.keys(require.cache);
-      // 这里假定路径名称都符合 plugin-、module- 的形式
       const regex = new RegExp(`((plugin|module)-[a-zA-Z0-9\\-]+|client)/(dist|lib|src)/locale/${lang}`);
       const matched = keys.filter((path) => regex.test(path));
       if (matched.length > 0) {

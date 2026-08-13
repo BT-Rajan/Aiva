@@ -445,7 +445,6 @@ export class Collection<
     }
 
     if (this.model.options.timestamps !== false) {
-      // timestamps 相关字段不删除
       let timestampsFields = ['createdAt', 'updatedAt', 'deletedAt'];
       if (this.db.options.underscored) {
         timestampsFields = timestampsFields.map((fieldName) => snakeCase(fieldName));
@@ -456,7 +455,6 @@ export class Collection<
       }
     }
 
-    // 排序字段通过 sortable 控制
     const sortable = this.options.sortable;
     if (sortable) {
       let sortField: any;

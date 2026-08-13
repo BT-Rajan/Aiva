@@ -54,7 +54,6 @@ export class PubSubManager {
       return;
     }
     await this.adapter.connect();
-    // 如果没连接前添加的订阅，连接后需要把订阅添加上
     await this.handlerManager.each(async (channel, headler) => {
       await this.adapter.subscribe(`${this.channelPrefix}${channel}`, headler);
     });
@@ -68,10 +67,8 @@ export class PubSubManager {
   }
 
   async subscribe(channel: string, callback: PubSubCallback, options: PubSubManagerSubscribeOptions = {}) {
-    // 先退订，防止重复订阅 TODO: 这里用bind(this),导致无法取消订阅
     await this.unsubscribe(channel, callback);
     const handler = this.handlerManager.set(channel, callback, options);
-    // 连接之后才能订阅
 
     if (await this.isConnected()) {
       await this.adapter.subscribe(`${this.channelPrefix}${channel}`, handler);

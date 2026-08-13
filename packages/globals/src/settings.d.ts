@@ -50,9 +50,7 @@ export interface Settings {
     key?: string;
   };
   presets: {
-    /** 默认启用且不可删除 */
     builtinPlugins: string[];
-    /** 可删除插件，enabledByDefault 指定默认是否启用 */
     externalPlugins: {
       name: string;
       enabledByDefault: boolean;
@@ -60,19 +58,9 @@ export interface Settings {
     runtimePlugins: string[];
   };
   worker: {
-    /**
-     * -1: 不限制，自动设置为核心数量
-     * 0: 禁用 worker
-     * >0: 指定 worker 数量
-     */
     count: number;
-    /**
-     * 最大 worker 数量
-     * -1 表示最大为核心数量
-     */
     countMax: number;
     // errorRetry?: number;
-    // maxMemory?: number; // 单位 MB
   };
   export: {
     lengthMax?: number;
@@ -83,8 +71,5 @@ export interface Settings {
   };
 }
 
-/**
- * 主配置对象的导出类型
- */
 declare const config: Settings;
 export default config;

@@ -114,7 +114,6 @@ export const reaction = <T>(
 
   const fireAction = () => {
     try {
-      //如果untrack的话，会导致用户如果在scheduler里同步调用setState影响下次React渲染的依赖收集
       batchStart();
       if (isFn(subscriber)) subscriber(value.currentValue, value.oldValue);
     } finally {

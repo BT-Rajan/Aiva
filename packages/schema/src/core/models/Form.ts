@@ -286,7 +286,6 @@ export class Form<ValueType extends object = any> {
     }
   }
 
-  /** 创建字段 **/
 
   createField = <Decorator extends JSXComponent, Component extends JSXComponent>(
     props: IFieldFactoryProps<Decorator, Component>,
@@ -364,7 +363,6 @@ export class Form<ValueType extends object = any> {
     return this.fields[identifier] as any;
   };
 
-  /** 状态操作模型 **/
 
   setValues = (values: any, strategy: IFormMergeStrategy = 'merge') => {
     if (!isPlainObj(values)) return;
@@ -531,7 +529,6 @@ export class Form<ValueType extends object = any> {
     this.heart.unsubscribe(id);
   };
 
-  /**事件钩子**/
 
   onInit = () => {
     this.initialized = true;

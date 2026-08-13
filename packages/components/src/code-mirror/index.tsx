@@ -5,9 +5,7 @@ import Editor, { loader, type Monaco } from '@monaco-editor/react';
 
 loader.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.0/min/vs' } });
 
-// 在 Editor 挂载前配置 Monaco 语言服务
 const handleBeforeMount = (monaco: Monaco) => {
-  // 配置 JavaScript 语言服务支持 JSX
   monaco.languages.typescript.javascriptDefaults.setCompilerOptions({
     target: monaco.languages.typescript.ScriptTarget.ESNext,
     module: monaco.languages.typescript.ModuleKind.ESNext,
@@ -16,7 +14,6 @@ const handleBeforeMount = (monaco: Monaco) => {
     allowNonTsExtensions: true,
   });
 
-  // 配置 TypeScript 语言服务支持 JSX（如果使用 typescript 语言）
   monaco.languages.typescript.typescriptDefaults.setCompilerOptions({
     target: monaco.languages.typescript.ScriptTarget.ESNext,
     module: monaco.languages.typescript.ModuleKind.ESNext,
@@ -24,7 +21,6 @@ const handleBeforeMount = (monaco: Monaco) => {
     allowNonTsExtensions: true,
   });
 
-  // 禁用某些可能导致 Worker 错误的诊断选项
   monaco.languages.typescript.javascriptDefaults.setDiagnosticsOptions({
     noSemanticValidation: true,
     noSyntaxValidation: false,

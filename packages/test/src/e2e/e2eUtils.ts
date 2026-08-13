@@ -94,13 +94,13 @@ export interface CollectionSetting {
 }
 
 interface AclActionsSetting {
-  name: string; //操作标识，如cretae
-  fields?: any[]; //有该操作权限的字段
-  scope?: any; // 数据范围
+  name: string;
+  fields?: any[];
+  scope?: any;
 }
 interface AclResourcesSetting {
-  name: string; //数据表标识
-  usingActionsConfig: boolean; //是否开启单独配置
+  name: string;
+  usingActionsConfig: boolean;
   actions?: AclActionsSetting[];
 }
 interface AclRoleSetting {
@@ -110,18 +110,14 @@ interface AclRoleSetting {
    * @default true
    */
   allowNewMenu?: boolean;
-  //配置权限，如 ["app", "pm", "pm.*", "ui.*"]
   snippets?: string[];
-  //操作权限策略
   strategy?: any;
-  //数据表单独操作权限配置
   resources?: AclResourcesSetting[];
   /**
    * @default false
    */
   default?: boolean;
   key?: string;
-  //菜单权限配置
   menuUiSchemas?: string[];
   dataSourceKey?: string;
 }
@@ -143,34 +139,11 @@ interface DataSourceSetting {
 }
 
 export interface PageConfig {
-  /**
-   * 页面类型
-   * @default 'page'
-   */
   type?: 'submenu' | 'page' | 'link';
-  /**
-   * type 为 link 时，表示跳转的链接
-   */
   url?: string;
-  /**
-   * 用户可见的页面名称
-   * @default uid()
-   */
   name?: string;
-  /**
-   * 页面的基础路径
-   * @default '/admin/'
-   */
   basePath?: string;
-  /**
-   * 页面数据表的配置
-   * @default undefined
-   */
   collections?: CollectionSetting[];
-  /**
-   * 页面整体的 Schema
-   * @default undefined
-   */
   pageSchema?: any;
 }
 
@@ -182,85 +155,21 @@ interface CreatePageOptions {
 }
 
 interface ExtendUtils {
-  /**
-   * 根据配置，生成一个 Aiva 的页面
-   * @param pageConfig 页面配置
-   * @returns
-   */
   mockPage: (pageConfig?: PageConfig) => NocoPage;
-  /**
-   * 根据配置，生成一个需要手动销毁的 NocoPage 页面
-   * @param pageConfig
-   * @returns
-   */
   mockManualDestroyPage: (pageConfig?: PageConfig) => NocoPage;
-  /**
-   * 根据配置，生成多个 collections
-   * @param collectionSettings
-   * @returns 返回一个 destroy 方法，用于销毁创建的 collections
-   */
   mockCollections: (collectionSettings: CollectionSetting[]) => Promise<any>;
-  /**
-   * 根据配置，生成一个 collection
-   * @param collectionSetting
-   * @returns 返回一个 destroy 方法，用于销毁创建的 collection
-   */
   mockCollection: (collectionSetting: CollectionSetting) => Promise<any>;
-  /**
-   * 自动生成一条对应 collection 的数据
-   * @param collectionName 数据表名称
-   * @param data 自定义的数据，缺失时会生成随机数据
-   * @returns 返回一条生成的数据
-   */
   mockRecord: <T = any>(collectionName: string, data?: any) => Promise<T>;
-  /**
-   * 自动生成多条对应 collection 的数据
-   */
   mockRecords: {
-    /**
-     * @param collectionName - 数据表名称
-     * @param count - 生成的数据条数
-     */
     <T = any>(collectionName: string, count?: number): Promise<T[]>;
-    /**
-     * @param collectionName - 数据表名称
-     * @param data - 指定生成的数据
-     */
     <T = any>(collectionName: string, data?: any[]): Promise<T[]>;
   };
-  /**
-   * 该方法已弃用，请使用 mockCollections
-   * @deprecated
-   * @param collectionSettings
-   * @returns
-   */
   createCollections: (collectionSettings: CollectionSetting | CollectionSetting[]) => Promise<void>;
-  /**
-   * 根据页面 title 删除对应的页面
-   * @param pageName 显示在页面菜单中的名称
-   * @returns
-   */
   deletePage: (pageName: string) => Promise<void>;
-  /**
-   * 生成一个新的角色，并和admin关联上
-   */
   mockRole: <T = any>(roleSetting: AclRoleSetting) => Promise<T>;
-  /**
-   * 更新角色权限配置
-   */
   updateRole: <T = any>(roleSetting: AclRoleSetting) => Promise<T>;
-  /**
-   * 创建一个外部数据源（pg）
-   */
   mockExternalDataSource: <T = any>(DataSourceSetting: DataSourceSetting) => Promise<T>;
-  /**
-   * 删除外部数据源
-   * @param key 外部数据源key
-   */
   destoryExternalDataSource: <T = any>(key: string) => Promise<T>;
-  /**
-   * 清空卡片模板
-   */
   clearBlockTemplates: () => Promise<void>;
 }
 
@@ -329,7 +238,6 @@ export class NocoPage {
 
 const _test = base.extend<ExtendUtils>({
   mockPage: async ({ page }, use) => {
-    // 保证每个测试运行时 faker 的随机值都是一样的
     // faker.seed(1);
 
     const nocoPages: NocoPage[] = [];
@@ -341,7 +249,6 @@ const _test = base.extend<ExtendUtils>({
 
     await use(mockPage);
 
-    // 测试运行完自动销毁页面
     for (const nocoPage of nocoPages) {
       await nocoPage.destroy();
       await setDefaultRole('root');
@@ -417,7 +324,6 @@ const _test = base.extend<ExtendUtils>({
 
     await use(mockRecords);
 
-    // 删除掉 id 不是 1 的 users 和 name 不是 root admin member 的 roles
     const deletePromises = [
       deleteRecords('users', { id: { $ne: 1 } }),
       deleteRecords('roles', { name: { $ne: ['root', 'admin', 'member'] } }),
@@ -432,7 +338,6 @@ const _test = base.extend<ExtendUtils>({
 
     await use(mockRecord);
 
-    // 删除掉 id 不是 1 的 users 和 name 不是 root admin member 的 roles
     const deletePromises = [
       deleteRecords('users', { id: { $ne: 1 } }),
       deleteRecords('roles', { name: { $ne: ['root', 'admin', 'member'] } }),
@@ -449,7 +354,6 @@ const _test = base.extend<ExtendUtils>({
 
     await use(deletePage);
 
-    // 删除掉 id 不是 1 的 users 和 name 不是 root admin member 的 roles
     const deletePromises = [
       deleteRecords('users', { id: { $ne: 1 } }),
       deleteRecords('roles', { name: { $ne: ['root', 'admin', 'member'] } }),
@@ -514,7 +418,6 @@ const _test = base.extend<ExtendUtils>({
 });
 
 export const test = Object.assign(_test, {
-  /** 只运行在 postgres 数据库中 */
   pgOnly: AivaGlobal.settings.database.dialect === 'postgres' ? _test : _test.skip,
 });
 
@@ -524,9 +427,6 @@ const getStorageItem = (key: string, storageState: any) => {
     ?.localStorage.find((item) => item.name === key)?.value;
 };
 
-/**
- * 更新直接从浏览器中复制过来的 Schema 中的 uid
- */
 const updateUidOfPageSchema = (uiSchema: any) => {
   if (!uiSchema) {
     return;
@@ -545,9 +445,6 @@ const updateUidOfPageSchema = (uiSchema: any) => {
   return uiSchema;
 };
 
-/**
- * 在 Aiva 中创建一个页面
- */
 const createPage = async (options?: CreatePageOptions) => {
   const { type = 'page', url, name, pageSchema } = options || {};
   const api = await request.newContext({
@@ -624,9 +521,6 @@ const createPage = async (options?: CreatePageOptions) => {
   return pageUid;
 };
 
-/**
- * 根据页面 uid 删除一个 Aiva 的页面
- */
 const deletePage = async (pageUid: string) => {
   const api = await request.newContext({
     storageState: process.env.PLAYWRIGHT_AUTH_FILE,
@@ -665,11 +559,6 @@ const deleteCollections = async (collectionNames: string[]) => {
   }
 };
 
-/**
- * 将数据表中 mock 出来的 records 删除掉
- * @param collectionName
- * @param records
- */
 const deleteRecords = async (collectionName: string, filter: any) => {
   const api = await request.newContext({
     storageState: process.env.PLAYWRIGHT_AUTH_FILE,
@@ -687,11 +576,6 @@ const deleteRecords = async (collectionName: string, filter: any) => {
   }
 };
 
-/**
- * 删除一些不需要的字段，如 key
- * @param collectionSettings
- * @returns
- */
 export const omitSomeFields = (collectionSettings: CollectionSetting[]): any[] => {
   return collectionSettings.map((collection) => {
     return {
@@ -701,12 +585,6 @@ export const omitSomeFields = (collectionSettings: CollectionSetting[]): any[] =
   });
 };
 
-/**
- * 根据配置创建一个或多个 collection
- * @param page 运行测试的 page 实例
- * @param collectionSettings
- * @returns
- */
 const createCollections = async (collectionSettings: CollectionSetting | CollectionSetting[]) => {
   const api = await request.newContext({
     storageState: process.env.PLAYWRIGHT_AUTH_FILE,
@@ -728,12 +606,6 @@ const createCollections = async (collectionSettings: CollectionSetting | Collect
   return (await result.json()).data;
 };
 
-/**
- * 根据配置创建一个角色并将角色关联给superAdmin且切换到新角色
- * @param page 运行测试的 page 实例
- * @param AclRoleSetting
- * @returns
- */
 const createRole = async (roleSetting: AclRoleSetting) => {
   const api = await request.newContext({
     storageState: process.env.PLAYWRIGHT_AUTH_FILE,
@@ -756,12 +628,6 @@ const createRole = async (roleSetting: AclRoleSetting) => {
   return roleData;
 };
 
-/**
- * 根据配置更新角色权限
- * @param page 运行测试的 page 实例
- * @param AclRoleSetting
- * @returns
- */
 const updateRole = async (roleSetting: AclRoleSetting) => {
   const api = await request.newContext({
     storageState: process.env.PLAYWRIGHT_AUTH_FILE,
@@ -786,10 +652,6 @@ const updateRole = async (roleSetting: AclRoleSetting) => {
   return roleData;
 };
 
-/**
- * 设置默认角色
- * @param name
- */
 const setDefaultRole = async (name) => {
   const api = await request.newContext({
     storageState: process.env.PLAYWRIGHT_AUTH_FILE,
@@ -801,10 +663,6 @@ const setDefaultRole = async (name) => {
     data: { roleName: name },
   });
 };
-/**
- * 创建外部数据源
- * @paramn
- */
 const createExternalDataSource = async (dataSourceSetting: DataSourceSetting) => {
   const api = await request.newContext({
     storageState: process.env.PLAYWRIGHT_AUTH_FILE,
@@ -823,10 +681,6 @@ const createExternalDataSource = async (dataSourceSetting: DataSourceSetting) =>
   return dataSourceData;
 };
 
-/**
- * 删除外部数据源
- * @paramn
- */
 const destoryExternalDataSource = async (key) => {
   const api = await request.newContext({
     storageState: process.env.PLAYWRIGHT_AUTH_FILE,
@@ -843,12 +697,6 @@ const destoryExternalDataSource = async (key) => {
   const dataSourceData = (await result.json()).data;
   return dataSourceData;
 };
-/**
- * 根据 collection 的配置生成 Faker 数据
- * @param collectionSetting
- * @param all
- * @returns
- */
 const generateFakerData = (collectionSetting: CollectionSetting) => {
   const excludeField = ['id', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy'];
   const basicInterfaceToData = {
@@ -948,10 +796,6 @@ interface ExpectSettingsMenuParams {
   unsupportedOptions?: string[];
 }
 
-/**
- * 辅助断言 SchemaSettings 的菜单项是否存在
- * @param param0
- */
 export async function expectSettingsMenu({
   showMenu,
   supportedOptions,
@@ -969,23 +813,13 @@ export async function expectSettingsMenu({
   }
 }
 
-/**
- * 辅助断言 Initializer 的菜单项是否存在
- * @param param0
- */
 export async function expectInitializerMenu({ showMenu, supportedOptions, page }) {
   await showMenu();
   for (const option of supportedOptions) {
-    // 使用 first 方法避免有重名的导致报错
     await expect(page.getByRole('menuitem', { name: option }).first()).toBeVisible();
   }
 }
 
-/**
- * 用于辅助在 page 中添加卡片
- * @param page
- * @param name
- */
 export const createBlockInPage = async (page: Page, name: string) => {
   await page.getByLabel('schema-initializer-Grid-page:addBlock').hover();
 

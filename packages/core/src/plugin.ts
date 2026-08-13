@@ -229,7 +229,6 @@ export abstract class Plugin implements PluginInterface {
     }
     const resolvedPath = resolveRequest(this.options.packageName);
 
-    // 尝试多个可能的路径：src/server/collections 或 dist/server/collections 或 server/collections
     const possiblePaths = [
       resolve(resolvedPath, '../server/collections'), // src/index.ts -> src/server/collections
       resolve(resolvedPath, '../../server/collections'), // dist/index.js -> <project-root>/server/collections
@@ -312,7 +311,7 @@ export abstract class Plugin implements PluginInterface {
     if (!options.withOutOpenFile) {
       const pluginPaths =
         AivaGlobal.getInstance().get<string[]>('PLUGIN_PATHS') ||
-        [process.env.NODE_MODULES_PATH, resolve(process.cwd(), 'node_modules')].filter(Boolean); // 过滤 undefined
+        [process.env.NODE_MODULES_PATH, resolve(process.cwd(), 'node_modules')].filter(Boolean);
 
       let file: string | undefined;
 
@@ -322,7 +321,6 @@ export abstract class Plugin implements PluginInterface {
           file = await fs.promises.realpath(fullPath);
           break;
         } catch {
-          // 不存在，跳过
         }
       }
 

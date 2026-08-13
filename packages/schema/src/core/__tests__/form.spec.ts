@@ -1115,7 +1115,6 @@ test('form lifecycle can be triggered after call form.setXXX', () => {
   form.values.bb = 2;
 
   expect(initialValuesTriggerNum).toEqual(1);
-  // initialValues 会通过 applyValuesPatch 改变 values，导致 onFormValuesChange 多触发一次
   expect(valuesTriggerNum).toEqual(2);
 
   form.setInitialValues({ aa: 3 });
@@ -1124,7 +1123,6 @@ test('form lifecycle can be triggered after call form.setXXX', () => {
   expect(initialValuesTriggerNum).toEqual(2);
   expect(valuesTriggerNum).toEqual(4);
 
-  // 测试 form.setXXX 之后还能正常触发：https://github.com/alibaba/formily/issues/1675
   form.initialValues.aa = 4;
   form.values.bb = 4;
 

@@ -8,7 +8,6 @@ export interface ParseRequest {
   path: string;
   method: string;
   namespace?: string;
-  // 资源类型
   type?: ResourceType;
 }
 
@@ -45,13 +44,11 @@ export function getNameByParams(params: ParsedParams): string {
 
 export function parseRequest(request: ParseRequest, options: ParseOptions = {}): ParsedParams | false {
   const accessors = {
-    // 常规 actions
     list: 'list',
     create: 'create',
     get: 'get',
     update: 'update',
     delete: 'destroy',
-    // associate 操作
     add: 'add',
     set: 'set',
     remove: 'remove',
@@ -136,8 +133,8 @@ export function parseRequest(request: ParseRequest, options: ParseOptions = {}):
       '/:associatedName/:associatedIndex/:resourceName/:resourceIndex': {
         get: accessors.get,
         post: accessors.add,
-        put: accessors.update, // Many to Many 的 update 是针对 through
-        patch: accessors.update, // Many to Many 的 update 是针对 through
+        put: accessors.update,
+        patch: accessors.update,
         delete: accessors.remove,
       },
     },
@@ -191,19 +188,14 @@ export function parseRequest(request: ParseRequest, options: ParseOptions = {}):
 }
 
 export function parseQuery(input: string): any {
-  // 自带 query 处理的不太给力，需要用 qs 转一下
   const query = qs.parse(input, {
-    // 原始 query string 中如果一个键连等号“=”都没有可以被认为是 null 类型
     strictNullHandling: true,
-    // 逗号分隔转换为数组
     // comma: true,
   });
-  // filter 支持 json string
   if (typeof query.filter === 'string') {
     query.filter = JSON.parse(query.filter);
   }
 
-  // search 支持 json string
   if (typeof query.search === 'string') {
     query.search = JSON.parse(query.search);
   }
@@ -253,33 +245,26 @@ export function mergeFields(defaults: any, inputs: any) {
   defaults = parseFields(defaults);
   inputs = parseFields(inputs);
   if (inputs.only) {
-    // 前端提供 only，后端提供 only
     if (defaults.only) {
       fields.only = defaults.only.filter((field) => inputs.only.includes(field));
     }
-    // 前端提供 only，后端提供 except，输出 only 排除 except
     else if (defaults.except) {
       fields.only = inputs.only.filter((field) => !defaults.except.includes(field));
     }
-    // 前端提供 only，后端没有提供 only 或 except
     else {
       fields.only = inputs.only;
     }
   } else if (inputs.except) {
-    // 前端提供 except，后端提供 only，只输出 only 里排除 except 的字段
     if (defaults.only) {
       fields.only = defaults.only.filter((field) => !inputs.except.includes(field));
     }
-    // 前端提供 except，后端提供 except 或不提供，合并 except
     else {
       fields.except = _.uniq([...inputs.except, ...(defaults.except || [])]);
     }
   }
-  // 前端没提供 only 或 except
   else {
     fields = defaults;
   }
-  // 如果前端提供了 appends
   if (!_.isEmpty(inputs.appends)) {
     fields.appends = _.uniq([...inputs.appends, ...(defaults.appends || [])]);
   }

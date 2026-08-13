@@ -68,14 +68,12 @@ export const EXTERNAL = [
   'i18next',
   'react-i18next',
 
-  // dnd-kit 相关
   '@dnd-kit/accessibility',
   '@dnd-kit/core',
   '@dnd-kit/modifiers',
   '@dnd-kit/sortable',
   '@dnd-kit/utilities',
 
-  // 内置类库 相关
   '@aiva/components',
   '@aiva/requirejs',
   '@aiva/schema',

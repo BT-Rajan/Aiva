@@ -12,10 +12,8 @@ export const buildDeclaration = (cwd: string, targetDir: string, log: PkgLog) =>
     log('build declaration');
     const localTsConfigPath = path.join(cwd, 'tsconfig.json');
 
-    // 读取 tsconfig.json 文件路径
     const configPath = fs.existsSync(localTsConfigPath) ? localTsConfigPath : path.join(ROOT_PATH, 'tsconfig.json');
 
-    // 读取并解析 tsconfig.json
     const configFile = ts.readConfigFile(configPath, ts.sys.readFile);
 
     if (configFile.error) {
@@ -23,21 +21,17 @@ export const buildDeclaration = (cwd: string, targetDir: string, log: PkgLog) =>
       return reject(`Error reading tsconfig.json: ${message}`);
     }
 
-    // 解析 tsconfig.json 配置
     const parsedCommandLine = ts.parseJsonConfigFileContent(configFile.config, ts.sys, path.dirname(configPath));
     parsedCommandLine.options.paths = {};
 
-    // 更新编译选项，设置输出目录为 lib，启用声明文件生成
     parsedCommandLine.options.outDir = path.join(cwd, targetDir);
 
     parsedCommandLine.fileNames = fg.globSync(['src/**/*.{ts,tsx}', ...globExcludeFiles], { cwd, absolute: true });
     parsedCommandLine.options.rootDir = path.join(cwd, 'src');
 
-    // 编译
     const program = ts.createProgram(parsedCommandLine.fileNames, parsedCommandLine.options);
     const emitResult = program.emit();
 
-    // 处理编译错误
     const allDiagnostics = ts.getPreEmitDiagnostics(program).concat(emitResult.diagnostics);
     const messages: any[] = [];
     allDiagnostics.forEach((diagnostic) => {

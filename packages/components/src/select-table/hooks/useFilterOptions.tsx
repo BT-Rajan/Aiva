@@ -59,7 +59,6 @@ const useFilterOptions = (
           if (filterChildren.length) {
             filterArr.push({ ...item, children: filterChildren });
           } else if (filterFunc(searchValue, item) && checkStrictly !== false) {
-            // 父子关系启用时，没有可用子元素，不添加父元素
             filterArr.push({ ...item, children: [] });
           }
         } else if (filterFunc(searchValue, item)) {

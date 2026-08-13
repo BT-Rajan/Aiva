@@ -105,7 +105,6 @@ export const computed: IComputed = createAnnotation(({ target, key, value }) => 
       bindComputedReactions(reaction);
     }
     if (!isUntracking()) {
-      //如果允许untracked过程中收集依赖，那么永远不会存在绑定，因为_dirty已经设置为false
       if (reaction._dirty) {
         reaction();
         reaction._dirty = false;

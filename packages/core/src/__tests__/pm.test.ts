@@ -5,7 +5,6 @@ import { vi } from 'vitest';
 import Plugin from '../plugin';
 import { PluginManager } from '../plugin-manager';
 
-// 使用 sequential 以避免共享 app 变量时的竞争条件
 describe.sequential('pm', () => {
   let app: MockServer;
   afterEach(async () => {

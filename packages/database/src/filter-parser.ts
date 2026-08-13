@@ -87,7 +87,6 @@ export default class FilterParser {
 
     for (const [key, _value] of Object.entries(flattenedFilter)) {
       let value = _value;
-      // 处理 filter 条件
       if (skipPrefix && key.startsWith(skipPrefix)) {
         continue;
       }
@@ -122,7 +121,6 @@ export default class FilterParser {
             const opKey = operators.get(firstKey);
             debug('operator key %s, operator: %o', firstKey, opKey);
 
-            // 默认操作符
             if (typeof opKey === 'symbol') {
               paths.push(opKey);
               continue;

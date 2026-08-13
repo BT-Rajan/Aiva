@@ -1,8 +1,5 @@
 import { CollectionSetting } from './e2eUtils';
 
-/**
- * 创建一个名为 general 的 collection，其包含所有类型的字段
- */
 export const general: CollectionSetting[] = [
   {
     name: 'general',
@@ -234,9 +231,6 @@ export const general: CollectionSetting[] = [
   },
 ];
 
-/**
- * 创建一个名为 general 的 collection，其包含所有 basic 类型的字段
- */
 export const generalWithBasic: CollectionSetting[] = [
   {
     name: 'general',
@@ -294,9 +288,6 @@ export const generalWithBasic: CollectionSetting[] = [
   },
 ];
 
-/**
- * 创建一个名为 general 的 collection，其包含所有 choices 类型的字段
- */
 export const generalWithChoices: CollectionSetting[] = [
   {
     name: 'general',
@@ -330,9 +321,6 @@ export const generalWithChoices: CollectionSetting[] = [
   },
 ];
 
-/**
- * 创建一个名为 general 的 collection，其包含所有 media 类型的字段
- */
 export const generalWithMedia: CollectionSetting[] = [
   {
     name: 'general',
@@ -354,9 +342,6 @@ export const generalWithMedia: CollectionSetting[] = [
   },
 ];
 
-/**
- * 创建一个名为 general 的 collection，其包含所有 datetime 类型的字段
- */
 export const generalWithDatetime: CollectionSetting[] = [
   {
     name: 'general',
@@ -374,9 +359,6 @@ export const generalWithDatetime: CollectionSetting[] = [
   },
 ];
 
-/**
- * 创建一个名为 general 的 collection，其包含所有 relation 类型的字段
- */
 export const generalWithAssociation: CollectionSetting[] = [
   {
     name: 'general',
@@ -415,9 +397,6 @@ export const generalWithAssociation: CollectionSetting[] = [
   },
 ];
 
-/**
- * 创建一个名为 general 的 collection，其包含所有 advanced 类型的字段
- */
 export const generalWithAdvanced: CollectionSetting[] = [
   {
     name: 'general',
@@ -443,9 +422,6 @@ export const generalWithAdvanced: CollectionSetting[] = [
   },
 ];
 
-/**
- * 创建一个名为 general 的 collection，其包含所有 systemInfo 类型的字段
- */
 export const generalWithSystemInfo: CollectionSetting[] = [
   {
     name: 'general',
@@ -492,9 +468,6 @@ export const generalWithSingleLineText: CollectionSetting[] = [
   },
 ];
 
-/**
- * 1. 创建一个名为 general 的 collection，其包含 m2o / o2m / single select 类型的字段
- */
 export const generalWithM2oSingleSelect: CollectionSetting[] = [
   {
     name: 'general',

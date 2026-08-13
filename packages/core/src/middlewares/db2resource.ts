@@ -26,7 +26,6 @@ export async function db2resource(ctx: Context, next: () => Promise<any>) {
 
   const resourceName = getNameByParams(params);
 
-  // 如果资源名称未被定义
   if (resourcer.isDefined(resourceName)) {
     return next();
   }
@@ -40,7 +39,6 @@ export async function db2resource(ctx: Context, next: () => Promise<any>) {
     collectionName = collectionName.split('@')[1];
   }
 
-  // 如果经过加载后是已经定义的表
   if (!database.hasCollection(collectionName)) {
     return next();
   }

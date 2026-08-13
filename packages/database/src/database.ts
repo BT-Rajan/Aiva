@@ -685,7 +685,6 @@ export class Database extends EventEmitter implements AsyncEmitter {
   initOperators() {
     const operators = new Map();
 
-    // Sequelize 内置
     for (const key in Op) {
       operators.set('$' + key, Op[key]);
       const val = Utils.underscoredIf(key, true);
@@ -1020,7 +1019,6 @@ export class Database extends EventEmitter implements AsyncEmitter {
   }
 }
 
-// FIXME 为什么需要这个？
 export declare type CollectionDef = {
   collectionOptions: CollectionOptions;
   mergeOptions: MergeOptions;

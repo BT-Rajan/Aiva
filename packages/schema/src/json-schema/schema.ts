@@ -81,21 +81,13 @@ export class Schema<
     Message
   >;
 
-  //顺序描述
   ['x-index']?: number;
-  //交互模式
   ['x-pattern']?: Pattern;
-  //展示状态
   ['x-display']?: Display;
-  //校验器
   ['x-validator']?: Validator;
-  //装饰器
   ['x-decorator']?: Decorator;
-  //装饰器属性
   ['x-decorator-props']?: DecoratorProps;
-  //组件
   ['x-component']?: Component;
-  //组件属性
   ['x-component-props']?: ComponentProps;
 
   ['x-reactions']?: SchemaReaction<ReactionField>[];

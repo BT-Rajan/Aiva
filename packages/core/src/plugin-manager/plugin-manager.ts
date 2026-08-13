@@ -124,7 +124,6 @@ export class PluginManager {
         const data = await fs.readFile(realPath, { encoding: 'utf-8' });
         return JSON.parse(data);
       } catch (err) {
-        // 跳过不存在的路径或读取失败的情况
       }
     }
     throw new Error(`package.json for ${packageName} not found in any PLUGIN_PATHS`);
@@ -355,7 +354,6 @@ export class PluginManager {
 
     this.pluginInstances.set(P, instance);
     if (options.name) {
-      // 禁止子应用显示的插件
       if (this.app.name === 'main' || options.subView) {
         this.pluginAliases.set(options.name, instance);
       }
@@ -405,7 +403,6 @@ export class PluginManager {
     }
     for (const plugin of this.options.plugins || []) {
       if (typeof plugin === 'string') {
-        // TODO aiva 的presets插件处理机制
         if (plugin in AivaGlobal.getInstance().get<Record<string, any>>('PRESETS')) {
           continue;
         }
@@ -463,7 +460,6 @@ export class PluginManager {
 
     current = 0;
 
-    // 第二轮：所有插件的 loadCollections() - 确保所有 collections 都在 load() 之前被导入
     for (const [P, plugin] of this.getPlugins()) {
       if (plugin.state.loaded) {
         continue;
@@ -486,7 +482,6 @@ export class PluginManager {
 
     current = 0;
 
-    // 第三轮：所有插件的 load() - 此时所有 collections 都已导入，可以安全使用
     for (const [P, plugin] of this.getPlugins()) {
       if (plugin.state.loaded) {
         continue;
@@ -708,9 +703,8 @@ export class PluginManager {
               const realDir = await fs.realpath(dir);
               this.app.logger.debug(`rm -rf ${realDir}`);
               await fs.rm(realDir, { force: true, recursive: true });
-              return true; // 一旦成功就跳出循环
+              return true;
             } catch (error) {
-              // 忽略错误，继续尝试下一个路径
             }
             return false;
           }

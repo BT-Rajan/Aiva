@@ -166,7 +166,6 @@ export class BelongsToManyField extends RelationField {
 
     const association = collection.model.belongsToMany(Target, belongsToManyOptions);
 
-    // 建立关系之后从 pending 列表中删除
     database.removePendingField(this);
 
     if (!this.options.foreignKey) {
@@ -208,9 +207,7 @@ export class BelongsToManyField extends RelationField {
     const { database, collection } = this.context;
     const Through = database.getCollection(this.through);
 
-    // 如果关系字段还没建立就删除了，也同步删除待建立关联的关系字段
     database.removePendingField(this);
-    // 删掉 model 的关联字段
 
     const association = collection.model.associations[this.name];
 

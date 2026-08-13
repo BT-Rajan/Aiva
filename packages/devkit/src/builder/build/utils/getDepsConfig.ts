@@ -37,9 +37,8 @@ function findPackageJson(filePath: string) {
   const packageJsonPath = path.resolve(directory, 'package.json');
 
   if (fs.existsSync(packageJsonPath)) {
-    return directory; // 返回找到的 package.json 所在目录
+    return directory;
   } else if (directory !== '/') {
-    // 递归寻找直到根目录
     return findPackageJson(directory);
   } else {
     throw new Error('package.json not found.');

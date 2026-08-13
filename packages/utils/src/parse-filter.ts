@@ -191,22 +191,18 @@ export function getDayRange(options: GetDayRangeOptions) {
   let m = toMoment(now).utcOffset(offsetFromString(timezone));
   if (offset > 0) {
     return [
-      // 第二天开始计算
       (m = m.add(1, 'day').startOf('day')).format('YYYY-MM-DD'),
-      // 第九天开始前结束
       m.clone().add(offset, 'day').startOf('day').format('YYYY-MM-DD'),
       '[)',
       timezone,
     ];
   }
   return [
-    // 今天开始前
     m
       .clone()
       .subtract(-1 * offset - 1, 'day')
       .startOf('day')
       .format('YYYY-MM-DD'),
-    // 明天开始前
     m.clone().add(1, 'day').startOf('day').format('YYYY-MM-DD'),
     '[)',
     timezone,

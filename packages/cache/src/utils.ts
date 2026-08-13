@@ -36,39 +36,32 @@ export async function retryOperation<T>(
 ): Promise<T> {
   let attemptNumber = 1;
 
-  // 执行重试操作
   while (attemptNumber <= retry) {
     try {
-      // 执行操作
       const result = await Promise.race([
         operation(),
         new Promise((_, reject) => setTimeout(() => reject(new Error(`${name} operation timeout`)), timeout)),
       ]);
       logger.info(`${name} success!`);
-      return result as T; // 操作成功，返回结果
+      return result as T;
     } catch (error) {
-      // 记录日志
       const wrappedError = error instanceof Error ? error : new Error(String(error));
       // Log the error
       logger.warn(`Attempt ${name} ${attemptNumber}/${retry}: ${wrappedError.message}`);
 
-      // 如果已超过最大重试次数，抛出错误
       if (attemptNumber === retry) {
         logger.error(`${name} failed after ${retry} attempts.`);
         throw wrappedError;
       }
 
-      // 等待指定时间后再重试
       const nextDelay = startingDelay * Math.pow(timeMultiple, attemptNumber - 1);
       logger.warn(`Retrying ${name} in ${nextDelay}ms...`);
 
-      // 增加延迟后再进行重试
       await new Promise((resolve) => setTimeout(resolve, nextDelay));
 
-      attemptNumber++; // 增加重试次数
+      attemptNumber++;
     }
   }
 
-  // 如果循环结束，还没有成功，抛出最终错误
   throw new Error(`${name} failed after ${retry} attempts`);
 }

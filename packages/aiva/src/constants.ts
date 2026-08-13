@@ -6,10 +6,8 @@ import _ from 'lodash';
 
 import { convertEnvToSettings, mergeExternalPluginPresets, parseEnvironment } from './utils';
 
-// 解析环境变量
 parseEnvironment();
 
-// 读取配置
 const defaultSettingsPath = path.join(__dirname, '../presets/settings.js');
 if (!fs.existsSync(`${process.env.AIVA_RUNTIME_HOME}/settings.js`)) {
   fs.mkdirSync(`${process.env.AIVA_RUNTIME_HOME}`, { recursive: true });
@@ -22,7 +20,6 @@ baseSettings.presets.externalPlugins = mergeExternalPluginPresets(
   baseSettings.presets.externalPlugins,
 );
 
-// 用环境变量覆盖 settings.js 的配置 (环境变量优先)
 const envSettings = convertEnvToSettings(process.env as any);
 AivaGlobal.settings = _.merge({}, baseSettings, envSettings);
 

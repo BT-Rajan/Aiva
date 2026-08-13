@@ -23,14 +23,12 @@ export function parseEnvironment() {
     AIVA_RUNTIME_NAME: 'current',
   };
 
-  // 允许 .env 不存在
   if (_existsSync(resolve(process.cwd(), '.env'))) {
     config({
       path: resolve(process.cwd(), '.env'),
     });
   }
 
-  // 如果存在 storage 的话，AIVA_RUNTIME_HOME 默认指向当前路径
   if (
     !process.env.AIVA_RUNTIME_HOME &&
     !process.env.AIVA_RUNTIME_NAME &&
@@ -45,7 +43,6 @@ export function parseEnvironment() {
     }
   }
 
-  // 如果 AIVA_RUNTIME_HOME 还未设置，那就设置为 AIVA_HOME/AIVA_RUNTIME_NAME
   if (!process.env.AIVA_RUNTIME_HOME) {
     process.env.AIVA_RUNTIME_HOME = join(process.env.AIVA_HOME!, process.env.AIVA_RUNTIME_NAME!);
   }
@@ -111,7 +108,6 @@ async function fileExists(path: string): Promise<boolean> {
   }
 }
 
-// 下载并缓存 tgz 到 ~/.aiva/plugins
 export async function downloadTar(packageName: string, target: string) {
   const { url, shasum } = await getTarballMeta(packageName);
 
@@ -268,7 +264,6 @@ export function convertEnvToSettings(flatEnv: Record<string, string | undefined>
       continue;
     }
 
-    // 其它 => 默认归到 settings.env
     settings.env[key] = value;
   }
 

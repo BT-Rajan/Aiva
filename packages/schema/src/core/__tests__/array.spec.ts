@@ -53,7 +53,6 @@ test('array field methods', () => {
 });
 
 test('array field children state exchanges', () => {
-  //注意：插入新节点，如果指定位置有节点，会丢弃，需要重新插入节点，主要是为了防止上一个节点状态对新节点状态产生污染
   const form = attach(createForm());
   const array = attach(
     form.createArrayField({
@@ -191,7 +190,6 @@ test('array field move up/down then fields move', () => {
   expect(form.fields['array.3.value']).toBe(line3);
 });
 
-// 重现 issues #3932 , 补全 PR #3992 测试用例
 test('lazy array field query each', () => {
   const form = attach(createForm());
   const array = attach(
